@@ -93,7 +93,11 @@ function Gallery({ items }) {
         <figure key={item.image || item.video}>
           {item.video
             // Silent clips stay muted; a narrated demo (`sound: true`) plays with its audio.
-            ? <video src={item.video} poster={item.poster} aria-label={item.alt} controls muted={!item.sound} playsInline preload="metadata" />
+            ? (
+              <video src={item.video} poster={item.poster} aria-label={item.alt} controls muted={!item.sound} playsInline preload="metadata">
+                {item.captions && <track kind="captions" src={item.captions} srcLang="en" label="English" />}
+              </video>
+            )
             : <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" />}
           <figcaption>{item.caption}</figcaption>
         </figure>

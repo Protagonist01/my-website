@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.662
+This is Revenue Integrity.
+
+2
+00:00:02.512 --> 00:00:06.877
+It does the slow part of billing review: reading each agreement,
+
+3
+00:00:06.727 --> 00:00:10.367
+recomputing the invoice, and preparing the exact fix.
+
+4
+00:00:10.600 --> 00:00:14.213
+Each agreement and its billing facts are registered first,
+
+5
+00:00:14.063 --> 00:00:15.885
+pinned by their exact bytes.
+
+6
+00:00:16.500 --> 00:00:19.716
+A check parses the terms, recomputes the month,
+
+7
+00:00:19.566 --> 00:00:22.717
+and asks a live model to quote the same lines.
+
+8
+00:00:23.300 --> 00:00:25.092
+Then one person signs off,
+
+9
+00:00:24.942 --> 00:00:28.124
+and Postgres keeps one receipt for every effect.
+
+10
+00:00:29.600 --> 00:00:31.063
+Here's the live demo.
+
+11
+00:00:30.913 --> 00:00:33.628
+This subscription was billed thirty-five,
+
+12
+00:00:33.478 --> 00:00:35.066
+for three seats at ten.
+
+13
+00:00:35.600 --> 00:00:38.349
+One click checks the agreement against the invoice.
+
+14
+00:00:38.900 --> 00:00:42.022
+Nemotron cites the price and the seat count.
+
+15
+00:00:41.872 --> 00:00:43.711
+Both match the agreement,
+
+16
+00:00:43.561 --> 00:00:46.481
+so the agent proposes a five unit credit.
+
+17
+00:00:47.400 --> 00:00:49.929
+Requesting approval changes nothing yet.
+
+18
+00:00:50.400 --> 00:00:53.250
+A different person reviews the exact change,
+
+19
+00:00:53.100 --> 00:00:55.520
+bound to its digest, and approves it.
+
+20
+00:00:56.100 --> 00:00:58.407
+Only then can the operator apply it,
+
+21
+00:00:58.257 --> 00:01:00.504
+and the ledger records one receipt.
+
+22
+00:01:01.000 --> 00:01:04.261
+Deliver it again, and the same receipt comes back.
+
+23
+00:01:04.111 --> 00:01:05.318
+No second change.
+
+24
+00:01:07.100 --> 00:01:11.006
+That approval is the only judgment a person has to make.
+
+25
+00:01:10.856 --> 00:01:14.427
+Hours of contract reading become a single decision.
+
+26
+00:01:15.800 --> 00:01:18.482
+When a price is missing, it doesn't guess.
+
+27
+00:01:18.332 --> 00:01:21.556
+It asks for more information, and proposes nothing.
+
+28
+00:01:23.200 --> 00:01:27.230
+Five independent keys stand between a finding and a change.
+
+29
+00:01:27.080 --> 00:01:30.254
+The session, the exact source, the arithmetic,
+
+30
+00:01:30.104 --> 00:01:32.622
+a second reviewer, and the database.
+
+31
+00:01:34.200 --> 00:01:37.947
+Today, every correction waits for that one decision.
+
+32
+00:01:37.797 --> 00:01:41.197
+As accuracy is proven on real contracts, small,
+
+33
+00:01:41.047 --> 00:01:44.517
+well evidenced fixes can move to sampled review,
+
+34
+00:01:44.367 --> 00:01:47.491
+and people keep the large and unusual ones.
+
+35
+00:01:48.300 --> 00:01:51.936
+It runs on Azure Container Apps with its own database,
+
+36
+00:01:51.786 --> 00:01:55.617
+and every model call counts against a hard cap of twelve.
+
+37
+00:01:57.100 --> 00:01:58.439
+Revenue Integrity.
+
+38
+00:01:58.289 --> 00:02:00.751
+Every adjustment has a paper trail.
