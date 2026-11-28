@@ -669,9 +669,23 @@ export const projects = [
 // breakdown with its diagram, the tradeoffs, and demo videos (CasePage.jsx). A section with
 // no content is left out: Beautiful MD has no system design yet, and the two agents' demo
 // videos are still in production, so adding a { video } gallery item is all a video needs.
+// The full narrated demo for a synced project: sound on, English captions from its subtitles.
+// The featured card's "View demo" button opens it in the case study's Demo video section.
+const demoVideo = (id, title, caption) => ({
+  video: `/portfolio-sync/${id}/demo.mp4`,
+  poster: `/portfolio-sync/${id}/demo-poster.jpg`,
+  captions: `/portfolio-sync/${id}/demo.vtt`,
+  sound: true,
+  alt: `${title} narrated demo video`,
+  caption: `Full narrated demo. ${caption}`,
+});
+
 const syncedCaseOverrides = {
   "olist-support": {
     caseLayout: "system-design",
+    demoVideoUrl: "/v2/work/olist-support/#demo",
+    gallery: [demoVideo("olist-support", "Olist Support Agent",
+      "Status, review, refund-limit and rule-skipping cases on the live desk, then a refund the customer confirms.")],
     // Featured card mockup composed from real demo screens (docs/project-cover-mockups.md).
     coverImage: "/portfolio-sync/olist-support/cover-mockup.webp",
     imageAlt: "Product mockup of the Olist support desk: a reviewer weighs a fictional $37.25 refund request while the customer's card asks them to confirm the exact amount",
@@ -693,6 +707,9 @@ const syncedCaseOverrides = {
   },
   "revenue-integrity": {
     caseLayout: "system-design",
+    demoVideoUrl: "/v2/work/revenue-integrity/#demo",
+    gallery: [demoVideo("revenue-integrity", "Revenue Integrity",
+      "An overbilled invoice checked, approved by a second person and applied once, then a case with a missing price.")],
     // Featured card mockup composed from the real walkthrough screen (docs/project-cover-mockups.md).
     coverImage: "/portfolio-sync/revenue-integrity/cover-mockup.webp",
     imageAlt: "Product mockup of Revenue Integrity: a correction from 35.00 to 30.00 SIM is ready for review, with a separate reviewer's approval card",
@@ -717,16 +734,8 @@ const syncedCaseOverrides = {
     // The featured card keeps the reader still as its cover; "View demo" opens the
     // walkthrough video in the case study's Demo video section.
     demoVideoUrl: "/v2/work/beautiful-md/#demo",
-    // The full narrated demo (1:38, with sound) replaces the synced 10-second silent clip.
-    gallery: [
-      {
-        video: "/portfolio-sync/beautiful-md/demo.mp4",
-        poster: "/portfolio-sync/beautiful-md/demo-poster.jpg",
-        sound: true,
-        alt: "Beautiful MD product demo video, with sound",
-        caption: "The full Beautiful MD demo, with sound.",
-      },
-    ],
+    gallery: [demoVideo("beautiful-md", "Beautiful MD",
+      "The web app, the Google Workspace add-on and the Chrome extension.")],
   },
 };
 

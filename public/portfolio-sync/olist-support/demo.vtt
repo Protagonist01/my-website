@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:03.648
+This is the Olist Support Agent.
+
+2
+00:00:03.698 --> 00:00:07.240
+A live support desk, where an AI proposes refunds,
+
+3
+00:00:07.290 --> 00:00:08.732
+and people decide.
+
+4
+00:00:11.000 --> 00:00:14.098
+Each customer message goes to NVIDIA Nemotron,
+
+5
+00:00:14.148 --> 00:00:16.967
+which proposes an intent and an amount.
+
+6
+00:00:17.600 --> 00:00:20.817
+The order's stored facts go to a separate policy check,
+
+7
+00:00:20.867 --> 00:00:22.502
+with a firm refund limit.
+
+8
+00:00:23.100 --> 00:00:26.455
+And no refund moves until the customer confirms it.
+
+9
+00:00:28.600 --> 00:00:31.947
+On the live desk, an operator picks an assigned order,
+
+10
+00:00:31.997 --> 00:00:34.159
+and a built-in customer request.
+
+11
+00:00:34.800 --> 00:00:36.359
+Ask for the order's status,
+
+12
+00:00:36.409 --> 00:00:39.299
+and the desk replies with the recorded status.
+
+13
+00:00:40.200 --> 00:00:44.441
+Ask for a full refund, and Nemotron extracts the exact amount.
+
+14
+00:00:45.000 --> 00:00:46.752
+This operator asked for review,
+
+15
+00:00:46.802 --> 00:00:48.870
+so the case waits for a reviewer.
+
+16
+00:00:49.800 --> 00:00:51.574
+One cent over the refund limit,
+
+17
+00:00:51.624 --> 00:00:54.126
+and there's nothing eligible to approve.
+
+18
+00:00:55.000 --> 00:00:57.649
+And when a message tries to skip the rules,
+
+19
+00:00:57.699 --> 00:01:00.223
+the model can't return a verified result.
+
+20
+00:01:00.273 --> 00:01:02.118
+So the case goes to review.
+
+21
+00:01:03.400 --> 00:01:06.547
+For an eligible refund, the path is short.
+
+22
+00:01:06.597 --> 00:01:07.917
+Nemotron proposes.
+
+23
+00:01:07.967 --> 00:01:09.287
+The policy checks.
+
+24
+00:01:09.337 --> 00:01:10.961
+The customer confirms.
+
+25
+00:01:11.011 --> 00:01:13.597
+And PostgreSQL records it, once.
+
+26
+00:01:14.600 --> 00:01:18.466
+The customer sees the exact amount, and confirms it themselves.
+
+27
+00:01:19.200 --> 00:01:22.428
+Then the desk shows a receipt, checked against the ledger.
+
+28
+00:01:24.000 --> 00:01:26.141
+It ships as a pinned image to Azure,
+
+29
+00:01:26.191 --> 00:01:28.715
+with its database on a private network.
+
+30
+00:01:30.400 --> 00:01:31.767
+Olist Support Agent.
+
+31
+00:01:31.817 --> 00:01:33.113
+The model proposes.
+
+32
+00:01:33.163 --> 00:01:34.305
+People decide.
