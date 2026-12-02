@@ -119,6 +119,7 @@ function useWorkSpecialisationsMotion(sectionRef) {
       const entries = gsap.utils.toArray("[data-work-copy-entry]", section);
       const numbers = gsap.utils.toArray("[data-work-number-rail] span", section);
       const imageLayers = gsap.utils.toArray("[data-work-image-layer]", section);
+      const imageInners = imageLayers.map((layer) => layer.querySelector("[data-work-image-inner]"));
       const itemCount = entries.length;
       const itemHeight = () => entries[0]?.offsetHeight || 380;
 
@@ -126,8 +127,8 @@ function useWorkSpecialisationsMotion(sectionRef) {
 
       gsap.set(entries, { opacity: (index) => index === 0 ? 1 : 0.07 });
       gsap.set(numbers, { opacity: (index) => index === 0 ? 1 : 0, y: (index) => index === 0 ? 0 : 8 });
-      const closedImageClip = () => "inset(0% 100% 100% 0%)";
-      gsap.set(imageLayers.slice(1), { clipPath: closedImageClip });
+      gsap.set(imageLayers.slice(1), { xPercent: -100, yPercent: -100, x: 0, y: 0 });
+      gsap.set(imageInners.slice(1).filter(Boolean), { xPercent: 100, yPercent: 100, x: 0, y: 0 });
 
       let semanticIndex = -1;
       const updateSemanticState = (progress) => {
@@ -156,7 +157,8 @@ function useWorkSpecialisationsMotion(sectionRef) {
         timeline.to(entries[transition + 1], { opacity: 1, duration: shift * .6 }, start + (shift * .4));
         timeline.to(numbers[transition], { opacity: 0, y: -8, duration: shift * .5 }, start);
         timeline.to(numbers[transition + 1], { opacity: 1, y: 0, duration: shift * .5 }, start + (shift * .5));
-        timeline.to(imageLayers[transition + 1], { clipPath: "inset(0% 0% 0% 0%)", duration: shift, ease: trackEase }, start);
+        timeline.to(imageLayers[transition + 1], { xPercent: 0, yPercent: 0, duration: shift, ease: trackEase }, start);
+        if (imageInners[transition + 1]) timeline.to(imageInners[transition + 1], { xPercent: 0, yPercent: 0, duration: shift, ease: trackEase }, start);
       }
 
       // Pins the total duration so the last project gets the same dwell as the others instead of
@@ -227,19 +229,25 @@ function ProjectMedia({ project, compact = false, artifact = false, loading = "l
     return <video className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} aria-label={project.imageAlt} autoPlay muted loop playsInline preload={loading === "eager" ? "auto" : "metadata"} style={coverStyle} />;
   }
   if (project.coverImage && (compact || project.coverInHero)) {
-    return <img className="v2-project-cover" src={project.coverImage} alt={project.imageAlt} loading={loading} fetchPriority={loading === "eager" ? "high" : "auto"} style={coverStyle} />;
+    return <img className="v2-project-cover" src={project.coverImage} alt={project.imageAlt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} style={coverStyle} />;
   }
   if (hasProjectVisual(project.id)) return <ProjectVisual id={project.id} compact={compact} artifact={artifact} />;
-  return <img src={project.image} alt={project.imageAlt} loading={loading} fetchPriority={loading === "eager" ? "high" : "auto"} />;
+  return <img src={project.image} alt={project.imageAlt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} />;
 }
 
 function WorkImageLayer({ project, index }) {
   if (index === 0) {
     return <div className="v2-works-image-layer v2-works-image-layer--base" data-work-image-layer style={{ zIndex: index }}><ProjectMedia project={project} compact loading="eager" /></div>;
   }
+  // The reveal grows from the top-left corner. It used to animate clip-path, which repaints the
+  // whole cover on every scroll frame (costly at a phone's 3x density). The window slides in
+  // from up-left while the layer inside slides the opposite way, so the cover stays put and only
+  // the window's edge moves: the same corner wipe, done with compositor-only transforms.
   return (
-    <div className="v2-works-image-layer" data-work-image-layer aria-hidden="true" style={{ clipPath: "inset(0% 100% 100% 0%)", zIndex: index }}>
-      <ProjectMedia project={project} compact loading="eager" />
+    <div className="v2-works-image-window" data-work-image-layer aria-hidden="true" style={{ transform: "translate(-100%, -100%)", zIndex: index }}>
+      <div className="v2-works-image-layer" data-work-image-inner style={{ transform: "translate(100%, 100%)" }}>
+        <ProjectMedia project={project} compact loading="eager" />
+      </div>
     </div>
   );
 }

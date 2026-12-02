@@ -327,23 +327,36 @@ export function EndingSequence({ brand = replicaContent, cover }) {
         .set(wordmark, { y: 0 })
         .to(wordmark, { yPercent: 112, autoAlpha: 0, duration: 1, ease: "power2.in" });
     };
+    // This runs on scroll frames, so everything that only changes on resize is measured in
+    // `measure` and cached here. The per-frame path makes one layout read and writes only
+    // when the cover actually moves; a style write before that read (the old height reset)
+    // forced a full style and layout pass on every scroll frame of the page.
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let animated = motionQuery.matches;
+    let stacked = false;
+    let viewportHeight = window.innerHeight;
+    let underHeight = 0;
+    let coverY = null;
+    // The reveal only matters once the ending is near the viewport. Until then scroll frames
+    // skip it entirely instead of reading layout behind the home page's scrubbed scenes.
+    let near = false;
+    const measure = () => {
+      viewportHeight = sticky?.clientHeight || window.innerHeight;
+      // If a layout intentionally flattens the overlay, let the footer wordmark reveal
+      // follow its actual seat rather than trying to derive progress from a collapsed track.
+      stacked = sticky ? getComputedStyle(sticky).position !== "sticky" : false;
+      underHeight = under.getBoundingClientRect().height;
+      coverY = null;
+      if (!animated || stacked) gsap.set([cover, under], { clearProps: "transform" });
+      else gsap.set(under, { clearProps: "transform" });
+    };
     const updateEnding = () => {
       frame = 0;
-      // Clear the height previously used for the mobile pinned scroll track.
-      ending.style.removeProperty("height");
-      const rect = ending.getBoundingClientRect();
-      const viewportHeight = sticky?.clientHeight || window.innerHeight;
-      const animated = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
       if (!animated) {
-        gsap.set([cover, under], { clearProps: "transform" });
         gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
         return;
       }
-      // If a layout intentionally flattens the overlay, let the footer wordmark reveal
-      // follow its actual seat rather than trying to derive progress from a collapsed track.
-      const stacked = sticky ? getComputedStyle(sticky).position !== "sticky" : false;
       if (stacked) {
-        gsap.set([cover, under], { clearProps: "transform" });
         // The mask, not the inner span: the span is what these timelines translate, so measuring
         // it would feed the animation back into its own trigger.
         const seat = wordmark.parentElement.getBoundingClientRect().bottom;
@@ -356,11 +369,15 @@ export function EndingSequence({ brand = replicaContent, cover }) {
         }
         return;
       }
+      const rect = ending.getBoundingClientRect();
       const travel = Math.max(1, rect.height - viewportHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / travel));
       const reveal = progress * progress * (3 - (2 * progress));
-      gsap.set(cover, { y: -under.getBoundingClientRect().height * reveal });
-      gsap.set(under, { clearProps: "transform" });
+      const y = Math.round(-underHeight * reveal * 10) / 10;
+      if (y !== coverY) {
+        coverY = y;
+        gsap.set(cover, { y });
+      }
       if (progress >= .995 && !floorReached) {
         floorReached = true;
         raiseWordmark();
@@ -370,20 +387,43 @@ export function EndingSequence({ brand = replicaContent, cover }) {
       }
     };
     const requestUpdate = () => {
+      if (near && !frame) frame = window.requestAnimationFrame(updateEnding);
+    };
+    const remeasure = () => {
+      measure();
       if (!frame) frame = window.requestAnimationFrame(updateEnding);
     };
-    const resizeObserver = window.ResizeObserver ? new window.ResizeObserver(requestUpdate) : null;
+    const onMotionChange = () => {
+      animated = motionQuery.matches;
+      remeasure();
+    };
+    // Clear the height previously used for the mobile pinned scroll track, once.
+    ending.style.removeProperty("height");
+    const resizeObserver = window.ResizeObserver ? new window.ResizeObserver(remeasure) : null;
     resizeObserver?.observe(cover);
     resizeObserver?.observe(under);
     if (sticky) resizeObserver?.observe(sticky);
+    // A one-viewport margin starts the reveal work just before the ending scrolls into view.
+    const nearObserver = window.IntersectionObserver
+      ? new window.IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        if (!frame) frame = window.requestAnimationFrame(updateEnding);
+      }, { rootMargin: "100% 0px 100% 0px" })
+      : null;
+    if (nearObserver) nearObserver.observe(ending);
+    else near = true;
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("resize", remeasure, { passive: true });
+    motionQuery.addEventListener?.("change", onMotionChange);
+    measure();
     updateEnding();
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       resizeObserver?.disconnect();
+      nearObserver?.disconnect();
       window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("resize", remeasure);
+      motionQuery.removeEventListener?.("change", onMotionChange);
       wordmarkMotion?.kill();
       gsap.set([cover, under], { clearProps: "transform" });
       gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
