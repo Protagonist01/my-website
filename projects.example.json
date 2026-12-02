@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "example-project",
+      "name": "Example Project",
+      "path": "C:/path/to/example-project",
+      "rootMarker": "README.md",
+      "frontendPath": null,
+      "backendPath": null,
+      "localUrl": null,
+      "liveUrl": null,
+      "repositoryUrl": "https://github.com/example/example-project.git",
+      "startCommand": null,
+      "status": null
+    }
+  ]
+}

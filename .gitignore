@@ -3,6 +3,7 @@ dist/
 .env
 
 # local environment
+/projects.local.json
 .env.*
 !.env.example
 
@@ -35,4 +36,7 @@ __pycache__/
 eval-results/
 
 # agent workspace
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/portfolio-sync/

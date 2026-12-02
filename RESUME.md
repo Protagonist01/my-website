@@ -1,16 +1,17 @@
 # TAIWO HENRY FADENI
-**APPLIED AI & SOFTWARE ENGINEER | LLM SYSTEMS | RAG & AGENT WORKFLOWS | DISTRIBUTED BACKENDS**  
+**SOFTWARE & AI ENGINEER | SYSTEMS INTEGRATION | WORKFLOW AUTOMATION | RELIABILITY**
 Lagos, Nigeria (Remote / Relocation) | +234 706 616 1980 | [hfadeni@gmail.com](mailto:hfadeni@gmail.com)  
 [Portfolio](https://henryfadeni.vercel.app/) | [GitHub](https://github.com/Protagonist01) | [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/)
 
 ---
 
 ## PROFESSIONAL SUMMARY
-Applied AI & Software Engineer with an Electrical & Electronics Engineering foundation, specializing in production-grade LLM systems, evaluated RAG architectures, autonomous agent workflows, and high-throughput asynchronous backends. Experienced in building deterministic guardrails, human-in-the-loop controls, automated evaluation suites, and observable asynchronous backend pipelines. Proven track record of shipping end-to-end applications from distributed backend architecture to polished user interfaces.
+Software & AI Engineer with an Electrical & Electronics Engineering foundation and experience with connected software systems, workflow automation, and imaging-referral workflows. Technical foundation in system monitoring, failure diagnosis, access controls, data validation, and workflow testing. Brings a systematic approach to troubleshooting and operational reliability, with an interest in applying these skills to radiology IT operations and developing hands-on PACS expertise through structured training.
 
 ---
 
 ## TECHNICAL SKILLS
+- **Systems Reliability & Integration:** Prometheus, Grafana, Loki, RESTful APIs, webhooks, workflow validation, role-based access controls, audit trails, human approval routing
 - **Programming Languages:** Python, SQL (PostgreSQL, DuckDB, SQLite), JavaScript, MATLAB
 - **AI & LLM Systems:** LangGraph, LangChain, RAG Architecture, Vector Databases (Pinecone, ChromaDB), Embeddings, Semantic Caching, Prompt Engineering, Guardrails & Policy Gates, Structured Outputs (Pydantic), Human-in-the-Loop (HITL), Automated Evaluations (Golden Sets, Spider Benchmark)
 - **Backend & Distributed Systems:** FastAPI, WebSockets, RESTful APIs, Server-Sent Events (SSE), Celery, Redis (Pub/Sub, Caching, Sliding-Window Rate Limiting), AsyncIO, PostgreSQL, DuckDB, SQLite, Alembic, Keycloak, MinIO, Pandas, PySpark
@@ -20,7 +21,7 @@ Applied AI & Software Engineer with an Electrical & Electronics Engineering foun
 
 ---
 
-## APPLIED AI & BACKEND PROJECTS
+## RELEVANT TECHNICAL PROJECTS
 
 ### Imaging Referral Workbench
 *FastAPI | PostgreSQL | Next.js | Keycloak | Docker* | **2026**

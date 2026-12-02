@@ -7,6 +7,7 @@ A journal of the reasoning, construction steps, and verification behind this bui
 - [Entry 3 — Integrate with the portfolio without hijacking its navigation](#entry-3--integrate-with-the-portfolio-without-hijacking-its-navigation)
 - [Entry 4 — Compact browsing and motion owned by the section](#entry-4--compact-browsing-and-motion-owned-by-the-section)
 - [Entry 5 — Demo pages should feel like workspaces](#entry-5--demo-pages-should-feel-like-workspaces)
+- [Entry 6 — Sync portfolio case studies from read-only worktrees](#entry-6--sync-portfolio-case-studies-from-read-only-worktrees)
 
 ## Entry 1 — Six operational demos, one portfolio
 **Files touched:** `lib/automation/`, `api/automation.js`, `src/features/automation/`, `src/v2/data.js`, `vite.config.js`
@@ -141,3 +142,40 @@ All six demos passed before/after processing checks at 375, 768, and 1440px with
 
 ### Follow-up visual correction
 The mobile automation deck's project selector duplicated information and introduced an unnecessary dropdown for a swipeable collection. The active number/total now occupies that toolbar position (`01 / 06`), while the arrow buttons remain the only explicit controls. The footer keeps the progress bars, so visitors retain both position and gesture navigation without a second label.
+
+## Entry 6 — Sync portfolio case studies from read-only worktrees
+
+**Files touched:** `projects.example.json`, `.agents/skills/portfolio-sync/SKILL.md`, `scripts/portfolio-sync.mjs`, `src/v2/synced-work/`, `src/v2/data.js`, `vite.config.js`, `v2/work/`, `docs/portfolio-sync/`
+
+### Context
+
+The portfolio needs to showcase three projects already running in independent folders and Git worktrees. One application's package sits under a shared monorepo, so the package alone leaves out deployment code and documentation.
+
+### Before you read on
+
+How would you tell that a project changed if its last commit stayed the same, its demo used shared code outside the package, or someone edited the generated case study by hand?
+
+### Options considered
+
+- Clone the projects into the portfolio. A clone would miss the working copy and create another checkout to maintain.
+- Reopen the existing projects in read-only mode and track the source and portfolio outputs independently. This keeps the existing worktrees authoritative.
+
+### Why
+
+A Git revision identifies a baseline but cannot represent working-tree edits. Hashing relevant local files catches those edits, while hashing last-synced portfolio outputs makes manual content changes visible before a refresh. Case content can use the existing layout because the portfolio already separates project data from the case page renderer.
+
+### How to build it
+
+1. Copy `projects.example.json` to the ignored `projects.local.json`. Supply an absolute project path and a relative file that identifies its root. For a nested Git package, list repo-relative paths in `gitPaths` for the package and the shared code, manifests and docs it uses.
+2. Resolve the path and marker, locate the Git root with `git rev-parse --show-toplevel`, and check the origin and any optional component paths. List relevant files with `git ls-files` and hash the selected file contents together with the scoped Git revision and registry entry. Use `--no-optional-locks` for Git reads.
+3. Keep separate JSON data and an HTML entry for each case. Import the data into `src/v2/synced-work/index.js` so Vite and the existing case renderer use the same IDs. The home page appends the new featured entries after the curated order.
+4. Create evidence notes and reusable diagrams under `docs/portfolio-sync/`. Put the diagram shown on the website and approved demo media under `public/portfolio-sync/<id>/`.
+5. Run `node scripts/portfolio-sync.mjs check all` and save the preflight fingerprints. After validating the case, call `record` with its ID, that preflight fingerprint and its media status. A second check should report `unchanged`. Editing a recorded case file should cause `protected`.
+
+### What went wrong
+
+Olist's project directory is valid, but Git reported the enclosing worktree. That made it necessary to include verified shared paths in its scope. Revenue's worktree also contains an unrelated inaccessible test directory, so the registry uses a focused scope. The first pass also found that existing Node tests import portfolio data directly. Explicit imports with JSON attributes let Node and Vite load the same data.
+
+### Verification result
+
+All 81 JavaScript tests passed. Vite's bundled config loader hit a Windows sandbox directory-read restriction. The native config loader built the same site with `npm run build -- --configLoader native`. Playwright opened the three built case routes and checked their home links, diagrams and gallery assets. The nine Mermaid diagrams rendered from the evidence notes. A registry test copy verified that one blocked entry leaves the others runnable, a changed source fingerprint prevents recording, and a manual edit changes a recorded case to `protected`.
