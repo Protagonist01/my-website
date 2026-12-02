@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "374cc9efe24ed22083f5bd588797fd274b71c37c",
+  "fingerprint": "a7e4b059216dea44ac8ade10c1abfa966f0ebbdf5547d76873e7578cb103ae12",
+  "localChanges": false,
+  "media": "complete",
+  "artifacts": {
+    "src/v2/synced-work/olist-support.json": "249cc18289cedc817799dd16d05ddd580ff6dbe8c0372c83dccfb4464a1854b6",
+    "v2/work/olist-support/index.html": "a0d59c83ff96688fb4d088aa04869d93207ed6d3bd8798b621da1d780113f333",
+    "docs/portfolio-sync/olist-support.md": "398f27b683c2acb7155d66ad8c2d4a6661c05e88ba8f47e9fe001e6c39a7766e",
+    "public/portfolio-sync/olist-support/architecture.svg": "f6beb3c218e7588975a978c094248c5bf63c5c99a7d1416257688e5032e00203",
+    "public/portfolio-sync/olist-support/cover-mockup.webp": "e5020091a7e9f48b17ef7a9434908ac6b01185ea109e2aeb0dae47928ccb7877",
+    "public/portfolio-sync/olist-support/demo-poster.jpg": "d6825d07641346a09bfd4b030b65b67dd93f26915c107b7184fa797d50d74ee0",
+    "public/portfolio-sync/olist-support/demo.mp4": "9284c349a5ffb9e9b19c800e36a8f6a3e64fd39487ac58804fac2c8ef27465c5",
+    "public/portfolio-sync/olist-support/demo.vtt": "019b3e17310139b08a8628f3dc2592fee8effa4b1f4a3c8ad474ee60d47bb846",
+    "public/portfolio-sync/olist-support/diagrams/00-overview.webp": "bb2896cb6f107ae7ea7465d308d6f446fc84083da627795e78912812ade9f78e",
+    "public/portfolio-sync/olist-support/diagrams/01-request-anatomy.webp": "f4068b89f710ab61d7fa4492b773d2fccfda825107b6ddc7b607ce538161ed12",
+    "public/portfolio-sync/olist-support/diagrams/02-money-authority.webp": "4fd1fb85d976aa23382bc913fd42612ab180aff1c6ee92f70117ca665d7a9f56",
+    "public/portfolio-sync/olist-support/diagrams/03-azure-delivery.webp": "99119636feffe853e2824d456ee5ecdafa13422afdfa34a02975cb93a195393e",
+    "public/portfolio-sync/olist-support/poster.png": "b29c2f57fc6f8bf0fdfca28881b4608eba8a54451595417e739e6b142ffc7fcb",
+    "public/portfolio-sync/olist-support/refund-review.png": "fe47c5bf5db8bc01666ce75d835584d2da3600e8dbaca3db403bdf82bf3e258e"
+  }
+}

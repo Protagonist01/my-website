@@ -986,7 +986,10 @@ export const demonstrations = [
 // Most logos here are evidenced by a shipped project's `stack` above or by the
 // Technical Skills list in knowledge/henry-context.md. AWS and Kubernetes are the
 // exceptions: both were added on request and neither appears in that list yet, so the
-// assistant cannot currently back them up. Redis sits in Services rather than Data
+// assistant cannot currently back them up. Azure and Inngest come from the production
+// agents work (Olist and Revenue Integrity deploy to Azure Container Apps; Revenue
+// Integrity uses Inngest for event orchestration), which no project entry above covers
+// yet. Redis sits in Services rather than Data
 // because the one project using it runs it as the Celery broker.
 export const workingStack = [
   {
@@ -994,7 +997,7 @@ export const workingStack = [
     index: "01",
     label: "Interface",
     note: "The surface a user actually touches.",
-    logos: ["react", "nextdotjs"],
+    logos: ["react", "nextdotjs", "typescript"],
   },
   {
     id: "services",
@@ -1008,7 +1011,7 @@ export const workingStack = [
     index: "03",
     label: "AI & agents",
     note: "Reasoning, tool use, and the evidence for each answer.",
-    logos: ["langgraph", "langchain", "huggingface"],
+    logos: ["langgraph", "langchain", "inngest", "huggingface"],
   },
   {
     id: "data",
@@ -1022,7 +1025,7 @@ export const workingStack = [
     index: "05",
     label: "Delivery & ops",
     note: "Shipping it, then watching it run.",
-    logos: ["docker", "kubernetes", "aws", "prometheus", "grafana"],
+    logos: ["docker", "kubernetes", "aws", "azure", "prometheus", "grafana"],
   },
 ];
 

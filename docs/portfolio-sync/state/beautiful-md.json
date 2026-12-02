@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "fd6b81025e5d60ff004e28cb5a66ff356b5b4d70",
+  "fingerprint": "53bc3028d32f7f49f7e8687be300cbc63ceef414d380b2764341e662dfef9d65",
+  "localChanges": true,
+  "media": "complete",
+  "artifacts": {
+    "src/v2/synced-work/beautiful-md.json": "ad9c8e03116c4c07e25272ea73de30c8b9fb2ef2ab50b4e783c021af47acfa14",
+    "v2/work/beautiful-md/index.html": "8e49a30bea762de7c67108526924db20dca3ed5fc8566d4124aaad8a4a32834d",
+    "docs/portfolio-sync/beautiful-md.md": "cd6f69ef56156832b0e1aa41c54a3d43e51edb059c06ba466401813944f34eec",
+    "public/portfolio-sync/beautiful-md/architecture.svg": "3aa533e0bfa38241cb23ece975b857c2beb76dee82524b6656a5021f0a83c9b1",
+    "public/portfolio-sync/beautiful-md/chart.png": "24b96e1e5e2c52f3eb59dcd009ddceedbfe702b172d464f0582f3a05be0eeaae",
+    "public/portfolio-sync/beautiful-md/demo-poster.jpg": "0c8f2bf6aee73ee1f449997dd53238357197bd33cc6688c76b96d19cb463c862",
+    "public/portfolio-sync/beautiful-md/demo.mp4": "960698134928e7210ac2d58d960f89903af50ce3fc7e72cc42576c8037f4283e",
+    "public/portfolio-sync/beautiful-md/demo.vtt": "c3b53efe136d8b0321dfc0cbb10666961d064ae8ce8d3ba9608bd24aa2667bba",
+    "public/portfolio-sync/beautiful-md/export.png": "51fe44d48ab968df29cc7fae15d732f05969334941801e67a3108e949a5c19fb",
+    "public/portfolio-sync/beautiful-md/reader.png": "fa20f4afc7676e834ba6e7355c00ffe18a5cd4d43841e869a6cef66ad3c23934",
+    "public/portfolio-sync/beautiful-md/walkthrough.webm": "4d1c78ae6edefb9d831d7784d62909bc75394ac500ca4b3c914b7e53189d1aa2"
+  }
+}

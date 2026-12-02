@@ -9,20 +9,20 @@ import { readFileSync, writeFileSync } from "node:fs";
 // One entry per logo referenced by `workingStack` in src/v2/data.js. Simple Icons renames
 // slugs between majors; anything reported missing below just needs its slug corrected.
 const SLUGS = [
-  "react", "nextdotjs",
+  "react", "nextdotjs", "typescript",
   "python", "fastapi", "celery", "redis",
-  "langgraph", "langchain", "huggingface",
+  "langgraph", "langchain", "inngest", "huggingface",
   "postgresql", "duckdb", "supabase", "pinecone",
-  "docker", "kubernetes", "amazonwebservices", "prometheus", "grafana",
+  "docker", "kubernetes", "amazonwebservices", "microsoftazure", "prometheus", "grafana",
 ];
 
 // Simple Icons slug -> the key used in stackLogos.js and data.js, where they differ.
-const KEYS = { amazonwebservices: "aws" };
+const KEYS = { amazonwebservices: "aws", microsoftazure: "azure" };
 
 // A mark's title is also its visible label, so where Simple Icons uses the full legal name it
 // is shortened to what the design shows. Without this, aws would come back as "Amazon Web
 // Services" and overflow the label column.
-const TITLES = { aws: "AWS" };
+const TITLES = { aws: "AWS", azure: "Azure" };
 
 const target = new URL("../src/v2/stackLogos.js", import.meta.url);
 const existingSource = readFileSync(target, "utf8");

@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "4b2608921c11ca7dc4a8e39a32524c6fb4f9291d",
+  "fingerprint": "6929efa402aa036927da1016bcf6a11b3a1fb4847b679ccc93c19609f94d7383",
+  "localChanges": true,
+  "media": "complete",
+  "artifacts": {
+    "src/v2/synced-work/revenue-integrity.json": "b098b74d7b225a73ba8fd80328b1df4a30fde6ff8d0738871a99822a61c0a504",
+    "v2/work/revenue-integrity/index.html": "bf9997783fb9d464cda225529cbaa0221c1c2bf80dd336c85c528f92107f817d",
+    "docs/portfolio-sync/revenue-integrity.md": "350031e5cc46811fcab6dfc3d5ff729934e56b8a93280ad1f1a3ba96576accbd",
+    "public/portfolio-sync/revenue-integrity/architecture.svg": "f06e6a4ca87cb96fa2bf462d2ed5fc6875d31a6a6c8fb76f59443860329f7e84",
+    "public/portfolio-sync/revenue-integrity/cover-mockup.webp": "16b81658faf11378d3780ef42518786bb39d5b17d970f6ca1561ab4203d4324d",
+    "public/portfolio-sync/revenue-integrity/demo-poster.jpg": "af9a60384d5d66a5a6199df57f9e993be9ef105b314e4090de9be33792c784d6",
+    "public/portfolio-sync/revenue-integrity/demo.mp4": "c00312e0e4fd2436d841249d685e21b86f90b963c85a67cce98ef4af5639ab22",
+    "public/portfolio-sync/revenue-integrity/demo.vtt": "c2286977994fc0aad2ede5ffe9871e3dd49a3bbd3057e8c8a750bb950cabd181",
+    "public/portfolio-sync/revenue-integrity/diagrams/00-overview.webp": "61b6f3c8a51f5d860160ab1f785be47840fcd12f9cfe71778b21b011aaf80188",
+    "public/portfolio-sync/revenue-integrity/diagrams/01-correction-anatomy.webp": "50ac74503465c39aa1068036111ce6b26923fbfca773cbdd94f6eb30d59cd1e0",
+    "public/portfolio-sync/revenue-integrity/diagrams/02-money-authority.webp": "08f1e21377cade8724bb502df3e4f0bbf8ef34d403020505d09c1b50ed29224b",
+    "public/portfolio-sync/revenue-integrity/diagrams/03-evidence-boundaries.webp": "73f4788cddceb4fe8c1370e3386c8a77e94f4076fe8bb24c3ca8963c13660641",
+    "public/portfolio-sync/revenue-integrity/review.webp": "74ca3ce0ba88f44625a90def203ee216e38f4a31ea9d569909fec68091d96615",
+    "public/portfolio-sync/revenue-integrity/walkthrough.gif": "ed3552772dea66fd6dd23ca345f10987a70988817a00a5b9a6ca2dc24fe0bfdb"
+  }
+}
