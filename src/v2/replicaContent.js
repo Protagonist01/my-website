@@ -41,9 +41,10 @@ export const replicaContent = {
     endpoint: "https://formspree.io/f/mqevwkpl",
   },
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/henry_fadeni/", icon: "instagram" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/henry-fadeni-ai-engineer/", icon: "linkedin" },
-    { label: "GitHub", href: "https://github.com/Protagonist01", icon: "github" },
+    // `handle` is shown beside the name in the Let's talk signature row.
+    { label: "GitHub", href: "https://github.com/Protagonist01", icon: "github", handle: "Protagonist01" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/henry-fadeni-ai-engineer/", icon: "linkedin", handle: "Henry Fadeni" },
+    { label: "Instagram", href: "https://www.instagram.com/henry_fadeni/", icon: "instagram", handle: "@henry_fadeni" },
     { label: "Gmail", href: "mailto:hfadeni@gmail.com", icon: "gmail" },
   ],
   footerStatement: ["AI &", "Software", "Engineering."],

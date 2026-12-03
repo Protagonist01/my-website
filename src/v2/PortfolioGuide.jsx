@@ -12,6 +12,7 @@ import {
   withFeedbackStatus,
 } from "./chatFeedback.js";
 import { guideBrandForPage } from "./guideBrands.js";
+import { caseStudies } from "./data.js";
 import { navigateToTarget } from "./sectionNavigation.js";
 import { trackChatFeedbackEvent } from "./analytics.js";
 
@@ -63,6 +64,11 @@ function icon(name) {
       <>
         <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13" />
         <path d="M10 11v5M14 11v5" />
+      </>
+    ),
+    plus: (
+      <>
+        <path d="M12 5v14M5 12h14" />
       </>
     ),
     thumbUp: (
@@ -120,6 +126,9 @@ function readSessionMessages(brand, page) {
         actions: Array.isArray(message.actions)
           ? message.actions.filter((action) => action && typeof action === "object").slice(0, 6)
           : [],
+        sources: Array.isArray(message.sources)
+          ? message.sources.filter((item) => typeof item === "string").slice(0, 3)
+          : [],
         outcome: ["welcome", "success", "error"].includes(message.outcome)
           ? message.outcome
           : message.role === "assistant" && index === 0 ? "welcome" : "success",
@@ -130,6 +139,92 @@ function readSessionMessages(brand, page) {
   } catch {
     return [createWelcomeMessage(brand, page)];
   }
+}
+
+// Case studies an answer can point to, as cards. Matched by the project's title in the
+// answer text, so a card appears only for a project the answer actually names.
+const PROJECT_INDEX = caseStudies.map((project) => ({
+  id: project.id,
+  titles: [project.title, project.shortTitle].filter((title) => typeof title === "string" && title.length > 4),
+  title: project.title,
+  href: project.href,
+  cover: typeof project.coverImage === "string" ? project.coverImage : null,
+  background: project.coverBackground || "#e7e4da",
+  line: project.summary || project.outcome || "",
+}));
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function projectsNamedIn(text, limit = 3) {
+  const found = [];
+  for (const project of PROJECT_INDEX) {
+    let at = -1;
+    for (const title of project.titles) {
+      const match = new RegExp(`\\b${escapeRegExp(title)}\\b`, "i").exec(text);
+      if (match && (at < 0 || match.index < at)) at = match.index;
+    }
+    if (at >= 0) found.push({ ...project, at });
+  }
+  return found.sort((a, b) => a.at - b.at).slice(0, limit);
+}
+
+// Knowledge-base section names, as a visitor would recognise them.
+const SOURCE_LABELS = {
+  "Built Projects and Public Demos": "Case studies",
+  "Technical Skills": "Working stack",
+  "Core Identity": "About Henry",
+  Positioning: "About Henry",
+  "Professional Experience": "Experience",
+  "Education and Professional Development": "Education",
+  "Availability and Cal.com Booking": "Availability",
+  "Project Inquiry Form": "Let’s talk",
+  "Business Automation Demonstrations": "Automation demos",
+  "E-commerce Offers": "StoreCraft",
+  Services: "Capabilities",
+  "Engagement Options": "Ways to work together",
+  "What StoreCraft Is": "About StoreCraft",
+  "Operating Pressures": "Store pressures",
+  "The Seven Systems": "The systems",
+  "How the Work Runs": "How the work runs",
+};
+
+function sourceLabels(headings = []) {
+  const labels = headings.map((heading) => SOURCE_LABELS[heading] || heading.replace(/^System:\s*/, ""));
+  return [...new Set(labels)];
+}
+
+function AnswerExtras({ message, brand }) {
+  if (message.role !== "assistant" || message.outcome !== "success") return null;
+  const projects = brand.projectCards ? projectsNamedIn(message.content) : [];
+  const sources = sourceLabels(message.sources);
+  if (!projects.length && !sources.length) return null;
+  return (
+    <div className="hf-guide-extras">
+      {projects.length > 0 && (
+        <div className="hf-guide-cards">
+          {projects.map((project) => (
+            <a className="hf-guide-card" href={project.href} key={project.id}>
+              <span className="hf-guide-card__thumb" style={{ background: project.background }} aria-hidden="true">
+                {project.cover && <img src={project.cover} alt="" loading="lazy" decoding="async" />}
+              </span>
+              <span className="hf-guide-card__text">
+                <b>{project.title}</b>
+                {project.line && <small>{project.line}</small>}
+                <em>Open the case study</em>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+      {sources.length > 0 && (
+        <p className="hf-guide-sources">
+          {sources.map((label) => <span key={label}>From: {label}</span>)}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function Avatar({ brand, large = false }) {
@@ -242,6 +337,17 @@ export default function PortfolioGuide({ page }) {
   const [feedbackSession, setFeedbackSession] = useState(() => readChatFeedbackSession(sessionStorage));
   const [feedback, setFeedback] = useState(null);
   const promptContextKey = `${route}:${activeSection || "hero"}`;
+  // What the visitor is looking at, offered as a one-tap question: the case study on a case
+  // page, otherwise the home section in view.
+  const pageContext = useMemo(() => {
+    if (isCasePage) {
+      const id = window.location.pathname.match(/\/v2\/work\/([^/]+)/)?.[1];
+      const project = caseStudies.find((item) => item.id === id);
+      return project ? { lead: "You’re reading", label: project.title, question: `Give me the short version of ${project.title}.` } : null;
+    }
+    const label = brand.sectionLabels?.[activeSection];
+    return label ? { lead: "You’re on", label, question: `Tell me about the ${label} section.` } : null;
+  }, [isCasePage, brand, activeSection]);
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
   const launcherRef = useRef(null);
@@ -383,8 +489,6 @@ export default function PortfolioGuide({ page }) {
 
   useEffect(() => {
     const selector = brand.sectionIds.map((id) => `#${id}`).join(", ");
-    const targets = [...document.querySelectorAll(selector)];
-    if (!targets.length) return undefined;
 
     const isHomeHero = () => (
       ["/", "/v2/"].includes(window.location.pathname)
@@ -404,11 +508,32 @@ export default function PortfolioGuide({ page }) {
       }
     }, { rootMargin: "-25% 0px -55%", threshold: [0.05, 0.25, 0.5] });
 
-    targets.forEach((target) => observer.observe(target));
-    window.addEventListener("scroll", keepHeroContextAccurate, { passive: true });
+    // Page bodies are lazy-loaded, so the sections may not exist yet when the guide mounts.
+    // Watch for them and start observing each one as it appears.
+    const observed = new Set();
+    let pending = 0;
+    const mutations = new MutationObserver(() => {
+      if (pending) return;
+      pending = window.setTimeout(() => { pending = 0; watchSections(); }, 300);
+    });
+    function watchSections() {
+      document.querySelectorAll(selector).forEach((target) => {
+        if (observed.has(target)) return;
+        observed.add(target);
+        observer.observe(target);
+      });
+      if (observed.size >= brand.sectionIds.length) mutations.disconnect();
+    }
+    mutations.observe(document.body, { childList: true, subtree: true });
+    watchSections();
+    // The hero check only matters on the home page, so other pages skip the scroll listener.
+    const onHome = ["/", "/v2/"].includes(window.location.pathname);
+    if (onHome) window.addEventListener("scroll", keepHeroContextAccurate, { passive: true });
     keepHeroContextAccurate();
     return () => {
       observer.disconnect();
+      mutations.disconnect();
+      window.clearTimeout(pending);
       window.removeEventListener("scroll", keepHeroContextAccurate);
     };
   }, [brand, page]);
@@ -634,6 +759,7 @@ export default function PortfolioGuide({ page }) {
         content: payload.message,
         suggestions: payload.suggestions || [],
         actions: payload.actions || [],
+        sources: Array.isArray(payload.sources) ? payload.sources : [],
         outcome: "success",
       }]);
     } catch (error) {
@@ -857,18 +983,18 @@ export default function PortfolioGuide({ page }) {
               </div>
               <div className="hf-guide-header__actions">
                 <button
-                  className="hf-guide-header__clear"
                   type="button"
                   onClick={clearChatHistory}
-                  aria-label="Clear chat history"
-                  title="Clear chat history"
+                  aria-label="Start a new chat"
+                  title="Start a new chat"
                 >
-                  {icon("clear")}
+                  {icon("plus")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setMaximized((value) => !value)}
-                  aria-label={maximized ? "Return to compact chat" : "Maximize chat"}
+                  aria-label={maximized ? "Return to compact chat" : "Open full screen"}
+                  title={maximized ? "Return to compact chat" : "Open full screen"}
                 >
                   {icon(maximized ? "collapse" : "expand")}
                 </button>
@@ -876,6 +1002,7 @@ export default function PortfolioGuide({ page }) {
                   type="button"
                   onClick={() => closeChat()}
                   aria-label="Close chat"
+                  title="Close chat"
                 >
                   {icon("close")}
                 </button>
@@ -926,6 +1053,12 @@ export default function PortfolioGuide({ page }) {
               </div>
             ) : (
               <>
+                {pageContext && (
+                  <div className="hf-guide-context">
+                    <span>{pageContext.lead} <b>{pageContext.label}</b></span>
+                    <button type="button" onClick={() => send(pageContext.question)} disabled={busy}>Ask about this</button>
+                  </div>
+                )}
                 <div className="hf-guide-messages" ref={scrollRef} aria-live="polite">
                   {messages.map((message, messageIndex) => (
                     <article
@@ -940,6 +1073,8 @@ export default function PortfolioGuide({ page }) {
                           .map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                       </div>
 
+                      <AnswerExtras message={message} brand={brand} />
+
                       {message.actions?.length > 0 && (
                         <div className="hf-guide-message__actions">
                           {message.actions.map((action, index) => (
@@ -949,7 +1084,6 @@ export default function PortfolioGuide({ page }) {
                               key={`${action.type}-${action.label}-${index}`}
                             >
                               <span>{action.label}</span>
-                              <i aria-hidden="true">→</i>
                             </button>
                           ))}
                         </div>
@@ -962,10 +1096,11 @@ export default function PortfolioGuide({ page }) {
                           className={`hf-guide-suggestions${messageIndex === 0 ? " is-starter" : ""}`}
                           aria-label="Suggested questions"
                         >
-                          {message.suggestions.slice(0, messageIndex === 0 ? 3 : 2).map((item) => (
+                          {/* The opening offers up to four starting points as tiles; later answers
+                              offer two follow-ups as pills. Nothing scrolls sideways or gets cut. */}
+                          {message.suggestions.slice(0, messageIndex === 0 ? 4 : 2).map((item) => (
                             <button type="button" onClick={() => send(item)} key={item}>
                               <span>{item}</span>
-                              <i aria-hidden="true">→</i>
                             </button>
                           ))}
                         </div>
@@ -1012,6 +1147,10 @@ export default function PortfolioGuide({ page }) {
                     >
                       {icon("send")}
                     </button>
+                  </div>
+                  <div className="hf-guide-composer__note">
+                    <span>Can make mistakes. Check the case studies.</span>
+                    <button type="button" onClick={() => setActiveCard({ type: "inquiry" })}>Message Henry directly</button>
                   </div>
                 </form>
               </>

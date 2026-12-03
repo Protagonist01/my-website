@@ -35,7 +35,8 @@ const expertise = [
 ];
 
 function Arrow() {
-  return <span className="v2-direction-arrow" aria-hidden="true">{"\u2197"}</span>;
+  // Links carry no arrow glyphs; the label says where they go.
+  return null;
 }
 
 function useReveal(rootRef, page, contentVersion) {
@@ -237,18 +238,45 @@ function ProjectMedia({ project, compact = false, artifact = false, loading = "l
 
 function WorkImageLayer({ project, index }) {
   if (index === 0) {
-    return <div className="v2-works-image-layer v2-works-image-layer--base" data-work-image-layer style={{ zIndex: index }}><ProjectMedia project={project} compact loading="eager" /></div>;
+    return <div className="v2-works-image-layer v2-works-image-layer--base" data-work-image-layer data-cover-for={project.id} style={{ zIndex: index }}><ProjectMedia project={project} compact loading="eager" /></div>;
   }
   // The reveal grows from the top-left corner. It used to animate clip-path, which repaints the
   // whole cover on every scroll frame (costly at a phone's 3x density). The window slides in
   // from up-left while the layer inside slides the opposite way, so the cover stays put and only
   // the window's edge moves: the same corner wipe, done with compositor-only transforms.
   return (
-    <div className="v2-works-image-window" data-work-image-layer aria-hidden="true" style={{ transform: "translate(-100%, -100%)", zIndex: index }}>
+    <div className="v2-works-image-window" data-work-image-layer data-cover-for={project.id} aria-hidden="true" style={{ transform: "translate(-100%, -100%)", zIndex: index }}>
       <div className="v2-works-image-layer" data-work-image-inner style={{ transform: "translate(100%, 100%)" }}>
         <ProjectMedia project={project} compact loading="eager" />
       </div>
     </div>
+  );
+}
+
+// A label with a shorter phone form. On narrow screens the actions fuse into one capsule,
+// where the long labels would wrap.
+function ActionLabel({ long, short }) {
+  return <><span className="v2-work-label--long">{long}</span><span className="v2-work-label--short">{short}</span></>;
+}
+
+// One clear first choice per project: a solid case study button whose label rolls on hover,
+// a lighter demo button, and outbound links as quiet text.
+function WorkActions({ project, tabIndex }) {
+  const external = { target: "_blank", rel: "noopener noreferrer", tabIndex };
+  return (
+    <nav className="v2-works-entry__actions" aria-label={`${project.title} actions`}>
+      <a className="v2-work-btn v2-work-btn--primary" href={project.href} tabIndex={tabIndex}>
+        <span className="v2-work-btn__roll v2-work-label--long"><span data-label="View case study">View case study</span></span>
+        <span className="v2-work-label--short">Case study</span>
+      </a>
+      {project.demoVideoUrl && (
+        <a className="v2-work-btn v2-work-btn--ghost" href={project.demoVideoUrl} tabIndex={tabIndex}>
+          <span className="v2-work-btn__play" aria-hidden="true">{"▶"}</span><ActionLabel long="Watch demo" short="Demo" />
+        </a>
+      )}
+      {project.liveUrl && <a className="v2-work-link" href={project.liveUrl} {...external}><ActionLabel long={project.liveLabel || "Open live app"} short="Live" /></a>}
+      {project.repository && <a className="v2-work-link" href={project.repository} {...external}>GitHub</a>}
+    </nav>
   );
 }
 
@@ -264,7 +292,7 @@ function WorkSpecialisations({ items = projects }) {
           </div>
           <div className="v2-works-panel">
             <header className="v2-works-panel__header">
-              <h2>Featured Projects</h2>
+              <h2>Featured Projects<span className="v2-heading-dot" aria-hidden="true">.</span></h2>
               <div className="v2-works-panel__number" aria-hidden="true"><div data-work-number-rail>{items.map((project) => <span key={project.id}>{project.index.replace(/^0/, "")}</span>)}</div></div>
             </header>
             <div className="v2-works-panel__viewport">
@@ -274,12 +302,7 @@ function WorkSpecialisations({ items = projects }) {
                     <span><CategoryTag category={project.category} /><LiveTag project={project} /></span>
                     <h3>{project.title}</h3>
                     <p>{project.summary}</p>
-                    <nav className="v2-works-entry__actions" aria-label={`${project.title} actions`}>
-                      <a className="site-quick-link" href={project.href} tabIndex={index === 0 ? 0 : -1}>View case study</a>
-                      {project.demoVideoUrl && <a className="site-quick-link" href={project.demoVideoUrl} tabIndex={index === 0 ? 0 : -1}>View demo</a>}
-                      {project.liveUrl && <a className="site-quick-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer" tabIndex={index === 0 ? 0 : -1}>{project.liveLabel || "Open live app"}</a>}
-                      {project.repository && <a className="site-quick-link" href={project.repository} target="_blank" rel="noopener noreferrer" tabIndex={index === 0 ? 0 : -1}>GitHub</a>}
-                    </nav>
+                    <WorkActions project={project} tabIndex={index === 0 ? 0 : -1} />
                   </article>
                 ))}
               </div>
@@ -290,16 +313,11 @@ function WorkSpecialisations({ items = projects }) {
       <section className="v2-works-mobile" aria-label="Featured Projects">
         {items.map((project, index) => (
           <article key={project.id}>
-            <a href={project.href}><ProjectMedia project={project} compact loading={index === 0 ? "eager" : "lazy"} /></a>
+            <a href={project.href} data-cover-for={project.id}><ProjectMedia project={project} compact loading={index === 0 ? "eager" : "lazy"} /></a>
             <span>{project.index}<CategoryTag category={project.category} /><LiveTag project={project} /></span>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
-            <nav className="v2-works-mobile__actions" aria-label={`${project.title} actions`}>
-              <a className="site-quick-link" href={project.href}>View case study</a>
-              {project.demoVideoUrl && <a className="site-quick-link" href={project.demoVideoUrl}>View demo</a>}
-              {project.liveUrl && <a className="site-quick-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel || "Open live app"}</a>}
-              {project.repository && <a className="site-quick-link" href={project.repository} target="_blank" rel="noopener noreferrer">GitHub</a>}
-            </nav>
+            <WorkActions project={project} />
           </article>
         ))}
       </section>
@@ -328,7 +346,7 @@ function ProjectNote({ project }) {
   const related = project.related ? allWork.find((item) => item.href === project.related) : null;
   return <article className="v2-project-note">
     <section className="v2-project-note__hero">
-      <a href="/#work">← All work</a>
+      <a href="/#work">All work</a>
       <div data-reveal><span>{project.index} / {project.type}<CategoryTag category={project.category} /></span><h1>{project.title}</h1><p>{project.summary}</p><strong>{project.status}</strong></div>
       <ProjectMedia project={project} loading="eager" />
     </section>

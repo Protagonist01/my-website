@@ -714,6 +714,20 @@ const syncedCaseOverrides = {
     coverImage: "/portfolio-sync/revenue-integrity/cover-mockup.webp",
     imageAlt: "Product mockup of Revenue Integrity: a correction from 35.00 to 30.00 SIM is ready for review, with a separate reviewer's approval card",
     coverBackground: "#8f4a33",
+    // Reader-first framing for the case page: a hook, the 20-second summary, and one
+    // takeaway per chapter. Other projects fall back to their own fields.
+    story: {
+      hook: "Invoices drift away from the contracts behind them. This tool finds the drift, proves it with the contract's own words, and fixes it only after a second person agrees.",
+      problem: "A billed amount can differ from the agreement that governs it, and nobody notices until the customer does.",
+      result: "Every correction traces back to a clause, an invoice version and a named reviewer.",
+      takeaways: {
+        problem: "Billing errors are rarely loud. They hide in the gap between what the contract says and what the invoice charges.",
+        built: "A walkthrough where one person finds the problem and a different person approves the fix.",
+        how: "Four steps, and the money only moves at the last one.",
+        decisions: "The model can suggest. It can never decide how much money moves.",
+        limits: "It works on fictional invoices. Real contracts are the next test.",
+      },
+    },
     systemDesign: [
       { step: "Operator and reviewer interface", detail: "Walkthrough screens for checking an invoice, requesting a correction and approving it as a separate person." },
       { step: "FastAPI service", detail: "Signs in each role and serves the walkthrough over registered fictional agreements and invoices." },
@@ -731,9 +745,12 @@ const syncedCaseOverrides = {
   },
   "beautiful-md": {
     caseLayout: "system-design",
-    // The featured card keeps the reader still as its cover; "View demo" opens the
-    // walkthrough video in the case study's Demo video section.
+    // "View demo" opens the walkthrough video in the case study's Demo video section.
     demoVideoUrl: "/v2/work/beautiful-md/#demo",
+    // Card mockup composed from the real reader and chart screens (docs/project-cover-mockups.md).
+    coverImage: "/portfolio-sync/beautiful-md/cover-mockup.webp",
+    imageAlt: "Product mockup of Beautiful MD: the reader showing a styled Markdown document, with a card enlarging its rendered Monthly readers bar chart",
+    coverBackground: "#241f1b",
     gallery: [demoVideo("beautiful-md", "Beautiful MD",
       "The web app, the Google Workspace add-on and the Chrome extension.")],
   },

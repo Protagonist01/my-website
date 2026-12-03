@@ -34,7 +34,9 @@ export function FloatingNavigation({ items, brand = replicaContent }) {
   return (
     <nav className={`replica-nav${open ? " is-open" : ""}`} ref={navRef} aria-label="Primary navigation" style={{ "--replica-nav-open-height": `${74 + (links.length * 44)}px` }}>
       <div className="replica-nav__top">
-        <a href={brand.home || "/"} onClick={() => setOpen(false)}><BrandMark name={brand.markName} className="replica-nav__mark" />{brand.name}</a>
+        <a href={brand.home || "/"} onClick={() => setOpen(false)} aria-label={brand.name}><BrandMark name={brand.markName} className="replica-nav__mark" /><span className="replica-nav__name" data-wave aria-hidden="true">{[...brand.name].map((letter, index) => <span key={index} style={{ "--i": index }}>{letter}</span>)}</span></a>
+        {/* delight.js writes the name of the section being read here. */}
+        <span className="replica-nav__section" data-nav-section aria-hidden="true" />
         <button type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="replica-menu" onClick={() => setOpen((value) => !value)}>
           {open ? <span className="replica-nav__close" aria-hidden="true" /> : <span className="replica-nav__dots" aria-hidden="true"><i /><i /><i /></span>}
         </button>
@@ -72,12 +74,41 @@ function SocialIcon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 19.6c-4.7 1.4-4.7-2.3-6.5-2.8m13 5.2v-3.5c0-1 .1-1.7-.5-2.4 3.2-.4 6.5-1.6 6.5-7.1a5.5 5.5 0 0 0-1.5-3.9 5.2 5.2 0 0 0-.1-3.9s-1.2-.4-4 1.5a13.7 13.7 0 0 0-7.2 0C5.2.8 4 1.2 4 1.2a5.2 5.2 0 0 0-.1 3.9A5.5 5.5 0 0 0 2.4 9c0 5.5 3.3 6.7 6.5 7.1-.5.5-.6 1.1-.6 2.4V22" /></svg>;
 }
 
+// The signature row: each link is a pill with its icon, name and handle, so a visitor knows
+// where it goes before clicking. Email copies the address instead of relying on a mail app,
+// and says so; if copying is blocked it falls back to the mailto link.
 function SocialLinks() {
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async (event, href) => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(replicaContent.contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = href;
+    }
+  };
   return (
     <div className="replica-socials" aria-label="Social links">
-      {replicaContent.socials.map((social) => (
-        <a href={social.href} key={social.label} aria-label={social.label} target={social.href.startsWith("mailto:") ? undefined : "_blank"} rel={social.href.startsWith("mailto:") ? undefined : "noreferrer"}><SocialIcon name={social.icon} /></a>
-      ))}
+      {replicaContent.socials.map((social) => {
+        const isEmail = social.href.startsWith("mailto:");
+        return (
+          <a
+            href={social.href}
+            key={social.label}
+            className={`replica-social is-${social.icon}`}
+            aria-label={isEmail ? "Copy Henry’s email address" : `${social.label}, ${social.handle}`}
+            target={isEmail ? undefined : "_blank"}
+            rel={isEmail ? undefined : "noreferrer"}
+            onClick={isEmail ? (event) => copyEmail(event, social.href) : undefined}
+          >
+            <span className="replica-social__icon" aria-hidden="true"><SocialIcon name={social.icon} /></span>
+            <span className="replica-social__name">{isEmail ? "Email" : social.label}</span>
+            <small aria-live={isEmail ? "polite" : undefined}>{isEmail ? (copied ? "copied" : "copy") : social.handle}</small>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -109,6 +140,101 @@ function getContactVariant(initialProject = "") {
     successSubtitle: "I’ll review the pressure point and reply with the first evidence to inspect and the most practical next step.",
     source: "V2 commerce contact form",
   };
+}
+
+// The contact form written as a short note to Henry, with blanks to fill. It sends the same
+// fields as the boxed form (name, email, inquiry_intent, work_arrangement, description).
+const INTENT_OPTIONS = [
+  ["Full-time role", "a full-time role"],
+  ["Contract role", "a contract role"],
+  ["Freelance project", "a freelance project"],
+  ["Technical collaboration", "a collaboration"],
+  ["General inquiry", "something else"],
+];
+const ARRANGEMENT_OPTIONS = [
+  ["", "any arrangement"],
+  ["Remote", "working remotely"],
+  ["Hybrid in Lagos", "hybrid in Lagos"],
+  ["On-site in Lagos", "on-site in Lagos"],
+  ["Relocation discussion", "with relocation"],
+];
+
+function SentenceForm({ formRef, formId, initialProject, errors, status, onSubmit, submitLabel }) {
+  const errorList = [errors.name, errors.intent, errors.email, errors.description].filter(Boolean);
+  const invalid = (key) => (errors[key] ? true : undefined);
+  return (
+    <form ref={formRef} className="replica-contact-form replica-contact-form--sentence" onSubmit={onSubmit} noValidate>
+      <input type="hidden" name="inquiry_context" value={initialProject} />
+      <p className="replica-sentence">
+        Hi Henry, I'm{" "}
+        <input id={`${formId}-name`} name="name" size={11} placeholder="your name" autoComplete="name" aria-label="Your name" aria-invalid={invalid("name")} />
+        {" "}and I'd like to talk about{" "}
+        <span className="replica-sentence__select">
+          <select id={`${formId}-intent`} name="inquiry_intent" defaultValue="" aria-label="What you are reaching out about" aria-invalid={invalid("intent")}>
+            <option value="" disabled>pick one</option>
+            {INTENT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </span>
+        ,{" "}
+        <span className="replica-sentence__select">
+          <select id={`${formId}-arrangement`} name="work_arrangement" defaultValue="" aria-label="Work arrangement">
+            {ARRANGEMENT_OPTIONS.map(([value, label]) => <option key={label} value={value}>{label}</option>)}
+          </select>
+        </span>
+        . You can reach me at{" "}
+        <input id={`${formId}-email`} name="email" type="email" size={17} placeholder="you@company.com" autoComplete="email" aria-label="Your email" aria-invalid={invalid("email")} />.
+      </p>
+      <label className="replica-sentence__note" htmlFor={`${formId}-project`}>
+        <span>A few words about it</span>
+        <textarea id={`${formId}-project`} name="description" placeholder="The role, the project, or the question" aria-invalid={invalid("description")} />
+      </label>
+      {errorList.length > 0 && <p className="replica-sentence__errors" role="alert">{errorList.join(" ")}</p>}
+      <div className="replica-sentence__actions">
+        <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : submitLabel}</button>
+        <CopyEmail />
+      </div>
+      <p className="replica-contact-form__status" role={status === "error" ? "alert" : undefined} aria-live="polite">{status === "error" ? CONTACT_ERROR_MESSAGE : ""}</p>
+    </form>
+  );
+}
+
+// For people who would rather write from their own inbox.
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const email = replicaContent.contact.email;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+  return <button type="button" className="replica-copy-email" onClick={copy} aria-live="polite">{copied ? "Email copied" : "Copy email instead"}</button>;
+}
+
+// Henry's local time, so a visitor knows when a reply is likely.
+function useLagosTime() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" }).format(now);
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "numeric", hourCycle: "h23" }).format(now));
+  return { time, night: hour >= 21 || hour < 7 };
+}
+
+function ContactStatus() {
+  const { time, night } = useLagosTime();
+  return (
+    <p className="replica-contact__status">
+      <span className="replica-contact__open">Open to roles and projects</span>
+      <span>{time} in Lagos</span>
+      <span>{night ? "Asleep now, replies in the morning" : "Replies within one business day"}</span>
+    </p>
+  );
 }
 
 function ContactForm({ initialProject = "", formId = "replica", variant }) {
@@ -152,6 +278,15 @@ function ContactForm({ initialProject = "", formId = "replica", variant }) {
       setStatus("error");
     }
   };
+
+  if (variant.collectRoleIntent) {
+    return (
+      <>
+        <SentenceForm formRef={formRef} formId={formId} initialProject={initialProject} errors={errors} status={status} onSubmit={submit} submitLabel="Send" />
+        {status === "sent" && <ConfettiSuccess title={variant.successTitle} subtitle={variant.successSubtitle} onClose={() => { formRef.current?.reset(); setErrors({}); setStatus("idle"); }} />}
+      </>
+    );
+  }
 
   return (
     <>
@@ -203,7 +338,7 @@ export function ContactSection({ sectionId = "contact", initialProject = "", for
     <section className={`replica-contact${variant.eyebrow ? " replica-contact--commerce" : ""}`} id={sectionId || undefined}>
       <div className="replica-end-container replica-contact__grid">
         <div className="replica-contact__copy">
-          <div>{variant.eyebrow && <span className="replica-contact__eyebrow">{variant.eyebrow}</span>}<h2>{variant.heading}</h2><p>{variant.introduction}</p></div>
+          <div>{variant.eyebrow && <span className="replica-contact__eyebrow">{variant.eyebrow}</span>}<h2>{variant.collectRoleIntent ? <>Let’s talk<span className="replica-contact__dot">.</span></> : variant.heading}</h2><p>{variant.introduction}</p>{variant.collectRoleIntent && <ContactStatus />}</div>
           <SocialLinks />
         </div>
         <ContactForm initialProject={initialProject} formId={formId} variant={variant} />
@@ -260,7 +395,7 @@ function RisingWordmark({ word }) {
   const fit = Math.min(1, WORDMARK_REFERENCE_LENGTH / Math.max(1, word.length));
   return (
     <strong className="replica-footer__wordmark" aria-hidden="true" style={{ "--wordmark-fit": fit }}>
-      <span className="replica-footer__wordmark-text">{word}</span>
+      <span className="replica-footer__wordmark-text" data-wave>{[...word].map((letter, index) => <span key={index} data-letter style={{ "--i": index }}>{letter}</span>)}</span>
     </strong>
   );
 }
@@ -272,10 +407,11 @@ export function SiteFooter({ brand = replicaContent }) {
         <div className="replica-footer__grid">
           <p className="replica-footer__statement">{brand.footerStatement.map((line) => <span key={line}>{line}</span>)}</p>
           <nav className="replica-footer__links" aria-label="Footer navigation">
-            <h2>/Quick links</h2>
-            <div>{brand.navigation.map((item) => <a className="site-quick-link" href={item.href} key={item.label} target={item.target} rel={item.target === "_blank" ? "noopener" : undefined}>{item.label}</a>)}</div>
+            <h2>Quick links</h2>
+            {/* The email column beside this is the contact route, so a Contact link here would repeat it. */}
+            <div>{brand.navigation.filter((item) => !/#contact\b|\/contact\/?$/i.test(item.href)).map((item) => <a className="site-quick-link" href={item.href} key={item.label} target={item.target} rel={item.target === "_blank" ? "noopener" : undefined}>{item.label}</a>)}</div>
           </nav>
-          <div className="replica-footer__contact"><h2>/Contact</h2><a href={`mailto:${brand.contact.email}`}>{brand.contact.email}</a></div>
+          <div className="replica-footer__contact"><h2>Email</h2><a href={`mailto:${brand.contact.email}`}>{brand.contact.email}</a></div>
         </div>
         <RisingWordmark word={brand.wordmark} />
       </div>

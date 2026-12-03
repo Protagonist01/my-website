@@ -15,6 +15,7 @@ Final assets: `assets/images/v2-work/covers/*-mockup.webp`. Lossy WebP encoding 
 These two follow the same direction but are composed from real demo screens, not generated. Each is an HTML layout rendered at 1536 × 1024 with headless Edge and saved as WebP quality 86 to `public/portfolio-sync/<id>/cover-mockup.webp`. Every number and label on them comes from the fictional demo data.
 
 - Olist Support Agent: deep teal backdrop. The window is the support desk at the reviewer step (fictional order SIM-ORD-1042, $37.25), cropped from the explainer video's reviewer frame. The overlapping card is the customer's real confirmation panel from the same video. Tagline: "Refunds move only with customer consent."
+- Beautiful MD: warm charcoal backdrop. The window is the reader's "Charts and export" sample (`reader.png`). The overlapping card is the "Monthly readers" bar chart cropped from `chart.png`. Tagline: "Plain Markdown, set like a book."
 - Revenue Integrity: terracotta backdrop. The window is the walkthrough's "02 / Evidence & finding" screen (35.00 issued, 30.00 expected, −5.00). The overlapping card is drawn in the walkthrough's own styling and labelled with its "03 · Independent review" step, using the same figures. Tagline: "Every correction signed off by a second person."
 
 ## realtime-chat-mockup

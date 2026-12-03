@@ -84,8 +84,7 @@
 .replica-services__sticky { position: sticky; top: 0; display: grid; height: var(--replica-vh); overflow: hidden; align-items: center; }
 .replica-services__inner { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: clamp(90px, 12vh, 130px) 0 12px; }
 .replica-services__inner > h2 { margin: 0 0 clamp(48px, 8vh, 76px); font-size: var(--section-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
-.replica-services article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; min-height: 136px; border-bottom: 1px solid rgba(17,17,17,.11); color: inherit; }
-.replica-services article:last-child { border-bottom: 0; }
+.replica-services article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; min-height: 136px; color: inherit; }
 .replica-services h3 { margin: 0; font-size: 31px; font-weight: 500; letter-spacing: -.025em; }
 .replica-services p { display: flex; align-items: center; gap: 11px; margin: 0; color: var(--muted); font-size: 17px; }
 .replica-services p i { color: #111; font-style: normal; }
@@ -543,3 +542,154 @@
 @media (max-width: 700px) {
   .replica-stack__label { font-size: 20px; line-height: 1.02; }
 }
+
+/* ---------- Let's talk: the contact form as a short note with blanks to fill ---------- */
+.replica-contact__dot { display: inline-block; color: #c9a74c; transition: transform .5s cubic-bezier(.22, .8, .24, 1); }
+.replica-contact__copy h2:hover .replica-contact__dot { transform: translateY(-.16em) scale(1.12); }
+.replica-contact__status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 22px 0 0 !important; color: var(--muted); font: 500 12px/1.4 var(--mono) !important; }
+.replica-contact__open { display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 999px; background: rgba(63, 143, 106, .12); color: #2f7a57; }
+.replica-contact__open::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; animation: replica-status-pulse 2.4s ease-in-out infinite; }
+@keyframes replica-status-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 143, 106, .45); } 60% { box-shadow: 0 0 0 6px rgba(63, 143, 106, 0); } }
+
+.replica-contact-form--sentence {
+  min-height: 0;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(17, 17, 17, .06);
+  border-radius: 18px;
+  background: #fbfaf6;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(17, 17, 15, .06), 0 18px 50px rgba(17, 17, 15, .1);
+  align-self: center;
+}
+.replica-sentence { margin: 0; font: 400 clamp(22px, 2.2vw, 29px)/1.75 "Newsreader Variable", Georgia, serif; letter-spacing: -.01em; }
+.replica-contact-form--sentence .replica-sentence input,
+.replica-contact-form--sentence .replica-sentence select {
+  display: inline;
+  width: auto;
+  min-width: 4ch;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0 .12em;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(17, 17, 17, .35);
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  field-sizing: content;
+  vertical-align: baseline;
+  transition: border-color .25s ease, background-color .25s ease;
+}
+.replica-contact-form--sentence .replica-sentence select {
+  padding-right: .95em;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #66655f 50%), linear-gradient(-45deg, transparent 50%, #66655f 50%);
+  background-position: right .32em center, right .05em center;
+  background-repeat: no-repeat;
+  background-size: .27em .27em;
+  cursor: pointer;
+}
+.replica-contact-form--sentence .replica-sentence select option { background: #fbfaf6; color: #111; font: 16px "Instrument Sans Variable", sans-serif; }
+.replica-sentence input::placeholder { color: rgba(17, 17, 17, .38); font-style: italic; opacity: 1; }
+.replica-contact-form--sentence .replica-sentence input:focus,
+.replica-contact-form--sentence .replica-sentence select:focus { outline: 0; border-bottom: 1.5px solid #c9a74c; background-color: rgba(210, 180, 95, .16); }
+.replica-contact-form--sentence .replica-sentence input:focus-visible,
+.replica-contact-form--sentence .replica-sentence select:focus-visible { outline: 0; }
+.replica-contact-form--sentence [aria-invalid="true"] { border-bottom-color: #c0563c !important; }
+.replica-sentence__note { display: grid; gap: 8px; margin-top: 22px; }
+.replica-sentence__note span { color: var(--muted); font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.replica-sentence__note textarea { display: block; width: 100%; min-height: 96px; padding: 12px 14px; border: 1px solid rgba(17, 17, 17, .14); border-radius: 12px; outline: 0; background: #f3f1ea; color: var(--ink); font: 400 16px/1.55 "Instrument Sans Variable", sans-serif; resize: vertical; transition: border-color .2s ease; }
+.replica-sentence__note textarea:focus { border-color: var(--ink); }
+.replica-sentence__note textarea[aria-invalid="true"] { border-color: #c0563c; }
+.replica-sentence__errors { margin: 12px 0 0; color: #a8432c; font-size: 13px; line-height: 1.45; }
+.replica-sentence__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.replica-sentence__actions button[type="submit"] { height: 46px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ink); color: #f4f3ed; font: 500 15px/1 "Instrument Sans Variable", sans-serif; cursor: pointer; transition: transform .3s cubic-bezier(.22, .8, .24, 1), box-shadow .3s ease; }
+.replica-sentence__actions button[type="submit"]:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(17, 17, 15, .16); }
+.replica-sentence__actions button[type="submit"]:disabled { cursor: wait; opacity: .7; }
+.replica-copy-email { height: 40px; padding: 0 16px; border: 1px solid rgba(17, 17, 17, .16); border-radius: 999px; background: transparent; color: var(--muted); font: 500 13px/1 "Instrument Sans Variable", sans-serif; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.replica-copy-email:hover { border-color: var(--ink); color: var(--ink); }
+.replica-sentence__actions button:focus-visible { outline: 2px solid #c9a74c; outline-offset: 3px; }
+
+/* Mid-sized screens: the heading takes its own row instead of a squeezed column. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .replica-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+  .replica-contact__copy { min-height: 0; gap: 28px; }
+  .replica-contact__copy h2 { font-size: 68px; }
+}
+@media (max-width: 700px) {
+  .replica-contact-form--sentence { min-height: 0; padding: 20px 18px; }
+  .replica-sentence { font-size: 21px; line-height: 1.8; }
+  .replica-contact__status { gap: 8px 12px; font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replica-contact__open::before { animation: none; }
+}
+
+/* ---------- Capabilities: a stack of paper ----------
+   Each capability is a sheet laid over the one before it, casting a soft shadow upward and
+   stepping a little to the right. `translate` is used (not `transform`) because GSAP owns
+   the cards' transform for the scroll reveal. */
+.replica-services__list { padding-right: 28px; }
+.replica-services article {
+  position: relative;
+  padding: 0 clamp(22px, 3vw, 38px);
+  border-radius: 16px;
+  background: #faf9f5;
+  box-shadow: 0 -1px 0 rgba(17, 17, 15, .04), 0 -14px 30px -18px rgba(17, 17, 15, .28);
+  transition: translate .55s cubic-bezier(.22, .8, .24, 1), box-shadow .55s ease;
+}
+.replica-services article:first-child { box-shadow: 0 1px 2px rgba(17, 17, 15, .06), 0 8px 24px rgba(17, 17, 15, .07), 0 24px 60px rgba(17, 17, 15, .06); }
+.replica-services article + article { margin-top: -10px; }
+.replica-services article:nth-child(2) { background: #f3f1ea; translate: 12px 0; }
+.replica-services article:nth-child(3) { background: #ecE9e0; translate: 24px 0; }
+@media (hover: hover) {
+  .replica-services article:hover { translate: 0 -3px; box-shadow: 0 -1px 0 rgba(17, 17, 15, .04), 0 -18px 36px -18px rgba(17, 17, 15, .32); }
+}
+@media (max-width: 700px) {
+  .replica-services__list { padding-right: 14px; }
+  .replica-services article { padding: 16px 18px 18px; }
+  .replica-services article + article { margin-top: -8px; }
+  .replica-services article:nth-child(2) { translate: 7px 0; }
+  .replica-services article:nth-child(3) { translate: 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replica-services article { transition: none; }
+}
+
+/* Phones: tight shadows on the Capabilities sheets (see case.css for why). */
+@media (max-width: 700px) {
+  .replica-services article { box-shadow: 0 -1px 0 rgba(17, 17, 15, .05), 0 -6px 12px -8px rgba(17, 17, 15, .22); }
+  .replica-services article:first-child { box-shadow: 0 1px 2px rgba(17, 17, 15, .07), 0 6px 14px -6px rgba(17, 17, 15, .12); }
+}
+
+/* ---------- Social links: the signature row ----------
+   Pills with the icon, the name and the handle. The icon well fills with ink on hover. */
+.replica-socials { flex-wrap: wrap; gap: 9px; }
+.replica-socials a.replica-social { display: inline-flex; width: auto; height: 44px; gap: 9px; align-items: center; padding: 0 16px 0 6px; border-radius: 999px; background: #faf9f5; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(17, 17, 15, .06), 0 6px 16px rgba(17, 17, 15, .08); transition: transform .35s cubic-bezier(.34, 1.36, .64, 1), box-shadow .3s ease; }
+.replica-socials a.replica-social:hover { background: #faf9f5; color: var(--ink); transform: translateY(-2px); box-shadow: 0 1px 2px rgba(17, 17, 15, .06), 0 12px 28px rgba(17, 17, 15, .12); }
+.replica-social__icon { display: grid; width: 32px; height: 32px; border-radius: 50%; background: #efede6; place-items: center; transition: background-color .3s ease, color .3s ease; }
+.replica-social__icon svg { width: 17px; height: 17px; }
+.replica-socials a.replica-social:hover .replica-social__icon { background: var(--ink); color: #f4f3ed; }
+.replica-social__name { font: 500 14.5px/1 "Instrument Sans Variable", sans-serif; }
+.replica-social small { color: #8f8d84; font: 400 12px/1 var(--mono); }
+.replica-socials a.replica-social:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .replica-socials { gap: 8px; }
+  .replica-socials a.replica-social { height: 40px; padding-right: 13px; }
+  .replica-social__icon { width: 28px; height: 28px; }
+  .replica-social__name { font-size: 13.5px; }
+  .replica-social small { font-size: 11px; }
+}
+
+/* Brand colours on hover: each icon well fills with its own brand colour, and the pill's
+   shadow picks up a faint tint of it. */
+.replica-social { --brand: var(--ink); --brand-soft: rgba(17, 17, 15, .12); }
+.replica-social.is-github { --brand: #181717; --brand-soft: rgba(24, 23, 23, .16); }
+.replica-social.is-linkedin { --brand: #0a66c2; --brand-soft: rgba(10, 102, 194, .2); }
+.replica-social.is-instagram { --brand: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); --brand-soft: rgba(221, 42, 123, .2); }
+.replica-social.is-gmail { --brand: #ea4335; --brand-soft: rgba(234, 67, 53, .2); }
+.replica-socials a.replica-social:hover .replica-social__icon,
+.replica-socials a.replica-social:focus-visible .replica-social__icon { background: var(--brand); color: #fff; }
+.replica-socials a.replica-social:hover { box-shadow: 0 1px 2px rgba(17, 17, 15, .06), 0 12px 28px var(--brand-soft); }
+.replica-socials a.replica-social:hover .replica-social__name { color: var(--ink); }
