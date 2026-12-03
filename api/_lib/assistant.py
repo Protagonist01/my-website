@@ -209,7 +209,56 @@ def _retrieve_knowledge(query: str, page: str, brand: str = DEFAULT_BRAND) -> di
         "content": "\n\n".join(parts),
         "count": len(bounded),
         "headings": [section["heading"] for section in bounded],
+        "sections": bounded,
     }
+
+
+# Sections that steer the assistant rather than describe Henry's work. They are never shown to
+# a visitor as the source of an answer.
+NON_CITABLE_HEADINGS = FOUNDATIONAL_GROUNDED_HEADINGS | {
+    "Knowledge base overview", "Purpose", "Project Evidence Rules", "Case Study Editorial Plan",
+    "Approved GitHub Scope", "Service Recommendation Logic", "Approved V2 Navigation",
+    "Portfolio Interaction Notes", "Contextual Suggestion Library", "Common Questions and Grounded Answers",
+    "Public Source Registry", "Commerce Proof and Evidence Labels", "Approved StoreCraft Routes",
+    "Questions About Henry's Wider Work", "Common Questions",
+}
+SOURCE_STOP_WORDS = STOP_WORDS | {
+    "they", "them", "their", "there", "these", "those", "than", "then", "will", "just", "more",
+    "most", "some", "such", "each", "both", "only", "other", "over", "very", "well", "work",
+    "works", "built", "like", "here", "being", "been", "were", "while", "using", "used",
+}
+
+
+def _cite_sources(answer: str, sections: list[dict[str, str]], limit: int = 2) -> list[str]:
+    """Name the knowledge sections an answer most plainly draws on.
+
+    Scores each retrieved, citable section by how many distinct words of the answer it
+    contains, and keeps the strongest one or two. A section must share several words with
+    the answer to count, so a short or generic reply cites nothing rather than a guess.
+    """
+    words = {
+        word for word in re.findall(r"[a-z0-9][a-z0-9-]{3,}", answer.lower())
+        if word not in SOURCE_STOP_WORDS
+    }
+    if not words:
+        return []
+    scored = []
+    for section in sections:
+        if section["heading"] in NON_CITABLE_HEADINGS:
+            continue
+        content = section["content"].lower()
+        matches = sum(1 for word in words if word in content)
+        if matches < 4:
+            continue
+        # A very long section contains almost any word, so matches are weighed against length
+        # and a focused section outranks a catch-all one that merely mentions the same terms.
+        density = matches / max(1.0, (len(content) / 1_000) ** .5)
+        scored.append((density, section["heading"]))
+    scored.sort(key=lambda item: -item[0])
+    if not scored:
+        return []
+    best = scored[0][0]
+    return [heading for score, heading in scored[:limit] if score >= best * .6]
 
 
 BRAND_PROMPTS = {
@@ -453,6 +502,7 @@ def _request_provider(provider: dict[str, Any], messages: list[dict[str, str]], 
         messages[-1]["content"],
         brand,
     )
+    parsed["sources"] = _cite_sources(parsed["message"], retrieved["sections"])
     raw_usage = response_payload.get("usage", {}) if isinstance(response_payload.get("usage"), dict) else {}
     input_tokens = raw_usage.get("input_tokens", raw_usage.get("prompt_tokens", 0))
     output_tokens = raw_usage.get("output_tokens", raw_usage.get("completion_tokens", 0))

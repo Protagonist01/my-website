@@ -211,8 +211,7 @@ button, a { color: inherit; }
 /* The header row is a fixed height, so a wrapped heading ran through its rule between ~1000px
    and ~1400px. Scale the heading to its column (it needs ~7.1x its size) and keep it on one line. */
 .v2-works-panel__header { container-type: inline-size; --works-heading-size: min(var(--section-heading-size), calc((100cqi - var(--works-number-height)) / 7.1)); }
-.v2-works-panel__header h2 { white-space: nowrap; }
-.v2-works-panel__header { display: grid; grid-template-columns: 1fr var(--works-number-height); align-items: start; height: var(--works-number-height); border-bottom: 1px solid rgba(10, 10, 9, .48); }
+.v2-works-panel__header h2 { white-space: nowrap; }.v2-works-panel__header { display: grid; grid-template-columns: 1fr var(--works-number-height); align-items: start; height: var(--works-number-height); border-bottom: 1px solid rgba(10, 10, 9, .48); }
 .v2-works-panel__header h2 { margin: 0; padding-top: .05rem; font-size: var(--works-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
 .v2-works-panel__number { height: var(--works-number-height); overflow: hidden; }
 .v2-works-panel__number [data-work-number-rail] { position: relative; height: 100%; }
@@ -268,6 +267,64 @@ button, a { color: inherit; }
 }
 .site-quick-link:hover { background: var(--quick-link-hover-fill); color: var(--quick-link-hover-ink); }
 .site-quick-link:focus-visible { outline: 2px solid var(--quick-link-focus, var(--quick-link-ink)); outline-offset: 3px; }
+
+/* Featured Projects actions: a solid case study button, a lighter demo button, quiet text
+   links. On phones they fuse into one capsule with short labels. */
+.v2-work-label--short { display: none; }
+.v2-work-btn {
+  --work-ease: cubic-bezier(.22, .8, .24, 1);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: .6rem;
+  height: 42px;
+  border-radius: 999px;
+  font: 500 14px/1 "Instrument Sans Variable", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.v2-work-btn--primary { padding: 0 1.25rem; overflow: hidden; background: var(--ink); color: var(--paper-bright); box-shadow: 0 2px 6px rgba(17, 17, 15, .14); transition: box-shadow .35s var(--work-ease), transform .35s var(--work-ease); }
+.v2-work-btn--primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-low); }
+.v2-work-btn__roll { display: block; height: 1.1em; overflow: hidden; line-height: 1.1; }
+.v2-work-btn__roll > span { position: relative; display: block; transition: transform .45s var(--work-ease); }
+.v2-work-btn__roll > span::after { position: absolute; top: calc(100% + .4em); left: 0; content: attr(data-label); }
+.v2-work-btn--ghost { padding: 0 1rem 0 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); transition: border-color .25s ease, background-color .25s ease; }
+.v2-work-btn--ghost:hover { border-color: var(--ink); background: var(--paper-bright); }
+.v2-work-btn__play { display: grid; width: 30px; height: 30px; border-radius: 50%; background: #e4e1d6; place-items: center; font-size: 8px; padding-left: 2px; transition: background-color .25s ease, color .25s ease; }
+.v2-work-btn--ghost:hover .v2-work-btn__play { background: var(--ink); color: var(--paper-bright); }
+.v2-work-link { position: relative; padding: .7rem .1rem; color: var(--muted); font: 500 14px/1 "Instrument Sans Variable", sans-serif; text-decoration: none; white-space: nowrap; transition: color .2s ease; }
+.v2-work-link::after { position: absolute; right: .1rem; bottom: .45rem; left: .1rem; height: 1px; background: currentcolor; content: ""; transform: scaleX(.0001); transform-origin: right; transition: transform .45s cubic-bezier(.22, .8, .24, 1); }
+.v2-work-link:hover { color: var(--ink); }
+.v2-work-link:hover::after { transform: none; transform-origin: left; }
+.v2-work-btn:focus-visible, .v2-work-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .v2-work-btn--primary:hover .v2-work-btn__roll > span, .v2-work-btn--primary:focus-visible .v2-work-btn__roll > span { transform: translateY(calc(-100% - .4em)); }
+}
+
+@media (max-width: 620px) {
+  .v2-works-entry__actions, .v2-works-mobile .v2-works-entry__actions {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    background: #e4e1d6;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .v2-work-label--long { display: none; }
+  .v2-work-label--short { display: inline; }
+  .v2-work-btn, .v2-work-link { height: 38px; padding: 0 .9rem; border: 0; border-radius: 999px; font-size: 13.5px; }
+  .v2-work-btn--primary { gap: .45rem; padding-right: .9rem; background: var(--paper-bright); color: var(--ink); box-shadow: 0 2px 8px rgba(17, 17, 15, .12); }
+  .v2-work-btn--ghost { gap: .4rem; padding-left: .75rem; background: transparent; color: var(--muted); }
+  .v2-work-btn__play { width: auto; height: auto; padding: 0; background: none; font-size: 7px; }
+  .v2-work-link { display: inline-flex; align-items: center; }
+  .v2-work-link::after { display: none; }
+}
 
 .v2-product-orbit { position: relative; display: grid; width: 10rem; margin: 3rem auto; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; place-items: center; }
 .v2-product-orbit i { position: absolute; inset: 1rem; border: 1px dashed #d3ab64; border-radius: inherit; animation: v2-orbit 12s linear infinite; }
@@ -1025,3 +1082,66 @@ button, a { color: inherit; }
   .v2-success-card p,
   .v2-success-card__dismiss { animation: none; }
 }
+
+/* ---------- Delight (see delight.js) ---------- */
+
+::selection { background: rgba(210, 180, 95, .34); color: inherit; }
+
+/* Nav pill: the section being read, rolling in from below. */
+.replica-nav__top { gap: 12px; }
+.replica-nav__section { position: relative; flex: 1; min-width: 0; height: 1.2em; overflow: hidden; color: rgba(245, 244, 239, .56); font: 500 11px/1.2 "IBM Plex Mono", monospace; letter-spacing: .04em; text-align: right; white-space: nowrap; }
+.replica-nav__section span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.replica-nav__section .is-entering { animation: hf-nav-roll .5s cubic-bezier(.22, .8, .24, 1) both; }
+.replica-nav.is-open .replica-nav__section { opacity: 0; }
+@keyframes hf-nav-roll { from { opacity: 0; transform: translateY(90%); } }
+
+/* "henry" wave */
+.replica-nav__name { display: inline-flex; }
+[data-wave] > span { display: inline-block; }
+[data-wave].is-waving > span { animation: hf-wave .9s cubic-bezier(.22, .8, .24, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes hf-wave { 35% { transform: translateY(-.28em) rotate(-5deg); } 70% { transform: translateY(.04em); } }
+
+/* Footer wordmark leans toward the cursor (delight.js sets --lean from 0 to 1). */
+.replica-footer__wordmark [data-letter] { transform: translateY(calc(var(--lean, 0) * -.06em)); color: color-mix(in srgb, currentColor calc(100% - var(--lean, 0) * 100%), #d2b45f); transition: transform .45s cubic-bezier(.22, .8, .24, 1), color .45s ease; }
+.replica-footer__wordmark .is-waving [data-letter], .replica-footer__wordmark-text.is-waving > [data-letter] { transition: none; }
+
+/* Case study headings rise into place once. */
+.has-rise .v2-cs__title:not(.is-risen), .has-rise .v2-cs__chapter-question:not(.is-risen) { opacity: 0; transform: translateY(.45em); }
+.has-rise .v2-cs__title, .has-rise .v2-cs__chapter-question { transition: opacity .8s ease, transform .9s cubic-bezier(.22, .8, .24, 1); }
+
+/* The Featured Projects cover grows into the case page; everything else cross-fades. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .v2-cs__cover { view-transition-name: project-cover; }
+  ::view-transition-group(project-cover) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, .8, .24, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+}
+.arrived-by-transition .v2-cs__cover { animation: none; }
+
+/* Keyboard shortcuts sheet */
+.hf-keys { position: fixed; z-index: 500; inset: 0; display: grid; padding: 16px; background: rgba(10, 10, 9, .42); backdrop-filter: blur(4px); place-items: center; }
+.hf-keys[hidden] { display: none; }
+.hf-keys__panel { width: min(26rem, 100%); padding: 1.5rem 1.5rem 1.3rem; border-radius: 16px; background: #faf9f5; color: #111; box-shadow: 0 30px 70px rgba(0, 0, 0, .3); animation: hf-keys-in .4s cubic-bezier(.22, .8, .24, 1); }
+.hf-keys__panel h2 { margin: 0 0 .9rem; font: 400 1.7rem/1 "Newsreader Variable", Georgia, serif; letter-spacing: -.02em; }
+.hf-keys__panel dl { display: grid; margin: 0; }
+.hf-keys__panel dl > div { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .55rem 0; border-top: 1px solid #e4e1d6; font-size: .92rem; }
+.hf-keys__panel dd { margin: 0; }
+.hf-keys__panel kbd { display: inline-grid; min-width: 1.7rem; height: 1.7rem; padding: 0 .45rem; border: 1px solid #d6d3c8; border-bottom-width: 3px; border-radius: 6px; background: #fff; font: 500 .74rem/1 "IBM Plex Mono", monospace; place-items: center; }
+.hf-keys__panel p { margin: .9rem 0 0; color: #66655f; font-size: .82rem; }
+@keyframes hf-keys-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+
+/* Smooth wheel scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wave].is-waving > span { animation: none; }
+  .hf-keys__panel { animation: none; }
+}
+
+/* Featured Projects heading: no rule underneath. It carries the same gold full stop as
+   "Let's talk.", which ties the two headings together without a line or a box. */
+.v2-works-panel__header { border-bottom: 0; }
+.v2-heading-dot { display: inline-block; color: #c9a74c; transition: transform .5s cubic-bezier(.22, .8, .24, 1); }
+.v2-works-panel__header h2:hover .v2-heading-dot { transform: translateY(-.14em) scale(1.12); }

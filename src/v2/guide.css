@@ -2046,3 +2046,107 @@ body.hf-guide-max-open {
     transition-duration: .01ms !important;
   }
 }
+
+/* ---------- Redesign pass ----------
+   The panel sizes itself to the conversation instead of a fixed tall box, sits on brighter
+   paper with soft shadows instead of hairlines, offers its opening questions as a grid of
+   tiles, and keeps destructive actions in a menu. The greeting cloud is smaller so it nudges
+   rather than covers the page. Motion stays on transform and opacity. */
+
+.hf-guide { --hf-panel-paper: #fbfaf6; }
+.hf-guide--storecraft { --hf-panel-paper: #fbfaf6; }
+
+/* Smaller greeting cloud */
+.hf-guide-prompt { width: min(190px, calc(100vw - 96px)); min-height: 50px; padding: 4px 6px; bottom: 82px; }
+.hf-guide-prompt__cloud { --lobe: .76; }
+.hf-guide .hf-guide-prompt__question { min-height: 42px; padding: 6px 22px 6px 16px; font-size: 11.5px; font-weight: 600; }
+.hf-guide-prompt__dismiss { top: 1px; right: 1px; width: 22px; height: 22px; }
+.hf-guide-prompt__dismiss svg { width: 12px; height: 12px; }
+.hf-guide-prompt__trail i:first-child { right: 40px; bottom: -15px; width: 12px; height: 12px; }
+.hf-guide-prompt__trail i:last-child { right: 22px; bottom: -27px; width: 6px; height: 6px; }
+
+/* Panel sized to its content */
+@media (min-width: 761px) {
+  .hf-guide-shell { height: auto; max-height: min(640px, calc(100svh - 44px)); }
+  .hf-guide-panel { height: auto; max-height: inherit; }
+  .hf-guide.is-maximized .hf-guide-shell { max-height: none; }
+  .hf-guide.is-maximized .hf-guide-panel { height: 100%; }
+}
+.hf-guide-panel { border: 0; background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 14px 40px rgba(var(--hf-tint), .12), 0 40px 90px rgba(var(--hf-tint), .1); }
+.hf-guide-header { border-bottom: 0; background: color-mix(in srgb, var(--hf-panel-paper) 92%, transparent); }
+.hf-guide-header__identity small { font-size: 13px; }
+
+/* Opening questions as numbered tiles; follow-ups as wrapping pills */
+.hf-guide-suggestions { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; counter-reset: hf-starter; }
+.hf-guide-suggestions button { width: auto; max-width: 100%; min-height: 36px; padding: 8px 13px; flex: 0 1 auto; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px rgba(var(--hf-tint), .16); color: var(--hf-muted); font-size: 13px; transition: color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide-suggestions button:hover { border: 0; background: rgba(var(--hf-accent-rgb), .06); box-shadow: inset 0 0 0 1px rgba(var(--hf-accent-rgb), .55); color: var(--hf-text); }
+.hf-guide-suggestions.is-starter { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.hf-guide-suggestions.is-starter button { display: grid; gap: 8px; align-content: start; justify-items: start; min-height: 74px; padding: 12px 13px; border-radius: 14px; background: rgba(var(--hf-tint), .04); box-shadow: none; color: var(--hf-text); font-weight: 500; counter-increment: hf-starter; }
+.hf-guide-suggestions.is-starter button::before { display: grid; width: 22px; height: 22px; border-radius: 7px; background: rgba(var(--hf-accent-rgb), .1); color: var(--hf-accent); content: "0" counter(hf-starter); font: 700 10.5px/22px "IBM Plex Mono", monospace; text-align: center; }
+.hf-guide-suggestions.is-starter button:hover { background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 8px 18px rgba(var(--hf-tint), .1); transform: translateY(-2px); }
+.hf-guide-message__actions button { justify-content: flex-start; }
+
+/* Composer: a softer well, with an honest note and a direct line to Henry underneath. */
+.hf-guide-composer { padding-top: 12px; padding-bottom: 14px; border-top: 0; background: var(--hf-panel-paper); box-shadow: 0 -1px 0 rgba(var(--hf-tint), .08); }
+
+@media (max-width: 760px) {
+  .hf-guide-prompt { width: min(150px, calc(100vw - 96px)); min-height: 44px; bottom: 80px; }
+  .hf-guide-prompt__cloud { --lobe: .66; }
+  .hf-guide .hf-guide-prompt__question { min-height: 38px; padding: 5px 18px 5px 13px; font-size: 10.5px; }
+  .hf-guide-suggestions.is-starter button { min-height: 66px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* An odd starter question spans the row instead of sitting alone. */
+.hf-guide-suggestions.is-starter button:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; grid-auto-flow: column; grid-template-columns: auto 1fr; align-items: center; }
+
+@media (max-width: 760px) {
+  .hf-guide-shell { height: auto; max-height: min(84svh, 660px); }
+  .hf-guide-panel { height: auto; max-height: inherit; }
+  .hf-guide.is-maximized .hf-guide-panel { height: 100%; }
+}
+
+
+/* ---------- Header icons, context bar, answer extras, note row ---------- */
+.hf-guide-header__actions { gap: 2px; }
+.hf-guide-header__actions button svg { width: 18px; height: 18px; }
+
+/* "You're on Featured Projects · Ask about this" */
+.hf-guide-context { display: flex; align-items: center; gap: 10px; margin: 2px 14px 0; padding: 9px 10px 9px 13px; border-radius: 12px; background: rgba(var(--hf-tint), .045); color: var(--hf-muted); font-size: 13px; line-height: 1.3; animation: hf-guide-context-in .45s cubic-bezier(.22, .8, .24, 1) both; }
+.hf-guide-context span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hf-guide-context b { color: var(--hf-text); font-weight: 600; }
+.hf-guide .hf-guide-context button { flex: none; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(var(--hf-accent-rgb), .1); color: var(--hf-accent); font-size: 12.5px; font-weight: 650; cursor: pointer; transition: background-color .2s ease, transform .3s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide .hf-guide-context button:hover:not(:disabled) { background: rgba(var(--hf-accent-rgb), .16); transform: translateY(-1px); }
+.hf-guide .hf-guide-context button:disabled { opacity: .5; cursor: default; }
+@keyframes hf-guide-context-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Project cards and sources under an answer */
+.hf-guide-extras { display: grid; gap: 10px; margin-top: 12px; }
+.hf-guide-cards { display: grid; gap: 7px; }
+.hf-guide-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px; border-radius: 14px; background: rgba(var(--hf-tint), .04); color: inherit; text-decoration: none; animation: hf-guide-context-in .5s cubic-bezier(.22, .8, .24, 1) both; transition: background-color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide-card:hover { background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 8px 18px rgba(var(--hf-tint), .1); transform: translateY(-1px); }
+.hf-guide-card:focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 2px; }
+.hf-guide-card__thumb { display: block; height: 52px; overflow: hidden; border-radius: 9px; }
+.hf-guide-card__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hf-guide-card__text { display: grid; gap: 2px; min-width: 0; }
+.hf-guide-card__text b { font-size: 14px; font-weight: 650; line-height: 1.25; }
+.hf-guide-card__text small { display: -webkit-box; overflow: hidden; color: var(--hf-muted); font-size: 12.5px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.hf-guide-card__text em { color: var(--hf-accent); font-size: 12px; font-style: normal; font-weight: 650; }
+.hf-guide-sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.hf-guide-sources span { padding: 4px 9px; border-radius: 7px; background: rgba(var(--hf-tint), .05); color: var(--hf-muted); font: 500 11.5px/1.3 "IBM Plex Mono", monospace; }
+
+/* Note row: its own line, readable size, and a proper tap target for the direct line. */
+.hf-guide-composer > .hf-guide-composer__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; max-width: 720px; min-height: 0; margin: 12px auto 0; padding: 0 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--hf-subtle); font-size: 12.5px; line-height: 1.4; }
+.hf-guide-composer > .hf-guide-composer__note:focus-within { border: 0; box-shadow: none; }
+.hf-guide .hf-guide-composer > .hf-guide-composer__note > button { display: inline-flex; align-items: center; width: auto; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(var(--hf-tint), .06); box-shadow: none; color: var(--hf-text); font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.hf-guide .hf-guide-composer > .hf-guide-composer__note > button:hover { background: rgba(var(--hf-accent-rgb), .1); color: var(--hf-accent); transform: none; }
+.hf-guide-composer__note button:focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .hf-guide-context { margin-inline: 12px; font-size: 12.5px; }
+  .hf-guide-composer > .hf-guide-composer__note { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-guide-context, .hf-guide-card { animation: none; }
+}

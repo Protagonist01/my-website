@@ -247,6 +247,10 @@ export const GUIDE_BRANDS = {
     // Watched by the guide's IntersectionObserver so suggestions follow the section
     // a visitor is actually reading.
     sectionIds: ["about", "services", "work", "contact"],
+    // Names for the "You're on …" context bar, keyed by the same section ids.
+    sectionLabels: { about: "About", services: "Capabilities", work: "Featured Projects", contact: "Let’s talk" },
+    // Answers that name a case study show it as a card.
+    projectCards: true,
     storage: {
       history: "hf-guide-chat-history-v1",
       promptCount: "hf-guide-prompt-count-v5",
@@ -282,6 +286,8 @@ export const GUIDE_BRANDS = {
     placeholder: "Ask about StoreCraft…",
     welcome: "Hi. Ask me about the systems, the audit, or where your store is under pressure.",
     sectionIds: ["systems", "audit", "how-it-runs", "questions", "commerce-inquiry"],
+    sectionLabels: { systems: "The systems", audit: "Revenue Leak Audit", "how-it-runs": "How the work runs", questions: "Questions", "commerce-inquiry": "Store inquiry" },
+    projectCards: false,
     storage: {
       history: "hf-storecraft-chat-history-v1",
       promptCount: "hf-storecraft-prompt-count-v1",

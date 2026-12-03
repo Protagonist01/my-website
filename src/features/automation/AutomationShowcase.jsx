@@ -2,125 +2,180 @@ import React, { useEffect, useRef, useState } from "react";
 import { automationCatalog, caseHref, demoHref } from "./catalog.js";
 import "./showcase.css";
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The home page Automation section, a "decision desk". A fictional request runs through three
+// automatic steps on a paper sheet. At review the sheet dims and a decision card rises with
+// the question and its evidence. Approve or Send back presses a stamp, the card files itself,
+// and the result is filed below as a small document. The result line times the run on this
+// page (workflow time and the visitor's decision time); no saving is claimed.
 
-function AutomationCard({ item, index, active = true }) {
-  const cardRef = useRef(null);
+const STEP_MS = 1000;
+const STAMP_MS = 700;
+const FILE_MS = 520;
+const REST_MS = 2600;
+
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
+
+function useInView(ref) {
   const [inView, setInView] = useState(false);
-  const [entered, setEntered] = useState(false);
-  const [entranceComplete, setEntranceComplete] = useState(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
-      if (entry.isIntersecting) setEntered(true);
-    }, { threshold: 0.25 });
-    observer.observe(cardRef.current);
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") { setInView(true); return undefined; }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .15 });
+    observer.observe(element);
     return () => observer.disconnect();
-  }, []);
-  // Start the step-by-step preview only after the card's own entrance has settled.
-  const finishEntrance = (event) => {
-    if (event.target === cardRef.current && event.propertyName === "transform") setEntranceComplete(true);
-  };
-  return (
-    <article ref={cardRef} onTransitionEnd={finishEntrance}
-      className={`automation-card${entered ? " has-entered" : ""}`} data-playing={inView && active && entranceComplete}
-      style={{ "--automation-accent": item.accent, "--automation-index": index }} aria-label={item.shortTitle}>
-      <a className="automation-card__visual" href={demoHref(item.id)} aria-label={`Try ${item.shortTitle} demo`}>
-        <span className="automation-card__number">{item.number} / {item.category.replace(/ operations$/i, "")}</span>
-        <div className="automation-card__sheet">
-          <div className="automation-card__sheet-head"><span className="automation-card__status" aria-hidden="true" /><span>{item.shortTitle}</span><span aria-hidden="true">···</span></div>
-          <div className="automation-card__steps">
-            {item.preview.map((text, step) => (
-              <div className="automation-card__step" key={text} style={{ "--step": step }}>
-                <span className="automation-card__marker" aria-hidden="true">✓</span><span>{text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <span className="automation-card__open site-quick-link">Try demo</span>
-      </a>
-      <div className="automation-card__copy">
-        <h3>{item.shortTitle}</h3>
-        <a className="site-quick-link" href={caseHref(item.id)} aria-label={`${item.shortTitle} case study`}>Case study</a>
-      </div>
-    </article>
-  );
+  }, [ref]);
+  return inView;
 }
 
-function AutomationDeck() {
-  const trackRef = useRef(null);
-  const requestedIndex = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const lastIndex = automationCatalog.length - 1;
-  useEffect(() => {
-    const track = trackRef.current;
-    let frame;
-    const nearestIndex = () => {
-      const origin = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
-      const cards = [...track.children];
-      return cards.reduce((nearest, card, i) =>
-        Math.abs(card.getBoundingClientRect().left - origin) < Math.abs(cards[nearest].getBoundingClientRect().left - origin) ? i : nearest, 0);
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setActiveIndex(nearestIndex()));
-    };
-    const onSettled = () => { setActiveIndex(nearestIndex()); requestedIndex.current = null; };
-    const onPointer = () => { requestedIndex.current = null; };
-    track.addEventListener("scroll", onScroll, { passive: true });
-    track.addEventListener("scrollend", onSettled);
-    track.addEventListener("pointerdown", onPointer, { passive: true });
-    const resize = new ResizeObserver(onScroll);
-    resize.observe(track);
-    return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      track.removeEventListener("scroll", onScroll);
-      track.removeEventListener("scrollend", onSettled);
-      track.removeEventListener("pointerdown", onPointer);
-    };
-  }, []);
-  const goTo = (next) => {
-    const track = trackRef.current;
-    const index = Math.max(0, Math.min(lastIndex, next));
-    requestedIndex.current = index;
-    const padding = parseFloat(getComputedStyle(track).paddingLeft);
-    const left = track.scrollLeft + track.children[index].getBoundingClientRect().left - track.getBoundingClientRect().left - padding;
-    track.scrollTo({ left, behavior: reducedMotion() ? "instant" : "smooth" });
-  };
-  const advance = (delta) => goTo((requestedIndex.current ?? activeIndex) + delta);
-  return (
-    <div className="automation-deck" role="region" aria-roledescription="carousel" aria-label="Automation projects">
-      <div className="automation-deck__toolbar">
-        <span className="automation-deck__count" aria-live="polite" aria-atomic="true">
-          {String(activeIndex + 1).padStart(2, "0")} / {String(automationCatalog.length).padStart(2, "0")}
-        </span>
-        <div className="automation-deck__arrows">
-          <button type="button" onClick={() => advance(-1)} disabled={activeIndex === 0} aria-label="Previous automation project">←</button>
-          <button type="button" onClick={() => advance(1)} disabled={activeIndex === lastIndex} aria-label="Next automation project">→</button>
-        </div>
-      </div>
-      <div className="automation-deck__track" ref={trackRef} tabIndex={0} aria-label="Swipe to browse projects" onKeyDown={(event) => {
-        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-          event.preventDefault(); advance(event.key === "ArrowRight" ? 1 : -1);
-        } else if (event.key === "Home" || event.key === "End") {
-          event.preventDefault(); goTo(event.key === "Home" ? 0 : lastIndex);
-        }
-      }}>
-        {automationCatalog.map((item, index) => <AutomationCard key={item.id} item={item} index={index} active={index === activeIndex} />)}
-      </div>
-      <div className="automation-deck__footer">
-        <span className="automation-deck__progress" aria-hidden="true">{automationCatalog.map((item, index) => <i key={item.id} className={index === activeIndex ? "is-current" : ""} />)}</span>
-      </div>
-    </div>
-  );
-}
+const STATE_LABEL = { run: "Running", hold: "Waiting for you", done: "Finished" };
 
 export default function AutomationShowcase() {
-  return <section className="automation-showcase" id="automation" data-section-static aria-labelledby="automation-title">
-    <header className="automation-showcase__head"><h2 id="automation-title">Automation</h2></header>
-    <div className="automation-showcase__grid">{automationCatalog.map((item, index) => <AutomationCard key={item.id} item={item} index={index} />)}</div>
-    <AutomationDeck />
-    <p className="automation-showcase__note">Demo data · Simulated integrations</p>
-  </section>;
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef);
+  const [index, setIndex] = useState(1);
+  const item = automationCatalog[index];
+  const run = item.run;
+
+  const [requestId, setRequestId] = useState("");
+  const [step, setStep] = useState(-1);
+  const [mode, setMode] = useState("run");
+  const [deciding, setDeciding] = useState(false);
+  const [stamp, setStamp] = useState(null);
+  const [filing, setFiling] = useState(false);
+  const [summary, setSummary] = useState(null);
+  const [filed, setFiled] = useState([]);
+  const decide = useRef(null);
+
+  // The run loop. It restarts when another automation is picked and pauses while the section
+  // is off screen, so nothing runs unseen.
+  useEffect(() => {
+    if (!inView) return undefined;
+    let cancelled = false;
+    let serial = 0;
+    const timers = new Set();
+    const wait = (ms) => new Promise((resolve) => { const t = setTimeout(() => { timers.delete(t); resolve(); }, ms); timers.add(t); });
+
+    setFiled([]);
+    (async () => {
+      while (!cancelled) {
+        const n = serial++;
+        const id = `${run.pre}${run.start + n} · ${run.names[n % run.names.length]}`;
+        setRequestId(id); setSummary(null); setStamp(null); setFiling(false); setStep(-1); setMode("run");
+        const started = performance.now();
+        for (let k = 0; k < run.steps.length; k++) {
+          setStep(k);
+          await wait(STEP_MS); if (cancelled) return;
+        }
+        const work = performance.now() - started;
+        setStep(run.steps.length);
+        await wait(STEP_MS * .5); if (cancelled) return;
+        setMode("hold"); setDeciding(true);
+        const askedAt = performance.now();
+        const approved = await new Promise((resolve) => { decide.current = resolve; });
+        decide.current = null;
+        if (cancelled) return;
+        const decided = performance.now() - askedAt;
+        setStamp(approved ? "ok" : "back");
+        await wait(STAMP_MS); if (cancelled) return;
+        setFiling(true);
+        await wait(FILE_MS); if (cancelled) return;
+        setDeciding(false); setFiling(false); setStep(run.steps.length + 1); setMode("done");
+        setSummary({ text: approved ? run.done : run.back, work, decided });
+        setFiled((list) => [{ id, ok: approved, kind: run.output }, ...list].slice(0, 6));
+        await wait(REST_MS);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      decide.current?.(false);
+      setDeciding(false);
+    };
+  }, [index, inView, run]);
+
+  const answer = (approved) => decide.current?.(approved);
+  const steps = [...run.steps, "Your decision"];
+
+  return (
+    // The hold: on screens tall enough to show the whole desk, this wrapper is taller than the
+    // viewport and the section is sticky inside it, so the desk stays put for a short stretch of
+    // scrolling before the page moves on. Plain native scrolling, so it stays smooth.
+    <div className="automation-hold">
+    <section ref={sectionRef} className="automation-showcase" id="automation" data-section-static aria-labelledby="automation-title" style={{ "--automation-accent": item.accent }}>
+      <header className="automation-showcase__head">
+        <h2 id="automation-title">Automation</h2>
+        <p className="automation-thesis">Software does the checking. <b>People make the call.</b></p>
+      </header>
+
+      <div className="automation-picker" role="group" aria-label="Choose an automation">
+        {automationCatalog.map((entry, i) => (
+          <button type="button" key={entry.id} aria-pressed={i === index} onClick={() => setIndex(i)} style={{ "--automation-accent": entry.accent }}>
+            <i aria-hidden="true" />{entry.shortTitle}
+          </button>
+        ))}
+      </div>
+
+      <p className={`automation-state is-${mode}`} aria-live="polite">{STATE_LABEL[mode]}</p>
+
+      <div className={`automation-stage${deciding ? " is-deciding" : ""}`}>
+        <article className="automation-run">
+          <div className="automation-run__top">
+            <h3>{item.shortTitle}</h3>
+            <span>{requestId}</span>
+          </div>
+          <ol className="automation-steps">
+            {steps.map((label, k) => {
+              const isPerson = k === steps.length - 1;
+              const state = step > k ? " is-done" : step === k ? " is-working" : "";
+              return (
+                <li key={`${index}-${label}`} className={`automation-step${isPerson ? " is-person" : ""}${state}${step >= k ? " is-shown" : ""}`}>
+                  <span className="automation-step__mark" aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="automation-summary" aria-live="polite">
+            {summary && <><b>{summary.text}.</b> Workflow {seconds(summary.work)} · <em>you {seconds(summary.decided)}</em></>}
+          </p>
+        </article>
+
+        <div className={`automation-decision${filing ? " is-filing" : ""}`} role="group" aria-label="Decision needed" aria-hidden={!deciding}>
+          <span className={`automation-stamp${stamp ? ` is-${stamp} is-pressed` : ""}`} aria-hidden="true">{stamp === "back" ? "Sent back" : "Approved"}</span>
+          <span className="automation-decision__eyebrow">Needs your call</span>
+          <h4>{run.ask}</h4>
+          <ul>{run.evidence.map((line) => <li key={line}>{line}</li>)}</ul>
+          <div className="automation-decision__actions">
+            <button type="button" className="is-approve" onClick={() => answer(true)} tabIndex={deciding ? 0 : -1} disabled={!!stamp}>Approve</button>
+            <button type="button" onClick={() => answer(false)} tabIndex={deciding ? 0 : -1} disabled={!!stamp}>Send back</button>
+          </div>
+        </div>
+      </div>
+
+      {/* The row keeps its height from the start, so filing the first result never moves the page. */}
+      <div className={`automation-filed${filed.length ? " has-items" : ""}`} aria-label="Filed results">
+        <span className="automation-filed__label">Filed</span>
+        <div className="automation-filed__shelf">
+          {filed.map((doc) => (
+            <div className="automation-doc" key={doc.id}>
+              <span className="automation-doc__kind">{doc.kind}</span>
+              <b>{doc.id}</b>
+              <i aria-hidden="true" />
+              <span className={`automation-doc__stamp${doc.ok ? "" : " is-back"}`}>{doc.ok ? "Approved" : "Returned"}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <footer className="automation-showcase__foot">
+        <small>Fictional data · Simulated integrations</small>
+        <div>
+          <a className="site-quick-link automation-link--solid" href={demoHref(item.id)}>Try the demo</a>
+          <a className="site-quick-link" href={caseHref(item.id)}>Case study</a>
+        </div>
+      </footer>
+    </section>
+    </div>
+  );
 }

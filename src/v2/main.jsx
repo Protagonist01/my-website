@@ -14,6 +14,7 @@ import "./guide.css";
 import "./ecommerce.css";
 import "./referrals.css";
 import { initialisePostHog } from "./posthog.js";
+import { initialiseDelight } from "./delight.js";
 
 const root = document.getElementById("v2-root");
 
@@ -23,5 +24,6 @@ if (!root) {
 
 const page = document.body.dataset.v2Page || "home";
 void initialisePostHog();
+initialiseDelight();
 
 createRoot(root).render(<><V2App page={page} /><PortfolioGuide page={page} /></>);

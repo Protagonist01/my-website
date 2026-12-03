@@ -72,6 +72,16 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(calls, ["openai", "openrouter"])
         self.assertEqual(result["meta"]["provider"], "openrouter")
 
+    def test_sources_name_the_matching_section_and_never_a_policy(self):
+        from api._lib.assistant import NON_CITABLE_HEADINGS, _cite_sources, _retrieve_knowledge
+
+        retrieved = _retrieve_knowledge("What is his tech stack?", "/v2/", "henry")
+        answer = "He works with Python, FastAPI and PostgreSQL on the back end and React, Next.js and TypeScript on the front end."
+        sources = _cite_sources(answer, retrieved["sections"])
+        self.assertEqual(sources[0], "Technical Skills")
+        self.assertFalse(set(sources) & NON_CITABLE_HEADINGS)
+        self.assertEqual(_cite_sources("Sure, happy to help.", retrieved["sections"]), [])
+
     def test_retrieval_is_bounded_and_grounded(self):
         retrieved = assistant._retrieve_knowledge("AI engineering services", "/#services")
         self.assertGreaterEqual(retrieved["count"], 1)

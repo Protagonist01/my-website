@@ -322,10 +322,12 @@ function useReplicaMotion(rootRef) {
 
       servicesTimeline
         .fromTo(servicesHeading, { y: 48, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: mobileScroll ? .22 : .7, ease: "none" })
-        .fromTo(serviceItems, { y: -18, autoAlpha: 0, clipPath: "inset(0 0 100% 0)" }, {
+        // The paper sheets settle into place with transform and opacity only: animating a
+        // clip repainted their large shadows on every scroll frame.
+        .fromTo(serviceItems, { y: 28, autoAlpha: 0 }, {
           y: 0,
           autoAlpha: 1,
-          clipPath: "inset(0 0 0% 0)",
+          force3D: true,
           duration: mobileScroll ? .28 : .75,
           stagger: mobileScroll ? .18 : .55,
           ease: "none",
