@@ -54,6 +54,16 @@ function slotDateKey(value, timeZone) {
   }
 }
 
+function formatSlotChip(value, timeZone) {
+  try {
+    const parts = new Intl.DateTimeFormat("en", { timeZone, weekday: "short", month: "short", day: "numeric" }).formatToParts(new Date(value));
+    const part = (type) => parts.find((item) => item.type === type)?.value || "";
+    return { weekday: part("weekday"), day: part("day"), month: part("month") };
+  } catch {
+    return { weekday: "", day: value, month: "" };
+  }
+}
+
 function formatSlotDate(value, timeZone) {
   try {
     return new Intl.DateTimeFormat("en", {
@@ -87,6 +97,7 @@ export function GuideBooking({ onClose, onBooked }) {
         days.set(key, {
           key,
           label: formatSlotDate(slot.start, timeZone),
+          chip: formatSlotChip(slot.start, timeZone),
           slots: [],
         });
       }
@@ -256,43 +267,40 @@ export function GuideBooking({ onClose, onBooked }) {
   return (
     <section className="hf-guide-card hf-booking" aria-label="Book time with Henry">
       <header className="hf-guide-card__header">
-        <div><span>Live availability</span><strong>{eventType ? eventType.title : "Choose a conversation"}</strong></div>
-        <button type="button" onClick={onClose} aria-label="Close booking">×</button>
+        <div><span>{step === "event" ? "Book a call" : eventType ? `${eventType.duration} min call` : "Book a call"}</span><strong>{eventType && step !== "event" ? eventType.title : "Choose a conversation"}</strong></div>
+        <button type="button" onClick={onClose}>Back to chat</button>
       </header>
 
       {step === "event" && <div className="hf-booking__events">
         {GUIDE_EVENT_TYPES.map((item) => <button type="button" onClick={() => chooseEvent(item)} key={item.slug}>
-          <span>{item.duration} min</span><strong>{item.title}</strong><small>{item.description}</small><i aria-hidden="true">→</i>
+          <span><b>{item.duration}</b> min</span><strong>{item.title}</strong><small>{item.description}</small>
         </button>)}
       </div>}
 
       {step === "slots" && <div className="hf-booking__slots">
-        <div className="hf-guide-card__toolbar"><button type="button" onClick={() => setStep("event")}>← Meeting type</button><span>{timeZone.replaceAll("_", " ")}</span></div>
+        <div className="hf-guide-card__toolbar"><button type="button" onClick={() => setStep("event")}>Change meeting</button><span>Times in {timeZone.replaceAll("_", " ")}</span></div>
         {status === "loading" && <div className="hf-guide-loading"><i /><i /><i /><span>Checking Henry’s calendar…</span></div>}
         {status === "ready" && slots.length === 0 && <div className="hf-guide-empty"><strong>No openings in the next two weeks.</strong><p>Cal.com may show dates beyond this window.</p></div>}
         {status === "ready" && activeDay && <div className="hf-booking__slot-browser">
-          <nav className="hf-booking__date-nav" aria-label="Available appointment dates">
-            <button
-              type="button"
-              onClick={() => setActiveDateIndex((index) => Math.max(0, index - 1))}
-              disabled={activeDateIndex === 0}
-              aria-label="Show previous available day"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <div aria-live="polite">
-              <strong>{activeDay.label}</strong>
-              <span>{activeDateIndex + 1} of {slotDays.length} available days</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveDateIndex((index) => Math.min(slotDays.length - 1, index + 1))}
-              disabled={activeDateIndex === slotDays.length - 1}
-              aria-label="Show next available day"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </nav>
+          {/* Every open day is a chip in one swipeable row, so the visitor sees the whole window at
+              a glance and taps a day instead of stepping through it one arrow press at a time. */}
+          <div className="hf-booking__days" role="tablist" aria-label="Available days">
+            {slotDays.map((day, index) => (
+              <button
+                type="button"
+                role="tab"
+                key={day.key}
+                aria-selected={index === activeDateIndex}
+                aria-label={`${day.label}, ${day.slots.length} times`}
+                onClick={(event) => { setActiveDateIndex(index); event.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }}
+              >
+                <span>{day.chip.weekday}</span>
+                <b>{day.chip.day}</b>
+                <small>{day.chip.month}</small>
+              </button>
+            ))}
+          </div>
+          <p className="hf-booking__day-label" aria-live="polite"><strong>{activeDay.label}</strong><span>{activeDay.slots.length} open {activeDay.slots.length === 1 ? "time" : "times"}</span></p>
           <div
             className="hf-booking__slot-grid"
             key={activeDay.key}
@@ -300,23 +308,23 @@ export function GuideBooking({ onClose, onBooked }) {
             aria-label={`Available times for ${activeDay.label}`}
           >
             {activeDay.slots.map((slot) => <button type="button" key={slot.start} onClick={() => { setSelectedSlot(slot); setStep("details"); }}>
-              <span>{formatSlot(slot.start, timeZone, false)}</span><i aria-hidden="true">→</i>
+              {formatSlot(slot.start, timeZone, false)}
             </button>)}
           </div>
         </div>}
       </div>}
 
       {step === "details" && <form className="hf-guide-form" onSubmit={reviewDetails} noValidate>
-        <button className="hf-guide-form__back" type="button" onClick={() => setStep("slots")}>← Choose another time</button>
+        <button className="hf-guide-form__back" type="button" onClick={() => setStep("slots")}>Choose another time</button>
         <p className="hf-guide-form__selection"><span>Selected</span><strong>{formatSlot(selectedSlot.start, timeZone)} · {eventType.duration} min</strong></p>
         <label><span>Name</span><input value={details.name} onChange={(event) => setDetails({ ...details, name: event.target.value })} autoComplete="name" placeholder="Your name" /></label>
         <label><span>Email</span><input value={details.email} onChange={(event) => setDetails({ ...details, email: event.target.value })} autoComplete="email" type="email" placeholder="you@company.com" /></label>
         {error && <p className="hf-guide-error" role="alert">{error}</p>}
-        <button className="hf-guide-primary" type="submit" disabled={status === "checking-email"}>{status === "checking-email" ? "Checking email…" : <>Review booking <span>→</span></>}</button>
+        <button className="hf-guide-primary" type="submit" disabled={status === "checking-email"}>{status === "checking-email" ? "Checking email…" : "Review booking"}</button>
       </form>}
 
       {step === "verify" && <form className="hf-guide-form hf-booking__verify" onSubmit={verifyEmail} noValidate>
-        <button className="hf-guide-form__back" type="button" onClick={() => setStep("details")}>← Edit email</button>
+        <button className="hf-guide-form__back" type="button" onClick={() => setStep("details")}>Edit email</button>
         <span>Verify your email</span>
         <h3>Enter the code we sent.</h3>
         <p>Cal.com sent a six-digit code to {details.email}.</p>
