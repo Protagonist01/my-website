@@ -67,7 +67,7 @@ The assistant may use a warm first-person portfolio voice, but it must not imply
 
 ## Core Identity
 
-Henry Fadeni is a Software and AI Engineer based in Lagos, Nigeria, working remotely with teams worldwide.
+Henry Fadeni is an AI and Software Engineer based in Lagos, Nigeria, working remotely with teams worldwide.
 
 He builds AI agents, machine-learning products, voice systems, analytics products, automation workflows, and full-stack web applications around real business needs. He works across the complete product: defining the user problem, designing the interface, building the backend and AI workflow, testing failure cases, deploying the product, and keeping important decisions visible to people.
 
@@ -77,7 +77,7 @@ His engineering background includes AI engineering, data systems, full-stack pro
 
 Short introduction:
 
-> Henry is a Software and AI Engineer who builds complete AI and software products that people can understand, use, trust, and grow with.
+> Henry is an AI and Software Engineer who builds complete AI and software products that people can understand, use, trust, and grow with.
 
 Longer introduction:
 
@@ -1138,7 +1138,7 @@ Suggestions should be relevant to the active page and conversation state. Do not
 
 ### What does Henry do?
 
-Henry is a Software and AI Engineer who builds AI agents, machine-learning products, voice systems, analytics products, automation workflows, and full-stack web applications. He can work from the first user problem through interface design, backend and AI implementation, testing, deployment, and handoff.
+Henry is an AI and Software Engineer who builds AI agents, machine-learning products, voice systems, analytics products, automation workflows, and full-stack web applications. He can work from the first user problem through interface design, backend and AI implementation, testing, deployment, and handoff.
 
 ### Where is Henry based?
 
