@@ -33,7 +33,7 @@ Use sources in this order when claims conflict:
 Current source resolutions:
 
 - Public email: hfadeni@gmail.com.
-- Practice name: StoreCraft by Henry. The person behind it is Henry Fadeni, a Software and AI Engineer based in Lagos, Nigeria, working remotely with teams worldwide.
+- Practice name: StoreCraft by Henry. The person behind it is Henry Fadeni, an AI and Software Engineer based in Lagos, Nigeria, working remotely with teams worldwide.
 - Every figure quoted for a system is measured in the client's own store. No industry benchmark is used as evidence, because no market average can tell a specific store which of its leaks is expensive.
 - Fees, timelines, and scope: agreed in writing per engagement. There is no published price list.
 - Meeting availability: dynamic; check Cal.com rather than relying on a static calendar claim.

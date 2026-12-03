@@ -3,7 +3,7 @@ import { downloadResume, navigation, RESUME_PATH, resumeAvailable, workingStack 
 export const replicaContent = {
   name: "Henry",
   wordmark: "HENRY.",
-  heroTitle: ["Software & AI", "Engineer"],
+  heroTitle: ["AI & Software", "Engineer"],
   heroSubline: "Building AI products and scalable software systems for real business impact.",
   heroActions: [
     { label: "See the work", href: "/#work", primary: true },
@@ -14,7 +14,7 @@ export const replicaContent = {
   year: "©2026",
   since: "/DEVING SINCE 2023",
   aboutHeading: "Hey!",
-  shortIntro: "I’m Henry, a software and AI engineer working with teams worldwide.",
+  shortIntro: "I’m Henry, an AI and software engineer working with teams worldwide.",
   biography: [
     "I build dependable AI products and software systems for real business needs.",
     "I turn complex ideas into products teams can use, trust, and grow with.",
