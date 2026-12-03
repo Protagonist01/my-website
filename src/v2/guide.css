@@ -2123,16 +2123,16 @@ body.hf-guide-max-open {
 
 /* Project cards and sources under an answer */
 .hf-guide-extras { display: grid; gap: 10px; margin-top: 12px; }
-.hf-guide-cards { display: grid; gap: 7px; }
-.hf-guide-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px; border-radius: 14px; background: rgba(var(--hf-tint), .04); color: inherit; text-decoration: none; animation: hf-guide-context-in .5s cubic-bezier(.22, .8, .24, 1) both; transition: background-color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
-.hf-guide-card:hover { background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 8px 18px rgba(var(--hf-tint), .1); transform: translateY(-1px); }
-.hf-guide-card:focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 2px; }
-.hf-guide-card__thumb { display: block; height: 52px; overflow: hidden; border-radius: 9px; }
-.hf-guide-card__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hf-guide-card__text { display: grid; gap: 2px; min-width: 0; }
-.hf-guide-card__text b { font-size: 14px; font-weight: 650; line-height: 1.25; }
-.hf-guide-card__text small { display: -webkit-box; overflow: hidden; color: var(--hf-muted); font-size: 12.5px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.hf-guide-card__text em { color: var(--hf-accent); font-size: 12px; font-style: normal; font-weight: 650; }
+.hf-guide-pcards { display: grid; gap: 7px; }
+.hf-guide-pcard { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px; border-radius: 14px; background: rgba(var(--hf-tint), .04); color: inherit; text-decoration: none; animation: hf-guide-context-in .5s cubic-bezier(.22, .8, .24, 1) both; transition: background-color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide-pcard:hover { background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 8px 18px rgba(var(--hf-tint), .1); transform: translateY(-1px); }
+.hf-guide-pcard:focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 2px; }
+.hf-guide-pcard__thumb { display: block; height: 52px; overflow: hidden; border-radius: 9px; }
+.hf-guide-pcard__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hf-guide-pcard__text { display: grid; gap: 2px; min-width: 0; }
+.hf-guide-pcard__text b { font-size: 14px; font-weight: 650; line-height: 1.25; }
+.hf-guide-pcard__text small { display: -webkit-box; overflow: hidden; color: var(--hf-muted); font-size: 12.5px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.hf-guide-pcard__text em { color: var(--hf-accent); font-size: 12px; font-style: normal; font-weight: 650; }
 .hf-guide-sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .hf-guide-sources span { padding: 4px 9px; border-radius: 7px; background: rgba(var(--hf-tint), .05); color: var(--hf-muted); font: 500 11.5px/1.3 "IBM Plex Mono", monospace; }
 
@@ -2148,5 +2148,189 @@ body.hf-guide-max-open {
   .hf-guide-composer > .hf-guide-composer__note { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hf-guide-context, .hf-guide-card { animation: none; }
+  .hf-guide-context, .hf-guide-pcard { animation: none; }
+}
+
+/* ---------- Booking and inquiry panels ----------
+   Paper, not boxes: no hairlines, soft tiles, no arrows. The open days are a swipeable row of
+   chips and the times a grid of chips under them, so the whole window reads at a glance. */
+.hf-guide-action-view { padding: 14px; overscroll-behavior: contain; }
+.hf-guide-card { border: 0; border-radius: 20px; background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .05), 0 10px 30px rgba(var(--hf-tint), .08); }
+.hf-guide-card__header { min-height: 0; padding: 18px 16px 12px 18px; align-items: center; gap: 12px; background: none; }
+.hf-guide-card__header span { font-size: 10.5px; }
+.hf-guide-card__header strong { margin-top: 4px; font-size: 24px; }
+.hf-guide .hf-guide-card__header > button { flex: none; width: auto; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(var(--hf-tint), .06); color: var(--hf-text); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+.hf-guide .hf-guide-card__header > button:hover { background: rgba(var(--hf-accent-rgb), .1); color: var(--hf-accent); }
+
+.hf-booking__events { gap: 8px; padding: 2px 12px 14px; }
+.hf-guide .hf-booking__events > button { min-height: 0; padding: 12px; grid-template-columns: 58px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; border: 0; border-radius: 16px; background: rgba(var(--hf-tint), .04); transition: background-color .2s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide .hf-booking__events > button:hover { background: var(--hf-panel-paper); box-shadow: 0 1px 2px rgba(var(--hf-tint), .06), 0 8px 18px rgba(var(--hf-tint), .1); transform: translateY(-2px); }
+.hf-guide .hf-booking__events > button:active { transform: scale(.985); }
+.hf-booking__events > button > span { display: grid; width: 58px; height: 58px; align-content: center; justify-items: center; border-radius: 14px; background: rgba(var(--hf-accent-rgb), .1); font-size: 11px; font-weight: 600; line-height: 1.1; }
+.hf-booking__events > button > span b { font-size: 21px; font-weight: 700; }
+.hf-booking__events strong { align-self: end; font-size: 15.5px; }
+.hf-booking__events small { align-self: start; font-size: 13px; line-height: 1.4; }
+
+.hf-guide-card__toolbar { min-height: 0; padding: 0 18px 2px; gap: 12px; border: 0; }
+.hf-guide .hf-guide-card__toolbar button,
+.hf-guide .hf-guide-form__back { flex: none; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(var(--hf-tint), .06); color: var(--hf-text); font-size: 12.5px; font-weight: 600; transition: background-color .2s ease, color .2s ease; }
+.hf-guide .hf-guide-card__toolbar button:hover,
+.hf-guide .hf-guide-form__back:hover { background: rgba(var(--hf-accent-rgb), .1); color: var(--hf-accent); }
+.hf-guide-card__toolbar span { min-width: 0; overflow: hidden; font-size: 11.5px; font-weight: 500; text-align: right; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
+
+.hf-booking__days { display: flex; gap: 8px; margin-bottom: -10px; padding: 14px 18px 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 18px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.hf-booking__days::-webkit-scrollbar { display: none; }
+.hf-guide .hf-booking__days button { display: grid; flex: 0 0 auto; width: 58px; padding: 9px 0 8px; justify-items: center; gap: 1px; border: 0; border-radius: 14px; background: rgba(var(--hf-tint), .045); color: var(--hf-text); cursor: pointer; scroll-snap-align: start; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide .hf-booking__days button:hover { background: rgba(var(--hf-accent-rgb), .08); }
+.hf-guide .hf-booking__days button:active { transform: scale(.96); }
+.hf-booking__days button span { color: var(--hf-muted); font-size: 10.5px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; }
+.hf-booking__days button b { font-size: 20px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.hf-booking__days button small { color: var(--hf-subtle); font-size: 10.5px; }
+.hf-guide .hf-booking__days button[aria-selected="true"] { background: var(--hf-accent); box-shadow: 0 6px 16px rgba(var(--hf-accent-rgb), .28); color: var(--hf-on-accent); }
+.hf-booking__days button[aria-selected="true"] span,
+.hf-booking__days button[aria-selected="true"] small { color: inherit; opacity: .78; }
+
+.hf-booking__day-label { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; margin: 12px 18px 0; }
+.hf-booking__day-label strong { font-size: 15px; font-weight: 650; }
+.hf-booking__day-label span { color: var(--hf-muted); font-size: 12px; white-space: nowrap; }
+.hf-booking__slot-grid { max-height: none; padding: 10px 18px 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; animation: hf-guide-context-in .35s cubic-bezier(.22, .8, .24, 1) both; }
+.hf-guide .hf-booking__slot-grid button { min-height: 46px; padding: 8px 6px; justify-content: center; border: 0; border-radius: 12px; background: rgba(var(--hf-tint), .045); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .3s cubic-bezier(.34, 1.3, .64, 1); }
+.hf-guide .hf-booking__slot-grid button:hover { background: rgba(var(--hf-accent-rgb), .08); box-shadow: inset 0 0 0 1.5px rgba(var(--hf-accent-rgb), .5); color: var(--hf-accent); }
+.hf-guide .hf-booking__slot-grid button:active { transform: scale(.96); }
+
+.hf-guide-form { padding: 4px 18px 20px; gap: 14px; border-top: 0; }
+.hf-guide-form input,
+.hf-guide-form textarea,
+.hf-guide-form select { border: 0; border-radius: 12px; background: rgba(var(--hf-tint), .045); box-shadow: inset 0 0 0 1px rgba(var(--hf-tint), .1); transition: box-shadow .2s ease, background-color .2s ease; }
+.hf-guide-form input:focus,
+.hf-guide-form textarea:focus,
+.hf-guide-form select:focus { background: var(--hf-surface-raised); box-shadow: inset 0 0 0 1.5px var(--hf-accent), 0 0 0 4px rgba(var(--hf-accent-rgb), .1); }
+.hf-guide-form__selection { border-radius: 14px; background: rgba(var(--hf-accent-rgb), .08); }
+.hf-guide-primary { justify-content: center; border-radius: 999px; }
+.hf-guide-review { padding: 6px 18px 20px; border-top: 0; }
+.hf-guide-review dl { gap: 6px; border-top: 0; }
+.hf-guide-review dl div { padding: 10px 12px; border-bottom: 0; border-radius: 12px; background: rgba(var(--hf-tint), .04); }
+.hf-guide-success { border-top: 0; }
+.hf-guide-success > i { border: 0; }
+.hf-guide-success button,
+.hf-guide-fallback > button { border: 0; border-radius: 999px; background: rgba(var(--hf-tint), .06); }
+
+/* ---------- Phone: the chat is a bottom sheet ----------
+   Fixed height so it never jumps as the conversation grows, a dimmed page behind it that holds
+   still, a grabber to swipe it away, and a slide rather than the desktop zoom from the avatar.
+   --hf-vvh and --hf-kb come from PortfolioGuide's visual viewport listener, so the sheet sits on
+   top of the on-screen keyboard instead of behind it. */
+@media (max-width: 760px) {
+  html.hf-guide-sheet-open,
+  html.hf-guide-sheet-open body { overflow: hidden; }
+
+  .hf-guide-scrim { position: fixed; z-index: 1; inset: 0; background: rgba(17, 17, 17, .34); animation: hf-guide-scrim-in .32s ease both; -webkit-tap-highlight-color: transparent; }
+  .hf-guide.is-closing .hf-guide-scrim { animation: hf-guide-scrim-out .28s ease both; }
+
+  .hf-guide-shell,
+  .hf-guide.is-maximized .hf-guide-shell {
+    top: auto;
+    bottom: var(--hf-kb, 0px);
+    height: min(88svh, 760px, calc(var(--hf-vvh, 100svh) - 10px));
+    max-height: none;
+    border-radius: 22px 22px 0 0;
+    transform-origin: 50% 100%;
+    transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+  }
+  .hf-guide-panel,
+  .hf-guide.is-maximized .hf-guide-panel { height: 100%; max-height: none; border-radius: 22px 22px 0 0; }
+  .hf-guide.is-opening .hf-guide-shell { animation: hf-guide-sheet-in .42s cubic-bezier(.22, 1, .36, 1) both; }
+  .hf-guide.is-closing .hf-guide-shell { animation: hf-guide-sheet-out .28s cubic-bezier(.5, 0, .75, .2) both; }
+  .hf-guide-shell.is-dragging { transition: none; }
+  .hf-guide.is-closing .hf-guide-shell.is-flung { animation: none; transition: transform .26s cubic-bezier(.4, 0, .8, .4); }
+
+  .hf-guide-header,
+  .hf-guide.is-maximized .hf-guide-header { position: relative; min-height: 70px; padding-top: 16px; touch-action: none; cursor: grab; }
+  .hf-guide-header::before { position: absolute; top: 7px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: rgba(var(--hf-tint), .16); content: ""; }
+  .hf-guide-header__expand { display: none !important; }
+
+  /* Like a messaging app, the conversation settles at the bottom by the composer. The auto margin
+     (rather than justify-content: flex-end) collapses once the thread overflows, so scrolling
+     back to the top still works. */
+  .hf-guide-messages { display: flex; flex-direction: column; overscroll-behavior: contain; }
+  .hf-guide-messages > :first-child { margin-top: auto; }
+  .hf-guide-action-view { padding: 0 0 calc(12px + env(safe-area-inset-bottom)); }
+  .hf-guide-action-view .hf-guide-card { border-radius: 0; background: transparent; box-shadow: none; animation-duration: .3s; }
+  .hf-guide-card__header strong { font-size: 22px; }
+}
+@keyframes hf-guide-sheet-in { from { transform: translate3d(0, 100%, 0); } }
+@keyframes hf-guide-sheet-out { to { transform: translate3d(0, 100%, 0); } }
+@keyframes hf-guide-scrim-in { from { opacity: 0; } }
+@keyframes hf-guide-scrim-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hf-booking__slot-grid { animation: none; }
+}
+
+/* ---------- Open and close: morph on desktop, spring sheet on phones ----------
+   Desktop: the corner where the avatar stands opens out into the panel, so the window unfolds
+   from Henry himself, and folds back into him on close. It animates clip-path only, never
+   scale, so the text is drawn at its real size from the first frame instead of shimmering as
+   it grows. The contents settle in from the top just behind the unfold. The timings match
+   PANEL_OPEN_MS and PANEL_CLOSE_MS in PortfolioGuide.
+   Phones: the sheet rises on a soft spring (a 0.6% overshoot, about 4px) and drops away
+   faster than it came, with the scrim fading in step. */
+.hf-guide {
+  --hf-spring-soft: linear(0, 0.0324, 0.1107, 0.2132, 0.3246, 0.435, 0.5381, 0.6304, 0.7104, 0.7779, 0.8336, 0.8784, 0.9138, 0.9412, 0.9619, 0.9771, 0.988, 0.9956, 1.0006, 1.0037, 1.0054, 1.0062, 1.0063, 1.006, 1.0054, 1.0047, 1.004, 1.0033, 1.0027, 1.0022, 1.0017, 1.0013, 1.001, 1.0007, 1.0005, 1.0003, 1.0002, 1.0001, 1.0001, 1, 1);
+}
+/* The header's background blur is invisible behind 92% paper and costly on every frame. */
+.hf-guide-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+@media (min-width: 761px) {
+  .hf-guide.is-opening .hf-guide-shell,
+  .hf-guide.is-closing .hf-guide-shell { animation: none; }
+  .hf-guide.is-opening .hf-guide-panel { animation: hf-guide-morph-in 560ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hf-guide.is-closing .hf-guide-panel { animation: hf-guide-morph-out 320ms cubic-bezier(.55, 0, .75, .2) both; }
+  .hf-guide.is-closing .hf-guide-panel > * { animation: hf-guide-fade-out 110ms ease both; }
+
+  /* The avatar gives way as its corner opens, and is back by the time the corner closes. */
+  .hf-guide.is-opening .hf-guide-launcher { animation: hf-guide-fade-out 140ms ease both; }
+  .hf-guide.is-closing .hf-guide-launcher { animation: hf-guide-fade-in 200ms ease 140ms both; }
+}
+/* The panel's own corner radius, and the avatar's footprint it opens from: 64px wide and
+   74px tall, sitting 4px below the panel's bottom edge. */
+@keyframes hf-guide-morph-in {
+  from { clip-path: inset(calc(100% - 70px) 0 0 calc(100% - 64px) round 32px); }
+  to { clip-path: inset(0 round 24px); }
+}
+@keyframes hf-guide-morph-out {
+  from { clip-path: inset(0 round 24px); }
+  to { clip-path: inset(calc(100% - 70px) 0 0 calc(100% - 64px) round 32px); opacity: .4; }
+}
+@keyframes hf-guide-fade-in { from { opacity: 0; } }
+@keyframes hf-guide-fade-out { to { opacity: 0; } }
+@keyframes hf-guide-settle-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+
+/* Contents settle in from the top, one beat after another, just behind the panel. */
+.hf-guide.is-opening .hf-guide-panel > * { animation: hf-guide-settle-in 420ms cubic-bezier(.22, 1, .36, 1) both; }
+.hf-guide.is-opening .hf-guide-panel > :nth-child(1) { animation-delay: 150ms; }
+.hf-guide.is-opening .hf-guide-panel > :nth-child(2) { animation-delay: 195ms; }
+.hf-guide.is-opening .hf-guide-panel > :nth-child(3) { animation-delay: 240ms; }
+.hf-guide.is-opening .hf-guide-panel > :nth-child(n + 4) { animation-delay: 285ms; }
+
+@media (max-width: 760px) {
+  .hf-guide.is-opening .hf-guide-shell { animation: hf-guide-sheet-in 560ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hf-guide.is-closing .hf-guide-shell { animation: hf-guide-sheet-out 260ms cubic-bezier(.4, 0, .9, .6) both; }
+  .hf-guide.is-closing .hf-guide-scrim { animation: hf-guide-scrim-out 260ms ease both; }
+  .hf-guide.is-opening .hf-guide-panel > :nth-child(1) { animation-delay: 90ms; }
+  .hf-guide.is-opening .hf-guide-panel > :nth-child(2) { animation-delay: 135ms; }
+  .hf-guide.is-opening .hf-guide-panel > :nth-child(3) { animation-delay: 180ms; }
+  .hf-guide.is-opening .hf-guide-panel > :nth-child(n + 4) { animation-delay: 225ms; }
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  @media (max-width: 760px) {
+    .hf-guide.is-opening .hf-guide-shell { animation-timing-function: var(--hf-spring-soft); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-guide.is-opening .hf-guide-panel,
+  .hf-guide.is-closing .hf-guide-panel,
+  .hf-guide.is-opening .hf-guide-panel > *,
+  .hf-guide.is-closing .hf-guide-panel > *,
+  .hf-guide.is-opening .hf-guide-launcher,
+  .hf-guide.is-closing .hf-guide-launcher { animation: none; }
 }

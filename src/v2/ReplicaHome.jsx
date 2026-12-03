@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { replicaAnimation } from "./replicaAnimationConfig.js";
@@ -13,10 +13,14 @@ export { ContactSection, ContactOverlay, EndingSequence, FloatingNavigation, Sit
 
 const portrait = new URL("../../assets/images/v2-hero/henry-bw.webp", import.meta.url).href;
 const portraitBlue = new URL("../../assets/images/v2-hero/henry-blue.webp", import.meta.url).href;
-const HERO_TYPE_START_DELAY = 800;
-const HERO_TYPE_INTERVAL = 200;
-const HERO_TYPE_SPACE_PAUSE = 320;
-const HERO_TYPE_LINE_PAUSE = 640;
+// Typing rhythm for the hero title. A light, slightly uneven beat reads as a person typing;
+// the old even 200ms step read as a slideshow. The whole title now lands in about 2.4s.
+const HERO_TYPE_START_DELAY = 520;
+const HERO_TYPE_INTERVAL = 74;
+const HERO_TYPE_JITTER = 34;
+const HERO_TYPE_SPACE_PAUSE = 150;
+const HERO_TYPE_LINE_PAUSE = 380;
+const HERO_CARET_LINGER = 2200;
 
 function PortraitFlipCard() {
   return (
@@ -29,34 +33,37 @@ function PortraitFlipCard() {
   );
 }
 
+// Every letter is in the layout from the first frame, so the title is centred and sized before
+// it starts and nothing reflows while it types. Each letter fades and rises into place as it is
+// typed (opacity and transform only), and a thin gold caret glides to the end of the newest
+// letter. The caret's positions are measured once from the letters' own boxes.
 function TypedHeroTitle() {
-  const characterCount = replicaContent.heroTitle.reduce((total, line) => total + line.length, 0);
-  const [visibleCharacters, setVisibleCharacters] = useState(() => (
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? characterCount
-      : 0
-  ));
+  const lines = replicaContent.heroTitle;
+  const characterCount = lines.reduce((total, line) => total + line.length, 0);
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [typed, setTyped] = useState(reduced ? characterCount : 0);
+  const [caretGone, setCaretGone] = useState(reduced);
+  const lineRefs = useRef([]);
+  const [stops, setStops] = useState([]);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
-      setVisibleCharacters(characterCount);
-      return undefined;
-    }
-
+    if (reduced) return undefined;
     let current = 0;
     let timer;
     let lineEnd = 0;
-    const lineEnds = new Set(replicaContent.heroTitle.map((line) => (lineEnd += line.length)));
-    const characters = replicaContent.heroTitle.join("");
+    const lineEnds = new Set(lines.map((line) => (lineEnd += line.length)));
+    const characters = lines.join("");
     const typeNext = () => {
       current += 1;
-      setVisibleCharacters(current);
-      if (current >= characterCount) return;
-      const lastCharacter = characters[current - 1];
+      setTyped(current);
+      if (current >= characterCount) {
+        timer = window.setTimeout(() => setCaretGone(true), HERO_CARET_LINGER);
+        return;
+      }
       const delay = lineEnds.has(current)
         ? HERO_TYPE_LINE_PAUSE
-        : lastCharacter === " " ? HERO_TYPE_SPACE_PAUSE : HERO_TYPE_INTERVAL;
+        : characters[current - 1] === " " ? HERO_TYPE_SPACE_PAUSE
+        : HERO_TYPE_INTERVAL + Math.round((Math.random() - .5) * HERO_TYPE_JITTER);
       timer = window.setTimeout(typeNext, delay);
     };
     const start = window.setTimeout(typeNext, HERO_TYPE_START_DELAY);
@@ -64,35 +71,55 @@ function TypedHeroTitle() {
       window.clearTimeout(start);
       window.clearTimeout(timer);
     };
-  }, [characterCount]);
+  }, [characterCount, lines, reduced]);
 
-  let remainingCharacters = visibleCharacters;
-  let activeLineEnd = 0;
-  const activeLineIndex = visibleCharacters > 0 && visibleCharacters < characterCount
-    ? replicaContent.heroTitle.findIndex((line) => {
-      activeLineEnd += line.length;
-      return visibleCharacters <= activeLineEnd;
-    })
-    : -1;
+  // The right edge of every letter, per line, in the line's own coordinates. offsetLeft ignores
+  // transforms, so the rising letters and the title's scaleX do not skew it.
+  useLayoutEffect(() => {
+    if (reduced) return undefined;
+    const measure = () => setStops(lineRefs.current.map((line) => (
+      line ? [...line.querySelectorAll(".replica-hero__char")].map((char) => char.offsetLeft + char.offsetWidth) : []
+    )));
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure, { passive: true });
+    return () => window.removeEventListener("resize", measure);
+  }, [reduced]);
 
+  // The caret sits after the newest letter, on that letter's line.
+  const newest = Math.max(0, typed - 1);
+  let caretLine = 0;
+  let lineStart = 0;
+  for (let i = 0; i < lines.length; i += 1) {
+    caretLine = i;
+    if (newest < lineStart + lines[i].length) break;
+    lineStart += lines[i].length;
+  }
+  const typedInLine = Math.max(0, typed - lineStart);
+  const caretX = typedInLine > 0 ? stops[caretLine]?.[typedInLine - 1] ?? 0 : 0;
+  const typing = typed > 0 && typed < characterCount;
+
+  let index = 0;
   return (
-    <h1 aria-label={replicaContent.heroTitle.join(" ")}>
-      {replicaContent.heroTitle.map((line, lineIndex) => {
-        const lineCharacterCount = Math.min(line.length, Math.max(remainingCharacters, 0));
-        remainingCharacters -= line.length;
-
-        return (
-          <span className="replica-hero__line" key={line} aria-hidden="true">
-            <span className="replica-hero__line-measure">
-              {line}
-              <span className="replica-hero__line-typed">
-                {line.slice(0, lineCharacterCount)}
-                {lineIndex === activeLineIndex && <span className="replica-hero__caret" aria-hidden="true" />}
-              </span>
-            </span>
+    <h1 aria-label={lines.join(" ")} className={`replica-hero__typed${reduced ? " is-static" : ""}`}>
+      {lines.map((line, lineIndex) => (
+        <span className="replica-hero__line" key={line} aria-hidden="true">
+          <span className="replica-hero__line-inner" ref={(node) => { lineRefs.current[lineIndex] = node; }}>
+            {[...line].map((char, charIndex) => {
+              const shown = index < typed;
+              index += 1;
+              return <span className={`replica-hero__char${shown ? " is-in" : ""}`} key={charIndex}>{char === " " ? "\u00a0" : char}</span>;
+            })}
+            {!reduced && lineIndex === caretLine && (
+              <span
+                className={`replica-hero__caret${typing ? " is-typing" : ""}${typed >= characterCount ? " is-done" : ""}${caretGone ? " is-gone" : ""}`}
+                style={{ transform: `translate3d(${caretX}px, 0, 0)` }}
+                aria-hidden="true"
+              />
+            )}
           </span>
-        );
-      })}
+        </span>
+      ))}
     </h1>
   );
 }
@@ -308,41 +335,60 @@ function useReplicaMotion(rootRef) {
       const services = root.querySelector(".replica-services");
       const servicesHeading = services?.querySelector(".replica-services__inner > h2");
       const serviceItems = gsap.utils.toArray(".replica-services__list > article", services);
-      const servicesTimeline = gsap.timeline({
+      // The section arrives first: only the heading moves while it scrolls in. Once the section
+      // has settled near the top of the screen, the sheets are laid onto the pile one after
+      // another on their own clock rather than tied to every scroll frame, so the stacking is
+      // seen whole and costs nothing per scroll. Scrolling back above the section lifts them off
+      // again, so it plays again on the way down.
+      gsap.fromTo(servicesHeading, { y: 36, autoAlpha: 0 }, {
+        y: 0,
+        autoAlpha: 1,
+        ease: "none",
         scrollTrigger: {
           trigger: services,
-          // Let the list begin arriving as the previous statement leaves, instead of hiding the
-          // whole section until its sticky panel has already reached the top of the viewport.
-          start: "top bottom",
-          end: mobileScroll ? "top top" : "bottom bottom",
+          start: "top 85%",
+          end: "top 40%",
           scrub: mobileScroll ? replicaAnimation.mobileScrub : replicaAnimation.scrub,
           invalidateOnRefresh: true,
         },
       });
-
-      servicesTimeline
-        .fromTo(servicesHeading, { y: 48, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: mobileScroll ? .22 : .7, ease: "none" })
-        // The paper sheets settle into place with transform and opacity only: animating a
-        // clip repainted their large shadows on every scroll frame.
-        .fromTo(serviceItems, { y: 28, autoAlpha: 0 }, {
+      gsap.set(serviceItems, { y: -34, autoAlpha: 0, force3D: true });
+      const servicesStack = gsap.timeline({ paused: true })
+        .to(serviceItems, {
           y: 0,
           autoAlpha: 1,
+          duration: .72,
+          stagger: .16,
+          ease: "power3.out",
           force3D: true,
-          duration: mobileScroll ? .28 : .75,
-          stagger: mobileScroll ? .18 : .55,
-          ease: "none",
-        }, mobileScroll ? .12 : ">+.15");
+        });
+      ScrollTrigger.create({
+        trigger: services,
+        start: mobileScroll ? "top 10%" : "top 6%",
+        // Active to the end of the page, so a reload or a jump to a later section still finds
+        // the sheets laid down rather than waiting for an enter that already happened.
+        end: "max",
+        onEnter: () => servicesStack.timeScale(1).play(),
+        onLeaveBack: () => servicesStack.timeScale(1.6).reverse(),
+      });
 
       if (!mobileScroll) {
-        servicesTimeline.to(".replica-services__inner", {
+        // Desktop windows too short for the whole list still scroll it up inside the pin.
+        gsap.to(".replica-services__inner", {
           y: () => {
             const inner = root.querySelector(".replica-services__inner");
             const sticky = root.querySelector(".replica-services__sticky");
             return -Math.max(0, (inner?.scrollHeight || 0) - (sticky?.clientHeight || window.innerHeight) + 24);
           },
-          duration: 1.4,
           ease: "none",
-        }, ">-.35");
+          scrollTrigger: {
+            trigger: services,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: replicaAnimation.scrub,
+            invalidateOnRefresh: true,
+          },
+        });
       }
 
       const stack = root.querySelector(".replica-stack");
