@@ -16,7 +16,8 @@ import { caseStudies } from "./data.js";
 import { navigateToTarget } from "./sectionNavigation.js";
 import { trackChatFeedbackEvent } from "./analytics.js";
 
-const INITIAL_PROMPT_DELAY_MS = 600;
+// No cloud appears sooner than this after the page has gone still, the first one included.
+const INITIAL_PROMPT_DELAY_MS = 3_000;
 const FOLLOW_UP_PROMPT_DELAY_MIN_MS = 15_000;
 const FOLLOW_UP_PROMPT_DELAY_MAX_MS = 20_000;
 const SECTION_PROMPT_SETTLE_MIN_MS = 3_000;
@@ -27,7 +28,16 @@ const PROMPT_VISIBLE_MS = 5_000;
 const MAX_PROMPTS_PER_PAGE = 3;
 const PROMPT_EXIT_MS = 220;
 const PROMPT_SCROLL_DISMISS_PX = 160;
-const CHAT_TRANSITION_MS = 800;
+// Desktop: the avatar's corner unfolds into the panel and folds back into it on close.
+// These match the morph keyframes in guide.css; the panel unmounts when the close ends.
+const PANEL_OPEN_MS = 560;
+const PANEL_CLOSE_MS = 320;
+// On phones the chat is a bottom sheet that slides, which wants a quicker, lighter motion than
+// the desktop panel growing out of the avatar.
+const SHEET_OPEN_MS = 560;
+const SHEET_CLOSE_MS = 260;
+const PHONE_QUERY = "(max-width: 760px)";
+const isPhoneNow = () => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches;
 const COMMERCE_CONTEXT_PATTERN = /\b(e-?commerce|shopify|online store|store pressure|revenue leak|cart|checkout|returns?|retention|inventory|margin|commerce brief)\b/i;
 const COMMERCE_ROUTE_PATTERN = /\/storecraft(?:\/|%20|$)|\/work\/clear-skin(?:\/|$)/i;
 
@@ -203,13 +213,13 @@ function AnswerExtras({ message, brand }) {
   return (
     <div className="hf-guide-extras">
       {projects.length > 0 && (
-        <div className="hf-guide-cards">
+        <div className="hf-guide-pcards">
           {projects.map((project) => (
-            <a className="hf-guide-card" href={project.href} key={project.id}>
-              <span className="hf-guide-card__thumb" style={{ background: project.background }} aria-hidden="true">
+            <a className="hf-guide-pcard" href={project.href} key={project.id}>
+              <span className="hf-guide-pcard__thumb" style={{ background: project.background }} aria-hidden="true">
                 {project.cover && <img src={project.cover} alt="" loading="lazy" decoding="async" />}
               </span>
-              <span className="hf-guide-card__text">
+              <span className="hf-guide-pcard__text">
                 <b>{project.title}</b>
                 {project.line && <small>{project.line}</small>}
                 <em>Open the case study</em>
@@ -333,6 +343,7 @@ export default function PortfolioGuide({ page }) {
   const [busy, setBusy] = useState(false);
   const [activeCard, setActiveCard] = useState(null);
   const [mobileCase, setMobileCase] = useState(false);
+  const [phone, setPhone] = useState(isPhoneNow);
   const [messages, setMessages] = useState(() => readSessionMessages(brand, route));
   const [feedbackSession, setFeedbackSession] = useState(() => readChatFeedbackSession(sessionStorage));
   const [feedback, setFeedback] = useState(null);
@@ -365,6 +376,13 @@ export default function PortfolioGuide({ page }) {
   const observedPromptContextRef = useRef(promptContextKey);
   const hasShownPromptOnPageRef = useRef(false);
   const promptsShownOnPageRef = useRef(0);
+
+  useEffect(() => {
+    const query = window.matchMedia(PHONE_QUERY);
+    const sync = () => setPhone(query.matches);
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (!isCasePage) return undefined;
@@ -400,7 +418,7 @@ export default function PortfolioGuide({ page }) {
     setOpen(true);
     transitionTimerRef.current = window.setTimeout(() => {
       setPanelPhase("idle");
-    }, CHAT_TRANSITION_MS);
+    }, isPhoneNow() ? SHEET_OPEN_MS : PANEL_OPEN_MS);
   }, [feedback, feedbackSession.status]);
 
   const closeChat = useCallback((afterClose, { offerFeedback = true } = {}) => {
@@ -427,7 +445,7 @@ export default function PortfolioGuide({ page }) {
         });
       }
       if (typeof afterClose === "function") afterClose();
-    }, CHAT_TRANSITION_MS);
+    }, isPhoneNow() ? SHEET_CLOSE_MS : PANEL_CLOSE_MS);
   }, [open, panelPhase, messages, feedbackSession, busy, activeCard]);
 
   useLayoutEffect(() => {
@@ -579,13 +597,17 @@ export default function PortfolioGuide({ page }) {
       lastPromptContextRef.current
       && lastPromptContextRef.current !== promptContextKey
     );
-    const delay = isNewContext
+    // The visitor is reading, so every cloud waits until they have stopped scrolling for at
+    // least the settle time, whichever cloud it is and wherever they are on the page.
+    const baseDelay = isNewContext
       ? randomDelay(SECTION_PROMPT_SETTLE_MIN_MS, SECTION_PROMPT_SETTLE_MAX_MS)
       : isFirstPromptOnPage
         ? INITIAL_PROMPT_DELAY_MS
         : randomDelay(FOLLOW_UP_PROMPT_DELAY_MIN_MS, FOLLOW_UP_PROMPT_DELAY_MAX_MS);
+    const delay = Math.max(baseDelay, SECTION_PROMPT_SETTLE_MIN_MS);
 
-    const showTimer = window.setTimeout(() => {
+    let showTimer = 0;
+    const showPrompt = () => {
       const currentPrompts = contextualPromptsRef.current;
       if (!currentPrompts.length) return;
       const nextPrompt = currentPrompts[promptIndexRef.current % currentPrompts.length];
@@ -596,10 +618,20 @@ export default function PortfolioGuide({ page }) {
       sessionStorage.setItem(brand.storage.promptCount, String(promptIndexRef.current));
       sessionStorage.setItem(brand.storage.promptContext, promptContextKey);
       setPrompt(nextPrompt);
-    }, delay);
+    };
+    const arm = () => {
+      window.clearTimeout(showTimer);
+      showTimer = window.setTimeout(showPrompt, delay);
+    };
+    arm();
+    // Any scroll restarts the wait, so the count starts once the page is still.
+    window.addEventListener("scroll", arm, { passive: true });
 
-    return () => window.clearTimeout(showTimer);
-  }, [brand, mobileCase, isWorkflowDemo, open, prompt, promptContextKey, feedback]);
+    return () => {
+      window.clearTimeout(showTimer);
+      window.removeEventListener("scroll", arm);
+    };
+  }, [activeSection, brand, mobileCase, isWorkflowDemo, open, prompt, promptContextKey, feedback]);
 
   useEffect(() => {
     if (!prompt) return undefined;
@@ -672,7 +704,9 @@ export default function PortfolioGuide({ page }) {
   }, [open]);
 
   useEffect(() => {
-    if (open && !activeCard) window.setTimeout(() => inputRef.current?.focus(), 180);
+    // On a phone, focusing the input on open would throw the keyboard over half the sheet before
+    // the visitor has read anything, so the input waits for a tap there.
+    if (open && !activeCard && !isPhoneNow()) window.setTimeout(() => inputRef.current?.focus(), 180);
     if (!open) {
       setMaximized(false);
       setActiveCard(null);
@@ -683,6 +717,70 @@ export default function PortfolioGuide({ page }) {
     document.body.classList.toggle("hf-guide-max-open", open && maximized);
     return () => document.body.classList.remove("hf-guide-max-open");
   }, [open, maximized]);
+
+  // Phone sheet: hold the page still behind it, and keep the sheet sitting on top of the
+  // on-screen keyboard. The visual viewport is the part of the page the keyboard leaves visible;
+  // the sheet takes its height and lifts by the keyboard's height so the composer stays in view.
+  useEffect(() => {
+    if (!open || !phone) return undefined;
+    const root = document.documentElement;
+    root.classList.add("hf-guide-sheet-open");
+    const viewport = window.visualViewport;
+    const sync = () => {
+      const shell = shellRef.current;
+      if (!shell || !viewport) return;
+      const keyboard = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      shell.style.setProperty("--hf-vvh", `${Math.round(viewport.height)}px`);
+      shell.style.setProperty("--hf-kb", `${Math.round(keyboard)}px`);
+    };
+    sync();
+    viewport?.addEventListener("resize", sync);
+    viewport?.addEventListener("scroll", sync);
+    return () => {
+      root.classList.remove("hf-guide-sheet-open");
+      viewport?.removeEventListener("resize", sync);
+      viewport?.removeEventListener("scroll", sync);
+    };
+  }, [open, phone]);
+
+  // Swipe the sheet down by its header to close it, like a native sheet.
+  const dragRef = useRef(null);
+  const onSheetPointerDown = (event) => {
+    if (!phone || panelPhase !== "idle" || event.target.closest("button")) return;
+    const shell = shellRef.current;
+    if (!shell) return;
+    dragRef.current = { startY: event.clientY, lastY: event.clientY, lastT: event.timeStamp, velocity: 0, offset: 0 };
+    shell.classList.add("is-dragging");
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+  const onSheetPointerMove = (event) => {
+    const drag = dragRef.current;
+    const shell = shellRef.current;
+    if (!drag || !shell) return;
+    const dt = Math.max(1, event.timeStamp - drag.lastT);
+    drag.velocity = (event.clientY - drag.lastY) / dt;
+    drag.lastY = event.clientY;
+    drag.lastT = event.timeStamp;
+    const raw = event.clientY - drag.startY;
+    // Pulling up gives a little resistance instead of nothing, so the sheet still feels alive.
+    drag.offset = raw > 0 ? raw : raw * .18;
+    shell.style.transform = `translate3d(0, ${drag.offset.toFixed(1)}px, 0)`;
+  };
+  const onSheetPointerUp = () => {
+    const drag = dragRef.current;
+    const shell = shellRef.current;
+    dragRef.current = null;
+    if (!drag || !shell) return;
+    shell.classList.remove("is-dragging");
+    const fling = drag.offset > 110 || (drag.offset > 24 && drag.velocity > .55);
+    if (fling) {
+      shell.classList.add("is-flung");
+      shell.style.transform = "translate3d(0, 100%, 0)";
+      closeChat();
+      return;
+    }
+    shell.style.transform = "";
+  };
 
   useEffect(() => {
     if (activeCard) return;
@@ -963,6 +1061,8 @@ export default function PortfolioGuide({ page }) {
         </button>
       )}
 
+      {open && phone && <div className="hf-guide-scrim" aria-hidden="true" />}
+
       {open && (
         <section
           className="hf-guide-shell"
@@ -973,7 +1073,13 @@ export default function PortfolioGuide({ page }) {
           aria-hidden={panelPhase === "closing" ? "true" : undefined}
         >
           <div className="hf-guide-panel">
-            <header className="hf-guide-header">
+            <header
+              className="hf-guide-header"
+              onPointerDown={onSheetPointerDown}
+              onPointerMove={onSheetPointerMove}
+              onPointerUp={onSheetPointerUp}
+              onPointerCancel={onSheetPointerUp}
+            >
               <div className="hf-guide-header__identity">
                 <Avatar brand={brand} />
                 <span>
@@ -992,6 +1098,7 @@ export default function PortfolioGuide({ page }) {
                 </button>
                 <button
                   type="button"
+                  className="hf-guide-header__expand"
                   onClick={() => setMaximized((value) => !value)}
                   aria-label={maximized ? "Return to compact chat" : "Open full screen"}
                   title={maximized ? "Return to compact chat" : "Open full screen"}

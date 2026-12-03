@@ -208,3 +208,25 @@
   .automation-hold .automation-filed { min-height: 92px; margin-top: 16px; }
   .automation-hold .automation-state { margin: 20px auto 12px; }
 }
+
+/* ---------- Phone height ----------
+   On a phone the desk read as too tall for what it shows. Tighter band padding, a shorter run
+   sheet and a slimmer filed shelf trim it by about a fifth while every panel still keeps a
+   fixed height, so nothing shifts while the loop runs. */
+@media (max-width: 760px) {
+  .automation-showcase { margin-block: 16px; padding: 56px var(--gutter, 20px) 48px; }
+  .automation-showcase__head { margin-bottom: 18px; }
+  .automation-picker button { height: 36px; padding: 0 13px; font-size: 13.5px; }
+  .automation-state { margin: 16px auto 10px; }
+  .automation-run { min-height: 15.25rem; padding: 16px 16px 18px; border-radius: 18px; }
+  .automation-run__top h3 { font-size: 24px; }
+  .automation-steps { gap: 7px; margin-top: 14px; }
+  .automation-step { grid-template-columns: 24px minmax(0, 1fr); gap: 9px; padding: 10px; border-radius: 12px; font-size: 13px; }
+  .automation-step__mark { width: 24px; height: 24px; }
+  .automation-summary { margin-top: 14px; font-size: 15.5px; }
+  .automation-filed { min-height: 90px; margin-top: 14px; }
+  .automation-filed__label { margin-bottom: 6px; }
+  .automation-doc { width: 7.2rem; height: 4.4rem; padding: 8px 9px 8px 11px; }
+  .automation-doc b { font-size: 12px; }
+  .automation-showcase__foot { margin-top: 8px; }
+}

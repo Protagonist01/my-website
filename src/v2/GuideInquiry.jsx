@@ -108,7 +108,7 @@ export function GuideInquiry({
           <span>{copy.eyebrow}</span>
           <strong>{copy.heading}</strong>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close inquiry">×</button>
+        <button type="button" onClick={onClose}>Back to chat</button>
       </header>
 
       {step === "form" && (
@@ -147,7 +147,7 @@ export function GuideInquiry({
           </label>
           {error && <p className="hf-guide-error" role="alert">{error}</p>}
           <button className="hf-guide-primary" type="submit">
-            Review {isCommerce ? "commerce brief" : "inquiry"} <span>→</span>
+            Review {isCommerce ? "commerce brief" : "inquiry"}
           </button>
         </form>
       )}
