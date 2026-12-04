@@ -729,5 +729,12 @@
   .replica-ending__cover .replica-contact { height: auto; min-height: var(--ending-panel-height); }
   .replica-ending__under { position: sticky; inset: auto; bottom: 0; order: 2; height: var(--footer-panel-height); }
 }
+/* Phones get the same reveal. Their footer is sized to its content (530-560px on common
+   phones), so it fits under the screen and sticky can hold it there while Let's talk lifts
+   off it. A footer taller than the screen would have its top hidden behind the panel for
+   good, so very short screens keep the plain stacked flow. */
+@media (max-width: 700px) and (min-height: 600px) {
+  .replica-ending__under { position: sticky; top: auto; bottom: 0; }
+}
 /* Watched by EndingSequence to raise the wordmark once the page reaches its floor. */
 .replica-ending__floor { position: absolute; right: 0; bottom: 0; left: 0; height: 32px; pointer-events: none; visibility: hidden; }

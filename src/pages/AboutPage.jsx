@@ -78,7 +78,7 @@ export function AboutPage() {
 
       <main className="source-about__hero">
         <h1 className="source-about__headline">
-          Software &amp; AI
+          AI &amp; Software
           <br />
           Engineer &mdash;
           <br />
@@ -89,7 +89,7 @@ export function AboutPage() {
 
         <div className="source-about__body">
           <p>
-            I am a <strong>Software and AI Engineer</strong> working at the intersection of
+            I am a <strong>AI and Software Engineer</strong> working at the intersection of
             intelligent systems, automation, and web engineering. I build things that run &mdash;
             quietly, reliably, and at scale.
           </p>
@@ -107,7 +107,7 @@ export function AboutPage() {
           <div className="source-about__labels">
             <div className="source-about__label">
               <span>Discipline</span>
-              <strong>Software &amp; AI Engineering</strong>
+              <strong>AI &amp; Software Engineering</strong>
             </div>
             <div className="source-about__sep" />
             <div className="source-about__label">
