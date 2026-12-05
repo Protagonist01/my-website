@@ -488,7 +488,24 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     else gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
     const onMotionChange = () => { if (lastEntry) sync(lastEntry); };
     motionQuery.addEventListener?.("change", onMotionChange);
+    // The reveal pins the footer from the top of the screen, so the stylesheet needs its height.
+    // This only runs when the footer itself changes size, never on scroll. Until it has run the
+    // section keeps its plain stacked layout (no is-measured class).
+    const under = ending.querySelector(".replica-ending__under");
+    const footerObserver = window.ResizeObserver && under
+      ? new window.ResizeObserver(([entry]) => {
+        // Unrounded: the panel is pulled up by exactly this much, and a rounded value would leave
+        // a sub-pixel line of footer showing above Let's talk.
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.getBoundingClientRect().height;
+        if (!height) return;
+        ending.style.setProperty("--footer-h", `${height}px`);
+        ending.classList.add("is-measured");
+      })
+      : null;
+    footerObserver?.observe(under);
     return () => {
+      footerObserver?.disconnect();
+      ending.classList.remove("is-measured");
       floorObserver?.disconnect();
       motionQuery.removeEventListener?.("change", onMotionChange);
       wordmarkMotion?.kill();

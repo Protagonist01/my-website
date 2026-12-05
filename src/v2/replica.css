@@ -729,12 +729,23 @@
   .replica-ending__cover .replica-contact { height: auto; min-height: var(--ending-panel-height); }
   .replica-ending__under { position: sticky; inset: auto; bottom: 0; order: 2; height: var(--footer-panel-height); }
 }
-/* Phones get the same reveal. Their footer is sized to its content (530-560px on common
-   phones), so it fits under the screen and sticky can hold it there while Let's talk lifts
-   off it. A footer taller than the screen would have its top hidden behind the panel for
-   good, so very short screens keep the plain stacked flow. */
-@media (max-width: 700px) and (min-height: 600px) {
-  .replica-ending__under { position: sticky; top: auto; bottom: 0; }
+/* Pinned from the top, not the bottom. In-app browsers such as X's shift anything stuck to the
+   bottom of the screen as their toolbar slides in and out, ignoring the wrapper that should
+   hold it, so a bottom-pinned footer showed through above Let's talk and split in two. Here
+   the footer comes first, held at (smallest screen height - its own height) from the top, and
+   Let's talk is pulled up over it by that same height. Top-pinned elements are not moved by
+   the toolbar, and sticky never lets the footer rise above its natural place, which is
+   behind the top of Let's talk. A spacer the footer's height after the panel gives it room to
+   finish the reveal, and the wrapper is ink so a taller screen (toolbar hidden) shows more
+   footer colour below the wordmark rather than a gap.
+   EndingSequence measures the footer into --footer-h and adds is-measured; without it, phones
+   keep the stacked flow and desktop keeps the bottom-pinned rule above. Phones shorter than
+   600px also keep the stacked flow, as their footer would not fit under the screen. */
+@media (min-width: 701px), (min-height: 600px) {
+  .replica-ending.is-measured .replica-ending__sticky { background: var(--ink); }
+  .replica-ending.is-measured .replica-ending__sticky::after { display: block; flex: none; order: 3; height: var(--footer-h); content: ""; }
+  .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h)); order: 1; }
+  .replica-ending.is-measured .replica-ending__cover { order: 2; margin-top: calc(-1 * var(--footer-h)); }
 }
 /* Watched by EndingSequence to raise the wordmark once the page reaches its floor. */
 .replica-ending__floor { position: absolute; right: 0; bottom: 0; left: 0; height: 32px; pointer-events: none; visibility: hidden; }
