@@ -1,9 +1,9 @@
-import { downloadResume, navigation, RESUME_PATH, resumeAvailable, workingStack } from "./data.js";
+import { navigation, RESUME_PATH, resumeAvailable, workingStack } from "./data.js";
 
 export const replicaContent = {
   name: "Henry",
   wordmark: "HENRY.",
-  heroTitle: ["AI & Software", "Engineer"],
+  heroTitle: ["Applied AI & Software", "Engineer"],
   heroSubline: "Building AI products and scalable software systems for real business impact.",
   heroActions: [
     { label: "See the work", href: "/#work", primary: true },
@@ -14,15 +14,15 @@ export const replicaContent = {
   year: "©2026",
   since: "/DEVING SINCE 2023",
   aboutHeading: "Hey!",
-  shortIntro: "I’m Henry, an AI and software engineer working with teams worldwide.",
+  shortIntro: "I’m Henry, an applied AI and software engineer working with teams worldwide.",
   biography: [
-    "I build dependable AI products and software systems for real business needs.",
+    "I build LLM systems with evaluated retrieval, agent workflows with human review, and asynchronous backends.",
     "I turn complex ideas into products teams can use, trust, and grow with.",
   ],
   statement: "From idea to launch. I shape AI and software into clean, scalable products that move fast, stay simple, perform in real use, and support business growth.",
   aboutActions: [
     { label: "Get Started", href: "#contact" },
-    ...(resumeAvailable ? [{ label: "Download Resume", href: RESUME_PATH, download: true, onDownload: downloadResume }] : []),
+    ...(resumeAvailable ? [{ label: "Download Resume", href: RESUME_PATH, download: true }] : []),
   ],
   servicesHeading: "Capabilities",
   // Stated, not linked: there are no per-capability pages behind these.
