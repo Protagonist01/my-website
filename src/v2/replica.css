@@ -560,8 +560,13 @@
 .replica-contact__copy h2:hover .replica-contact__dot { transform: translateY(-.16em) scale(1.12); }
 .replica-contact__status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 22px 0 0 !important; color: var(--muted); font: 500 12px/1.4 var(--mono) !important; }
 .replica-contact__open { display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 999px; background: rgba(63, 143, 106, .12); color: #2f7a57; }
-.replica-contact__open::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; animation: replica-status-pulse 2.4s ease-in-out infinite; }
-@keyframes replica-status-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 143, 106, .45); } 60% { box-shadow: 0 0 0 6px rgba(63, 143, 106, 0); } }
+/* The pulse is a ring scaled out and faded, not an animated box-shadow: a shadow repaints on the
+   main thread every frame for as long as Let's talk is on screen, which competes with the
+   scroll there. transform and opacity run on the compositor. */
+.replica-contact__open { position: relative; }
+.replica-contact__open::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+.replica-contact__open::after { position: absolute; top: 50%; left: 10px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: rgba(63, 143, 106, .45); content: ""; pointer-events: none; animation: replica-status-pulse 2.4s ease-out infinite; }
+@keyframes replica-status-pulse { 0% { opacity: 1; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(2.7); } }
 
 .replica-contact-form--sentence {
   min-height: 0;
@@ -635,7 +640,7 @@
   .replica-contact__status { gap: 8px 12px; font-size: 11px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .replica-contact__open::before { animation: none; }
+  .replica-contact__open::after { display: none; }
 }
 
 /* ---------- Capabilities: a stack of paper ----------
@@ -737,15 +742,67 @@
    the toolbar, and sticky never lets the footer rise above its natural place, which is
    behind the top of Let's talk. A spacer the footer's height after the panel gives it room to
    finish the reveal, and the wrapper is ink so a taller screen (toolbar hidden) shows more
-   footer colour below the wordmark rather than a gap.
+   footer colour below the wordmark rather than a gap. The footer is held 2px higher than its
+   height alone would put it, with that ink showing below it: the page is a fraction of a
+   pixel tall and the browser rounds the scroll distance up, so at the very bottom the end of
+   the wrapper caught a footer held exactly flush and nudged it up 0.4px, which snapped all its
+   text a pixel just as the page landed.
    EndingSequence measures the footer into --footer-h and adds is-measured; without it, phones
    keep the stacked flow and desktop keeps the bottom-pinned rule above. Phones shorter than
    600px also keep the stacked flow, as their footer would not fit under the screen. */
 @media (min-width: 701px), (min-height: 600px) {
   .replica-ending.is-measured .replica-ending__sticky { background: var(--ink); }
   .replica-ending.is-measured .replica-ending__sticky::after { display: block; flex: none; order: 3; height: var(--footer-h); content: ""; }
-  .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h)); order: 1; }
+  .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h) - 2px); order: 1; }
   .replica-ending.is-measured .replica-ending__cover { order: 2; margin-top: calc(-1 * var(--footer-h)); }
 }
+/* ---------- Ending: motion tied to the scroll ----------
+   The reveal is the last --footer-h of the page's scroll: it starts as the bottom of Let's
+   talk meets the bottom of the screen and ends at the floor. Everything in the footer moves on
+   that same stretch of scroll, driven by the browser's own scroll timeline, so it advances with
+   the finger or the wheel frame for frame and runs on the compositor, off the main thread.
+   Scroll back up and it all plays backwards at the same rate.
+
+   - The footer content rises 56px into place and comes up from 25% opacity while the panel
+     lifts off it, so the footer reads as surfacing from under the panel rather than printed
+     on the floor.
+   - HENRY's letters rise out of the floor one after another over the second half of the
+     reveal and the last one lands exactly as the page stops. The rise only ever goes one way:
+     tied to the scroll, an overshoot made letters dip back down while the page was still
+     moving down, which read as a jitter.
+
+   Uses `translate` and `opacity` only, so the cursor lean (transform) still composes on top.
+   EndingSequence adds is-scroll-linked only where scroll timelines exist and motion is
+   allowed; elsewhere the wordmark keeps its timed rise at the floor. */
+@keyframes hf-ending-surface { from { opacity: .25; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hf-wordmark-letter { 0% { opacity: 0; translate: 0 112%; } 45% { opacity: 1; } 100% { opacity: 1; translate: 0 0; } }
+.replica-ending.is-measured.is-scroll-linked { --reveal-start: calc(100% - var(--footer-h, 0px)); }
+.replica-ending.is-measured.is-scroll-linked .replica-footer__grid {
+  animation: hf-ending-surface linear both;
+  animation-timeline: scroll(root block);
+  animation-range: var(--reveal-start) calc(100% - var(--footer-h, 0px) * .08);
+  animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text { opacity: 1; transform: none; }
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text > [data-letter] {
+  --rise-step: calc(.34 / max(1, var(--letters, 6) - 1));
+  animation: hf-wordmark-letter linear both;
+  animation-timeline: scroll(root block);
+  animation-range:
+    calc(100% - var(--footer-h, 0px) * (.84 - var(--i, 0) * var(--rise-step)))
+    calc(100% - var(--footer-h, 0px) * (.34 - var(--i, 0) * var(--rise-step)));
+  animation-timing-function: cubic-bezier(.3, .7, .45, 1);
+}
+/* Typing "henry" waves the letters; keep the scroll position's rise underneath the wave. */
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text.is-waving > [data-letter] {
+  animation: hf-wordmark-letter linear both, hf-wave .9s cubic-bezier(.22, .8, .24, 1) both;
+  animation-timeline: scroll(root block), auto;
+  animation-range:
+    calc(100% - var(--footer-h, 0px) * (.84 - var(--i, 0) * var(--rise-step)))
+    calc(100% - var(--footer-h, 0px) * (.34 - var(--i, 0) * var(--rise-step))),
+    normal;
+  animation-delay: 0s, calc(var(--i, 0) * 60ms);
+}
+
 /* Watched by EndingSequence to raise the wordmark once the page reaches its floor. */
 .replica-ending__floor { position: absolute; right: 0; bottom: 0; left: 0; height: 32px; pointer-events: none; visibility: hidden; }

@@ -3,7 +3,7 @@ import { navigation, RESUME_PATH, resumeAvailable, workingStack } from "./data.j
 export const replicaContent = {
   name: "Henry",
   wordmark: "HENRY.",
-  heroTitle: ["Applied AI & Software", "Engineer"],
+  heroTitle: ["AI & Software", "Engineer"],
   heroSubline: "Building AI products and scalable software systems for real business impact.",
   heroActions: [
     { label: "See the work", href: "/#work", primary: true },
@@ -14,7 +14,7 @@ export const replicaContent = {
   year: "©2026",
   since: "/DEVING SINCE 2023",
   aboutHeading: "Hey!",
-  shortIntro: "I’m Henry, an applied AI and software engineer working with teams worldwide.",
+  shortIntro: "I’m Henry, an AI and software engineer working with teams worldwide.",
   biography: [
     "I build LLM systems with evaluated retrieval, agent workflows with human review, and asynchronous backends.",
     "I turn complex ideas into products teams can use, trust, and grow with.",
