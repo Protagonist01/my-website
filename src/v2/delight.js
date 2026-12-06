@@ -242,7 +242,12 @@ async function initSmoothScroll() {
     smoothWheel: true,
     allowNestedScroll: true,
     // Scrollable panels (the contact modal, the guide chat) keep their own native scrolling.
-    prevent: (node) => Boolean(node.closest?.(".replica-contact-modal, .hf-keys, [data-lenis-prevent], textarea, select")),
+    // Form fields are deliberately not listed. Chrome latches a wheel gesture to whatever sits
+    // under the cursor when it starts, so resting on Let's talk with the cursor over the message
+    // box sent the whole next gesture to native scrolling, which then collided with Lenis
+    // mid-motion. allowNestedScroll above already hands the wheel to a textarea only while it
+    // has text to scroll in that direction.
+    prevent: (node) => Boolean(node.closest?.(".replica-contact-modal, .hf-keys, [data-lenis-prevent]")),
   });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
