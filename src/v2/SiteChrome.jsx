@@ -395,7 +395,7 @@ function RisingWordmark({ word }) {
   const fit = Math.min(1, WORDMARK_REFERENCE_LENGTH / Math.max(1, word.length));
   return (
     <strong className="replica-footer__wordmark" aria-hidden="true" style={{ "--wordmark-fit": fit }}>
-      <span className="replica-footer__wordmark-text" data-wave>{[...word].map((letter, index) => <span key={index} data-letter style={{ "--i": index }}>{letter}</span>)}</span>
+      <span className="replica-footer__wordmark-text" data-wave style={{ "--letters": [...word].length }}>{[...word].map((letter, index) => <span key={index} data-letter style={{ "--i": index }}>{letter}</span>)}</span>
     </strong>
   );
 }
@@ -430,7 +430,20 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     const wordmark = ending.querySelector(".replica-footer__wordmark-text");
     let floorReached = false;
     let wordmarkMotion = null;
-    gsap.set(wordmark, { y: 0, yPercent: 112, autoAlpha: 0 });
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    // Where the browser has scroll timelines, the footer and HENRY move with the scroll position
+    // itself (see "Ending: motion tied to the scroll" in replica.css) and nothing here animates.
+    // Elsewhere the wordmark keeps the timed rise below, played once the page reaches its floor.
+    const scrollTimelines = Boolean(window.CSS?.supports?.("animation-timeline: scroll()"));
+    const isScrollLinked = () => ending.classList.contains("is-scroll-linked");
+    const applyMode = () => {
+      const linked = scrollTimelines && motionQuery.matches;
+      ending.classList.toggle("is-scroll-linked", linked);
+      wordmarkMotion?.kill();
+      if (linked || !motionQuery.matches) gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
+      else gsap.set(wordmark, floorReached ? { y: 0, yPercent: 0, autoAlpha: 1 } : { y: 0, yPercent: 112, autoAlpha: 0 });
+    };
+    applyMode();
     const raiseWordmark = () => {
       wordmarkMotion?.kill();
       // Hops are a fraction of the cap height rather than a pixel count, so the same
@@ -465,11 +478,9 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     // fully on screen and settles back once it has left, and that gap is the hysteresis that
     // keeps a small bounce at the bottom from replaying it.
     const floor = ending.querySelector(".replica-ending__floor");
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const sync = (entry) => {
-      if (!motionQuery.matches) {
-        wordmarkMotion?.kill();
-        gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
+      if (!motionQuery.matches || isScrollLinked()) {
+        floorReached = entry.intersectionRatio >= .9;
         return;
       }
       if (entry.intersectionRatio >= .9 && !floorReached) {
@@ -486,7 +497,7 @@ export function EndingSequence({ brand = replicaContent, cover }) {
       : null;
     if (floorObserver) floorObserver.observe(floor);
     else gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
-    const onMotionChange = () => { if (lastEntry) sync(lastEntry); };
+    const onMotionChange = () => { applyMode(); if (lastEntry) sync(lastEntry); };
     motionQuery.addEventListener?.("change", onMotionChange);
     // The reveal pins the footer from the top of the screen, so the stylesheet needs its height.
     // This only runs when the footer itself changes size, never on scroll. Until it has run the
@@ -505,7 +516,7 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     footerObserver?.observe(under);
     return () => {
       footerObserver?.disconnect();
-      ending.classList.remove("is-measured");
+      ending.classList.remove("is-measured", "is-scroll-linked");
       floorObserver?.disconnect();
       motionQuery.removeEventListener?.("change", onMotionChange);
       wordmarkMotion?.kill();
