@@ -152,7 +152,6 @@ function IntroSequence() {
                   href={action.href}
                   key={action.label}
                   download={action.download ? "" : undefined}
-                  onClick={action.onDownload ? (event) => action.onDownload(event) : undefined}
                 >{action.label}</a>
               ))}
             </div>
