@@ -747,5 +747,52 @@
   .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h)); order: 1; }
   .replica-ending.is-measured .replica-ending__cover { order: 2; margin-top: calc(-1 * var(--footer-h)); }
 }
+/* ---------- Ending: motion tied to the scroll ----------
+   The reveal is the last --footer-h of the page's scroll: it starts as the bottom of Let's
+   talk meets the bottom of the screen and ends at the floor. Everything in the footer moves on
+   that same stretch of scroll, driven by the browser's own scroll timeline, so it advances with
+   the finger or the wheel frame for frame and runs on the compositor, off the main thread.
+   Scroll back up and it all plays backwards at the same rate.
+
+   - The footer content rises 56px into place and comes up from 25% opacity while the panel
+     lifts off it, so the footer reads as surfacing from under the panel rather than printed
+     on the floor.
+   - HENRY's letters rise out of the floor one after another over the second half of the
+     reveal; the last one lands exactly as the page stops, with a small overshoot at the top
+     of its travel that reads as the settle the old timed animation had.
+
+   Uses `translate` and `opacity` only, so the cursor lean (transform) still composes on top.
+   EndingSequence adds is-scroll-linked only where scroll timelines exist and motion is
+   allowed; elsewhere the wordmark keeps its timed rise at the floor. */
+@keyframes hf-ending-surface { from { opacity: .25; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hf-wordmark-letter { 0% { opacity: 0; translate: 0 112%; } 82% { opacity: 1; translate: 0 -2.5%; } 100% { opacity: 1; translate: 0 0; } }
+.replica-ending.is-measured.is-scroll-linked { --reveal-start: calc(100% - var(--footer-h, 0px)); }
+.replica-ending.is-measured.is-scroll-linked .replica-footer__grid {
+  animation: hf-ending-surface linear both;
+  animation-timeline: scroll(root block);
+  animation-range: var(--reveal-start) calc(100% - var(--footer-h, 0px) * .08);
+  animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text { opacity: 1; transform: none; }
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text > [data-letter] {
+  --rise-step: calc(.34 / max(1, var(--letters, 6) - 1));
+  animation: hf-wordmark-letter linear both;
+  animation-timeline: scroll(root block);
+  animation-range:
+    calc(100% - var(--footer-h, 0px) * (.84 - var(--i, 0) * var(--rise-step)))
+    calc(100% - var(--footer-h, 0px) * (.34 - var(--i, 0) * var(--rise-step)));
+  animation-timing-function: cubic-bezier(.3, .7, .45, 1);
+}
+/* Typing "henry" waves the letters; keep the scroll position's rise underneath the wave. */
+.replica-ending.is-measured.is-scroll-linked .replica-footer__wordmark-text.is-waving > [data-letter] {
+  animation: hf-wordmark-letter linear both, hf-wave .9s cubic-bezier(.22, .8, .24, 1) both;
+  animation-timeline: scroll(root block), auto;
+  animation-range:
+    calc(100% - var(--footer-h, 0px) * (.84 - var(--i, 0) * var(--rise-step)))
+    calc(100% - var(--footer-h, 0px) * (.34 - var(--i, 0) * var(--rise-step))),
+    normal;
+  animation-delay: 0s, calc(var(--i, 0) * 60ms);
+}
+
 /* Watched by EndingSequence to raise the wordmark once the page reaches its floor. */
 .replica-ending__floor { position: absolute; right: 0; bottom: 0; left: 0; height: 32px; pointer-events: none; visibility: hidden; }
