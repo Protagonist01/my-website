@@ -737,14 +737,18 @@
    the toolbar, and sticky never lets the footer rise above its natural place, which is
    behind the top of Let's talk. A spacer the footer's height after the panel gives it room to
    finish the reveal, and the wrapper is ink so a taller screen (toolbar hidden) shows more
-   footer colour below the wordmark rather than a gap.
+   footer colour below the wordmark rather than a gap. The footer is held 2px higher than its
+   height alone would put it, with that ink showing below it: the page is a fraction of a
+   pixel tall and the browser rounds the scroll distance up, so at the very bottom the end of
+   the wrapper caught a footer held exactly flush and nudged it up 0.4px, which snapped all its
+   text a pixel just as the page landed.
    EndingSequence measures the footer into --footer-h and adds is-measured; without it, phones
    keep the stacked flow and desktop keeps the bottom-pinned rule above. Phones shorter than
    600px also keep the stacked flow, as their footer would not fit under the screen. */
 @media (min-width: 701px), (min-height: 600px) {
   .replica-ending.is-measured .replica-ending__sticky { background: var(--ink); }
   .replica-ending.is-measured .replica-ending__sticky::after { display: block; flex: none; order: 3; height: var(--footer-h); content: ""; }
-  .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h)); order: 1; }
+  .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h) - 2px); order: 1; }
   .replica-ending.is-measured .replica-ending__cover { order: 2; margin-top: calc(-1 * var(--footer-h)); }
 }
 /* ---------- Ending: motion tied to the scroll ----------
@@ -758,14 +762,15 @@
      lifts off it, so the footer reads as surfacing from under the panel rather than printed
      on the floor.
    - HENRY's letters rise out of the floor one after another over the second half of the
-     reveal; the last one lands exactly as the page stops, with a small overshoot at the top
-     of its travel that reads as the settle the old timed animation had.
+     reveal and the last one lands exactly as the page stops. The rise only ever goes one way:
+     tied to the scroll, an overshoot made letters dip back down while the page was still
+     moving down, which read as a jitter.
 
    Uses `translate` and `opacity` only, so the cursor lean (transform) still composes on top.
    EndingSequence adds is-scroll-linked only where scroll timelines exist and motion is
    allowed; elsewhere the wordmark keeps its timed rise at the floor. */
 @keyframes hf-ending-surface { from { opacity: .25; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
-@keyframes hf-wordmark-letter { 0% { opacity: 0; translate: 0 112%; } 82% { opacity: 1; translate: 0 -2.5%; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes hf-wordmark-letter { 0% { opacity: 0; translate: 0 112%; } 45% { opacity: 1; } 100% { opacity: 1; translate: 0 0; } }
 .replica-ending.is-measured.is-scroll-linked { --reveal-start: calc(100% - var(--footer-h, 0px)); }
 .replica-ending.is-measured.is-scroll-linked .replica-footer__grid {
   animation: hf-ending-surface linear both;
