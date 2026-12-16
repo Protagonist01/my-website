@@ -391,7 +391,8 @@
   background: var(--cs-cover-bg, var(--gray-100));
   animation: v2-cs-cover-in .9s cubic-bezier(.22, .8, .24, 1) both;
 }
-.v2-cs__cover img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; }
+.v2-cs__cover img,
+.v2-cs__cover video { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; }
 @keyframes v2-cs-cover-in { from { opacity: 0; transform: translateY(1.25rem) scale(.985); } }
 
 /* Headline numbers under the cover. */

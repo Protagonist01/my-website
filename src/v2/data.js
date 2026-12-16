@@ -5,10 +5,16 @@ const clearSkinAnalysisImage = new URL("../../assets/images/v2-work/clear-skin-a
 const clearSkinCartImage = new URL("../../assets/images/v2-work/clear-skin-cart.webp", import.meta.url).href;
 const clearSkinMobileImage = new URL("../../assets/images/v2-work/clear-skin-mobile.webp", import.meta.url).href;
 const clearSkinProductV4Image = new URL("../../assets/images/v2-work/premium/clear-skin-product-v4.webp", import.meta.url).href;
-const raaDashboardCoverImage = new URL("../../assets/images/v2-work/covers/retrieval-analytics-mockup.webp", import.meta.url).href;
+const raaDashboardCoverImage = new URL("../../assets/images/v2-work/covers/retrieval-analytics-poster.webp", import.meta.url).href;
+const raaDashboardCoverVideo = new URL("../../assets/images/v2-work/covers/retrieval-analytics-poster.mp4", import.meta.url).href;
+const olistSupportCoverImage = new URL("../../assets/images/v2-work/covers/olist-support-poster.webp", import.meta.url).href;
+const olistSupportCoverVideo = new URL("../../assets/images/v2-work/covers/olist-support-poster.mp4", import.meta.url).href;
+const revenueIntegrityCoverImage = new URL("../../assets/images/v2-work/covers/revenue-integrity-poster.webp", import.meta.url).href;
+const revenueIntegrityCoverVideo = new URL("../../assets/images/v2-work/covers/revenue-integrity-poster.mp4", import.meta.url).href;
 const clearSkinCoverImage = new URL("../../assets/images/v2-work/covers/clearskin-product-evidence.png", import.meta.url).href;
 const fruitQualityCoverImage = new URL("../../assets/images/v2-work/covers/fruit-quality-product-evidence.png", import.meta.url).href;
-const selfHealingMonitorCoverImage = new URL("../../assets/images/v2-work/covers/self-healing-monitor-mockup.webp", import.meta.url).href;
+const selfHealingMonitorCoverImage = new URL("../../assets/images/v2-work/covers/self-healing-monitor-poster.webp", import.meta.url).href;
+const selfHealingMonitorCoverVideo = new URL("../../assets/images/v2-work/covers/self-healing-monitor-poster.mp4", import.meta.url).href;
 const codeReviewAgentCoverImage = new URL("../../assets/images/v2-work/covers/code-review-agent-mockup.webp", import.meta.url).href;
 const snipurlCoverImage = new URL("../../assets/images/v2-work/covers/snipurl-cover-editorial.png", import.meta.url).href;
 const keepupCoverImage = new URL("../../assets/images/v2-work/covers/keepup-cover-editorial.png", import.meta.url).href;
@@ -162,8 +168,9 @@ export const projects = [
     visual: "retrieval-analytics",
     image: raaArchitectureImage,
     coverImage: raaDashboardCoverImage,
-    coverBackground: "#14263f",
-    imageAlt: "Product mockup of Retrieval Analytics with a business question, bar chart, validated SQL, and source trail",
+    coverVideo: raaDashboardCoverVideo,
+    coverBackground: "#f9402f",
+    imageAlt: "Poster illustration: hands type the question What sold most? on a blue typewriter, and a bar chart rises out of the paper",
     href: paths.retrievalAnalytics,
     tone: "cool",
     featured: true,
@@ -231,10 +238,10 @@ export const projects = [
     visual: "self-healing-monitor",
     image: selfHealingDashboardImage,
     coverImage: selfHealingMonitorCoverImage,
-    coverPosition: "left center",
-    coverBackground: "#141716",
+    coverVideo: selfHealingMonitorCoverVideo,
+    coverBackground: "#072856",
     coverInHero: true,
-    imageAlt: "Product mockup of Self-Healing Microservices Monitor with service topology, incident overview, service metrics, policy gate, and audit trail",
+    imageAlt: "Poster illustration: a robot arm patches a cracked server while a person's hand waits above a red button",
     href: paths.selfHealingMonitor,
     tone: "warm",
     featured: true,
@@ -662,10 +669,11 @@ const syncedCaseOverrides = {
     demoVideoUrl: "/v2/work/olist-support/#demo",
     gallery: [demoVideo("olist-support", "Olist Support Agent",
       "Status, review, refund-limit and rule-skipping cases on the live desk, then a refund the customer confirms.")],
-    // Featured card mockup composed from real demo screens (docs/project-cover-mockups.md).
-    coverImage: "/portfolio-sync/olist-support/cover-mockup.webp",
-    imageAlt: "Product mockup of the Olist support desk: a reviewer weighs a fictional $37.25 refund request while the customer's card asks them to confirm the exact amount",
-    coverBackground: "#17323a",
+    // Animated poster cover (docs/project-cover-mockups.md).
+    coverImage: olistSupportCoverImage,
+    coverVideo: olistSupportCoverVideo,
+    imageAlt: "Poster illustration: a phone built like a safe shows a question about a parcel, and two people each turn a key before the refund slides out",
+    coverBackground: "#fdc81c",
     systemDesign: [
       { step: "Support desk", detail: "Sign-in-protected customer and reviewer screens. The hosted demo accepts built-in fictional order requests only." },
       { step: "FastAPI console", detail: "Authenticated API with operator and reviewer roles, each scoped to assigned orders." },
@@ -686,10 +694,11 @@ const syncedCaseOverrides = {
     demoVideoUrl: "/v2/work/revenue-integrity/#demo",
     gallery: [demoVideo("revenue-integrity", "Revenue Integrity",
       "An overbilled invoice checked, approved by a second person and applied once, then a case with a missing price.")],
-    // Featured card mockup composed from the real walkthrough screen (docs/project-cover-mockups.md).
-    coverImage: "/portfolio-sync/revenue-integrity/cover-mockup.webp",
-    imageAlt: "Product mockup of Revenue Integrity: a correction from 35.00 to 30.00 SIM is ready for review, with a separate reviewer's approval card",
-    coverBackground: "#8f4a33",
+    // Animated poster cover (docs/project-cover-mockups.md).
+    coverImage: revenueIntegrityCoverImage,
+    coverVideo: revenueIntegrityCoverVideo,
+    imageAlt: "Poster illustration: a robot hand holds an X-ray lens over an invoice and finds hidden coins, while a person points at them",
+    coverBackground: "#74d191",
     // Reader-first framing for the case page: a hook, the 20-second summary, and one
     // takeaway per chapter. Other projects fall back to their own fields.
     story: {
