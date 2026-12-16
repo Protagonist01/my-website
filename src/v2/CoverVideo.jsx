@@ -25,18 +25,30 @@ export default function CoverVideo({ src, poster, label = "", className, style }
     const nextLayer = video.closest("[data-work-image-layer]")?.nextElementSibling;
     let onScreen = false;
     let covered = false;
+    const sync = () => {
+      // play() rejects if the browser blocks autoplay (phones in low-power mode do). The
+      // poster stays up, and the first touch or click below tries again.
+      if (onScreen && !covered) video.play()?.catch(() => {});
+      else video.pause();
+    };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.target === video) onScreen = entry.intersectionRatio >= .1;
-        else covered = entry.intersectionRatio >= .98;
+        // Landed exactly on top still counts as covering while both scroll off the screen.
+        else covered = entry.intersectionRatio >= .98
+          || Math.abs(entry.boundingClientRect.left - video.getBoundingClientRect().left) < 2;
       });
-      // play() rejects if the browser blocks autoplay; the poster stays up in that case.
-      if (onScreen && !covered) video.play()?.catch(() => {});
-      else video.pause();
+      sync();
     }, { threshold: [.1, .98] });
+    const retry = () => { if (video.paused) sync(); };
     observer.observe(video);
     if (nextLayer) observer.observe(nextLayer);
-    return () => { observer.disconnect(); video.pause(); };
+    window.addEventListener("pointerup", retry, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerup", retry);
+      video.pause();
+    };
   }, [still, src]);
 
   if (still) return <img className={className} src={poster} alt={label} decoding="async" style={style} />;
