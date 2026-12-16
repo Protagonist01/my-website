@@ -1,5 +1,11 @@
 # Project cover mockups
 
+## Animated poster covers (current for four projects)
+
+Olist Support Agent, Retrieval Analytics, Revenue Integrity and Self-Healing Monitor use a looping poster illustration in a 1950s screen-print style. Files: `assets/images/v2-work/covers/<project>-poster.mp4` (1536 × 1024, 7 s, silent) and `<project>-poster.webp` (its first frame, used as the poster and for reduced motion). `CoverVideo.jsx` plays them only while on screen. The illustrations are generated; the motion is layered over them. The mockups described below for these four projects are no longer shown, and their files are kept.
+
+## Mockup covers
+
 Created with the built-in image generation tool. These are illustrative product presentations, not screenshots or performance evidence. Existing case-study screenshots and repository evidence remain separate.
 
 Direction: large app windows, a focused overlapping UI detail, strong typography, and a project-specific tonal backdrop. The initial sculptural concepts were rejected and are not used.

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { caseStudies, paths } from "./data.js";
 import { commerceOffers } from "./offersData.js";
+import CoverVideo from "./CoverVideo.jsx";
 
 // One layout for every case study. Each section is a labelled block of plain
 // content: a verified fact, a decision with its trade-off, or an explicit
@@ -103,7 +104,9 @@ function Cover({ project }) {
   if (!project.coverImage) return null;
   return (
     <figure className="v2-cs__cover" style={project.coverBackground ? { "--cs-cover-bg": project.coverBackground } : undefined}>
-      <img src={project.coverImage} alt={project.imageAlt || ""} decoding="async" fetchPriority="high" />
+      {project.coverVideo
+        ? <CoverVideo src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} />
+        : <img src={project.coverImage} alt={project.imageAlt || ""} decoding="async" fetchPriority="high" />}
     </figure>
   );
 }

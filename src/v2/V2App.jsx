@@ -9,6 +9,7 @@ import { hasProjectVisual, ProjectVisual } from "./ProjectVisuals.jsx";
 import { handleSectionNavigationClick, revealSectionById } from "./sectionNavigation.js";
 import { commerceOffers } from "./offersData.js";
 import { ContactOverlay, EndingSequence, FloatingNavigation } from "./SiteChrome.jsx";
+import CoverVideo from "./CoverVideo.jsx";
 import AutomationShowcase from "../features/automation/AutomationShowcase.jsx";
 const AutomationWorkspace = lazy(() => import("../features/automation/AutomationWorkspace.jsx"));
 const ReplicaHome = lazy(() => import("./ReplicaHome.jsx"));
@@ -227,7 +228,7 @@ function ProjectMedia({ project, compact = false, artifact = false, loading = "l
   const coverStyle = { backgroundColor: project.coverBackground, "--cover-position": project.coverPosition, "--cover-fit": project.coverFit };
   // A cover video plays muted and looped in the card; the cover image is its poster.
   if (project.coverVideo && compact) {
-    return <video className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} aria-label={project.imageAlt} autoPlay muted loop playsInline preload={loading === "eager" ? "auto" : "metadata"} style={coverStyle} />;
+    return <CoverVideo className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} style={coverStyle} />;
   }
   if (project.coverImage && (compact || project.coverInHero)) {
     return <img className="v2-project-cover" src={project.coverImage} alt={project.imageAlt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} style={coverStyle} />;
