@@ -1,8 +1,23 @@
 # Project cover mockups
 
-## Animated poster covers (current for four projects)
+## Animated poster covers (current for every project)
 
-Olist Support Agent, Retrieval Analytics, Revenue Integrity and Self-Healing Monitor use a looping poster illustration in a 1950s screen-print style. Files: `assets/images/v2-work/covers/<project>-poster.mp4` (1536 × 1024, 7 s, silent) and `<project>-poster.webp` (its first frame, used as the poster and for reduced motion). `CoverVideo.jsx` plays them only while on screen. The illustrations are generated; the motion is layered over them. The mockups described below for these four projects are no longer shown, and their files are kept.
+Every project uses a looping poster illustration in a 1950s screen-print style. Files: `assets/images/v2-work/covers/<project>-poster.mp4` (1536 × 1024, 7 s, silent) and `<project>-poster.webp` (its first frame, used as the poster and for reduced motion). `CoverVideo.jsx` plays them only while on screen. The illustrations are generated; the motion is layered over them. The mockups described below are no longer shown, and their files are kept.
+
+| Project | Poster |
+|---|---|
+| Olist Support Agent | A phone built like a bank safe, opened by two keys |
+| Retrieval Analytics | A typewriter that types a chart |
+| Revenue Integrity | An invoice under an X-ray lens |
+| Self-Healing Monitor | A server as a patient |
+| Beautiful MD | An iron pressing crumpled Markdown into a finished page |
+| AboutFace Chatbot | A library of shades that raises the right lipstick |
+| SnipURL | Scissors cutting a very long limousine short |
+| Realtime.chat | Three cuckoo clocks announcing one message |
+| AI Code Review Agent | A beetle behind a window blind made of code |
+| Clear Skin | A jar of cream with a reception bell for a lid |
+| Portfolio Website | A browser window as a doll's house |
+| Fruit Quality Prediction | A photo booth that shows the fruit's future |
 
 ## Mockup covers
 

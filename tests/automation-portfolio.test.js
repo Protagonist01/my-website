@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { automationCatalog, caseHref, demoHref } from "../src/features/automation/catalog.js";
 import { getCatalog } from "../lib/automation/engine.js";
 import { automationProjects } from "../src/features/automation/projectData.js";
-import { caseStudies, homeFeaturedProjects } from "../src/v2/data.js";
+import { allWork, caseStudies } from "../src/v2/data.js";
 import { APPROVED_ROUTES } from "../api/_lib/config.js";
 
 test("portfolio metadata and API registry expose the same six workflows", () => {
@@ -38,6 +38,8 @@ test("case studies keep a real cover and simulation labels but no longer embed t
     assert.equal(caseStudies.find((item) => item.id === project.id), project);
   }
 });
-test("the user's KeepUp featured-list change is preserved", () => {
-  assert.equal(homeFeaturedProjects.some((item) => item.id === "keepup"), false);
+test("projects removed at the owner's request stay out of the site and the assistant", () => {
+  const removed = ["keepup", "smart-todo", "testimony-operations"];
+  assert.equal(allWork.some((item) => removed.includes(item.id)), false);
+  assert.equal([...APPROVED_ROUTES.keys()].some((route) => removed.some((id) => route.includes(id))), false);
 });

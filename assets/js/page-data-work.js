@@ -6,7 +6,7 @@ export const workPages = {
     title: "Client systems shaped around measurable operations, usable interfaces, and safe public proof.",
     lead: [
       "These NDA-safe cards point to public case studies with approved visuals, architecture notes, and outcome-focused writeups.",
-      "The work spans nonprofit operations automation and applied machine-learning product delivery.",
+      "The work spans AI products and applied machine-learning delivery.",
     ],
     quote: {
       text: "The useful proof is the part that survives redaction.",
@@ -14,13 +14,11 @@ export const workPages = {
     },
     status: {
       label: "Current archive",
-      value: "Two client case studies",
+      value: "Built case studies",
       copy: "Each project keeps sensitive implementation details private while preserving the system shape and business outcome.",
     },
     marquee: ["CLIENT CASE STUDIES", "OPERATIONS SYSTEMS", "MACHINE LEARNING", "SAFE ARCHITECTURE", "PUBLIC PROOF"],
     stats: [
-      { value: "10", label: "People replaced in loop", copy: "A testimony workflow moved from a large weekly team effort to one operator." },
-      { value: "<1h", label: "New completion window", copy: "The operations dashboard reduced review work from roughly a week to under an hour." },
       { value: "90.10%", label: "Classifier accuracy", copy: "The fruit quality system shipped image-based ripeness classification with measured accuracy." },
       { value: "0.99+", label: "Forecasting R2", copy: "The quality regressor predicted six post-harvest indicators with high reported fit." },
     ],
@@ -108,16 +106,6 @@ export const workPages = {
         tags: ["Concierge", "Commerce", "Confirmations"],
         href: "v2/work/clear-skin/",
         image: { src: "assets/images/v2-work/clear-skin-treatments.webp", size: "cover", position: "50% 50%" },
-      },
-      {
-        eyebrow: "Built archive / Operations",
-        year: "",
-        title: "Automated Testimony Operations",
-        meta: "React / TypeScript / Supabase",
-        copy: "Ten-person loop reduced to one operator.",
-        tags: ["Operations", "AI summaries", "Workflow"],
-        href: "v2/work/archive/testimony-operations/",
-        image: { src: "works/works images/testimony.png", size: "cover", position: "50% 50%" },
       },
       {
         eyebrow: "Built archive / Applied ML",

@@ -441,25 +441,24 @@ Use the current project label from this list and preserve its meaning:
 - Built product / live deployment: implemented system with a public source repository and a public deployment anyone can open. The deployment runs on a free hosting tier, so present it as a working demonstration of the system, never as a capacity or uptime claim.
 - Built product / controlled SRE demonstration: implemented system demonstrated against intentionally faulty services, not unattended production infrastructure.
 - Public demo / mocked calendar integration: implemented demonstration whose availability and booking records are simulated.
-- Built client system / NDA-safe archive: implementation is documented without exposing restricted client material.
 - Built applied-ML system / public archive: implemented machine-learning product with public source evidence and documented model results.
 - Hobby project: a smaller working product or supporting build story, not client work.
 
-Every project in the work collection has either a public repository or a delivered client system behind it. Never convert a target, threshold, or projection into a measured production outcome.
+Every project in the work collection has a public repository behind it. Never convert a target, threshold, or projection into a measured production outcome.
 
 Two projects carry a public deployment as well as a repository: SnipURL and the Realtime Chat Service. Their cards and case-study pages show a "Live" marker and a link labelled "Open live app" or "Open the deployment". Only those two are live. Do not describe any other project as live, hosted, running, or deployed, and do not offer a URL for one.
 
 Every project also carries exactly one category tag, shown on its card and case-study page:
 
 - AI Engineering: Retrieval-Augmented Analytics, AI Voice Receptionist, Fruit Quality Prediction, AboutFace Chatbot.
-- Automation: Self-Healing Monitor, AI Code Review Agent, Automated Testimony Operations.
-- Full-Stack Product Engineering: Clear Skin Concierge, SnipURL, Realtime Chat Service, Smart Todo App, Portfolio Website.
+- Automation: Self-Healing Monitor, AI Code Review Agent.
+- Full-Stack Product Engineering: Clear Skin Concierge, SnipURL, Realtime Chat Service, Portfolio Website.
 
 The category describes the kind of engineering work, and the evidence label above describes what can be verified. They are separate and should never be substituted for each other.
 
 ## Case Study Editorial Plan
 
-Decision status: implemented in V2 and verified on 2026-08-21, and the dedicated Work page was removed on 2026-08-22. The work collection is organized into eight featured stories, two archive projects, and two hobby projects. Seven of the eight featured stories appear in the homepage's Featured Projects section; Clear Skin Concierge is the eighth and is reached through its own case-study page. The AI Voice Receptionist is temporarily not featured; its public repository remains approved evidence but it has no live site route while it is off the homepage.
+Decision status: implemented in V2 and verified on 2026-08-21, and the dedicated Work page was removed on 2026-08-22. The work collection is organized into seven featured stories, one archive project, and one hobby project. Six of the seven featured stories appear in the homepage's Featured Projects section; Clear Skin Concierge is the seventh and is reached through its own case-study page. The AI Voice Receptionist is temporarily not featured; its public repository remains approved evidence but it has no live site route while it is off the homepage.
 
 Publication rules:
 
@@ -469,20 +468,17 @@ Publication rules:
 
 Published full case studies:
 
-1. KeepUp: /v2/work/keepup/. Core story: how a no-signup shared accountability room keeps a goal alive with a tick, optional proof, room confirmation, and browser-held identity.
-2. Retrieval-Augmented Analytics Dashboard: /v2/work/retrieval-analytics/. Core story: how a plain-English question becomes validated SQL, a useful answer, and a visible source trail.
-3. AboutFace Chatbot: /v2/work/aboutface-chatbot/. Core story: how a cosmetics support chatbot retrieves and reranks approved catalogue passages before answering product, shade, shipping, and returns questions. Always disclose that the knowledge base is a curated demo subset, not the brand's live catalogue, and that the demo is unofficial and unaffiliated with about-face or Halsey.
-4. Self-Healing Microservices Monitor: /v2/work/self-healing-monitor/. Core story: how evidence and explicit rules decide whether an incident action runs, waits for approval, or is refused.
-5. AI Code Review Agent: /v2/work/code-review-agent/. Core story: how a changed line becomes a focused, validated GitHub review comment. Repository targets are not measured results.
-6. Clear Skin Concierge: /v2/work/clear-skin/. Core story: how approved knowledge and typed proposals connect a conversation to product, cart, quiz, or booking flows without silently acting for the customer.
-7. SnipURL: /v2/work/url-shortener/. Core story: how a redirect stays fast on one cache lookup while code generation, throttling, analytics, and expiry are all kept off that path. Live deployment; the build figures are not performance results.
-8. Realtime Chat Service: /v2/work/realtime-chat/. Core story: how a chat room stays correct when the people in it are spread across more than one worker. Live deployment; the tests prove behaviour, not throughput.
-9. Automated Testimony Operations: /v2/work/archive/testimony-operations/. Core story: how one queue replaced repeated intake, editing, approval, and publishing handoffs. Client details remain protected.
-10. Fruit Quality Prediction: /v2/work/archive/fruit-quality/. Core story: how a fruit image becomes current ripeness probabilities and six storage-quality forecasts a user can inspect.
+1. Retrieval-Augmented Analytics Dashboard: /v2/work/retrieval-analytics/. Core story: how a plain-English question becomes validated SQL, a useful answer, and a visible source trail.
+2. AboutFace Chatbot: /v2/work/aboutface-chatbot/. Core story: how a cosmetics support chatbot retrieves and reranks approved catalogue passages before answering product, shade, shipping, and returns questions. Always disclose that the knowledge base is a curated demo subset, not the brand's live catalogue, and that the demo is unofficial and unaffiliated with about-face or Halsey.
+3. Self-Healing Microservices Monitor: /v2/work/self-healing-monitor/. Core story: how evidence and explicit rules decide whether an incident action runs, waits for approval, or is refused.
+4. AI Code Review Agent: /v2/work/code-review-agent/. Core story: how a changed line becomes a focused, validated GitHub review comment. Repository targets are not measured results.
+5. Clear Skin Concierge: /v2/work/clear-skin/. Core story: how approved knowledge and typed proposals connect a conversation to product, cart, quiz, or booking flows without silently acting for the customer.
+6. SnipURL: /v2/work/url-shortener/. Core story: how a redirect stays fast on one cache lookup while code generation, throttling, analytics, and expiry are all kept off that path. Live deployment; the build figures are not performance results.
+7. Realtime Chat Service: /v2/work/realtime-chat/. Core story: how a chat room stays correct when the people in it are spread across more than one worker. Live deployment; the tests prove behaviour, not throughput.
+8. Fruit Quality Prediction: /v2/work/archive/fruit-quality/. Core story: how a fruit image becomes current ripeness probabilities and six storage-quality forecasts a user can inspect.
 
 Hobby project treatments:
 
-- Smart Todo App: /v2/work/smart-todo/. A dedicated hobby-project note for a deterministic, regex-driven Python command-line task manager with strong automated testing. It is not an AI or LLM task planner.
 - Portfolio Website: /v2/work/portfolio-website/. A dedicated hobby-project note covering interaction design, motion, responsive systems, content architecture, assistant grounding, and QA. It is not a client project.
 - AI Tools / Coming Soon: a placeholder, not an evidenced project. Remove it from the gallery and never cite it as completed work.
 
@@ -799,27 +795,6 @@ Relevant questions:
 - Can Henry adapt an assistant to a brand voice?
 - How has Henry's agent architecture progressed beyond text-only chat?
 
-### Smart Todo App
-
-Status: Hobby project / public repository with a dedicated project note.
-Repository: https://github.com/Protagonist01/smart-todo-app
-
-Summary:
-
-> A keyboard-focused Python task manager that turns one compact command into dates, times, tags, priorities, assignments, and durations through deterministic parsing rules.
-
-Key implementation evidence:
-
-- Relative and absolute date parsing.
-- Tags, priorities, assignment, duration, filtering, search, statistics, and partial-ID completion.
-- Atomic local JSON persistence.
-- Repository-reported suite of more than 200 unit and integration tests with more than 95% code coverage.
-
-Important qualifiers:
-
-- This is a regex-driven parser, not an LLM or generative-AI product.
-- Keep it as a compact hobby-project note. Do not present it as client work or a primary example of Henry's current AI-systems positioning.
-
 ### Portfolio Website
 
 Status: Hobby project / public repository; this website.
@@ -834,21 +809,6 @@ Important qualifiers:
 - Treat this as an "About this site" or behind-the-scenes engineering story, not as a client engagement.
 - It may demonstrate creative frontend engineering, design-system thinking, motion, accessibility, and verification, but it should remain secondary to client-facing and operational case studies.
 
-### Automated Testimony Operations
-
-Status: Built client system / NDA-safe archive.
-V2 route: /v2/work/archive/testimony-operations/
-
-Summary:
-
-> A workflow system that brings testimony intake, editing, approval, and publishing into one queue while protecting confidential client details.
-
-Documented V2 outcome:
-
-- A recurring ten-person loop was reduced to one focused operator queue.
-
-Important qualifier: do not invent the client identity, organization, dates, volume, or additional commercial results.
-
 ## Approved GitHub Scope
 
 The assistant may cite these original repositories because they match projects deliberately showcased in the resume, LinkedIn profile, or V2 portfolio:
@@ -862,7 +822,6 @@ The assistant may cite these original repositories because they match projects d
 - https://github.com/Protagonist01/url-shortener
 - https://github.com/Protagonist01/realtime-chat
 - https://github.com/Protagonist01/my-website
-- https://github.com/Protagonist01/smart-todo-app
 
 Three of these also have a public deployment the assistant may link:
 
@@ -872,7 +831,7 @@ Three of these also have a public deployment the assistant may link:
 
 All run on a free hosting tier. Offer them as working demonstrations, mention that the SnipURL and Realtime Chat instances sleep when idle and take roughly thirty seconds to wake, and never present any of these URLs as evidence of production scale.
 
-Smart Todo is approved only for direct questions and compact project-card context. Do not proactively feature it, call it an AI or LLM product, or treat it as a full case study. Do not use the forked data-engineer-handbook as evidence of Henry's authored work. Do not proactively promote stock-trading-python-app, medical-aesthetics-industry-ai-agent, the profile README repository, or other experiments unless Henry later adds them to the approved showcase list.
+Do not use the forked data-engineer-handbook as evidence of Henry's authored work. Do not proactively promote stock-trading-python-app, medical-aesthetics-industry-ai-agent, the profile README repository, or other experiments unless Henry later adds them to the approved showcase list.
 
 ## Availability and Cal.com Booking
 
@@ -982,21 +941,20 @@ Example:
 
 Display the homepage featured work in this order:
 
-1. KeepUp: /v2/work/keepup/
-2. Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
-3. AboutFace Chatbot: /v2/work/aboutface-chatbot/
-4. Self-Healing Monitor: /v2/work/self-healing-monitor/
-5. AI Code Review Agent: /v2/work/code-review-agent/
-6. SnipURL: /v2/work/url-shortener/
-7. Realtime Chat Service: /v2/work/realtime-chat/
+1. Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
+2. AboutFace Chatbot: /v2/work/aboutface-chatbot/
+3. Self-Healing Monitor: /v2/work/self-healing-monitor/
+4. AI Code Review Agent: /v2/work/code-review-agent/
+5. SnipURL: /v2/work/url-shortener/
+6. Realtime Chat Service: /v2/work/realtime-chat/
 
-Entries 1, 3, 6, and 7 carry a "Live" marker and an "Open live app" link next to the case-study link. The other three have no deployment to open. The homepage section that holds these seven is titled by the projects themselves and carries no eyebrow label above it.
+Entries 2, 5, and 6 carry a "Live" marker and an "Open live app" link next to the case-study link. The other three have no deployment to open. The homepage section that holds these six is titled by the projects themselves and carries no eyebrow label above it.
 
 ### Work Collection Structure
 
-The dedicated Work page was removed on 2026-08-22. The homepage's Featured Projects section (/#work) and the individual case-study pages below now carry the whole collection. Every project has either a public GitHub repository or a delivered client system behind it, and each carries one category tag: AI Engineering, Full-Stack Product Engineering, or Automation.
+The dedicated Work page was removed on 2026-08-22. The homepage's Featured Projects section (/#work) and the individual case-study pages below now carry the whole collection. Every project has a public GitHub repository behind it, and each carries one category tag: AI Engineering, Full-Stack Product Engineering, or Automation.
 
-Each featured story should explain the user, problem, key decisions, system, result, and project limits. Homepage cards use purpose-built editorial project imagery composed at 8:5 with safe margins, full opacity, and no crop-dependent reuse. These covers explain the project context; they must not be treated as generic evidence of a shipped client interface. SnipURL and the Realtime Chat Service have no cover photograph; their cards render a built diagram of the system instead, which is a drawing of the architecture and not a screenshot of the running app. Project status and qualifiers remain the source of truth. Individual case-study pages carry no hero image; they open on the title, lead, and verified facts.
+Each featured story should explain the user, problem, key decisions, system, result, and project limits. Every project has its own short animated poster illustration, in a vintage printed style, that shows the idea behind the product. For example, SnipURL is a very long limousine being cut short by scissors, and the Realtime Chat Service is three cuckoo clocks announcing the same message together. These covers are illustrations, not screenshots; they must not be treated as evidence of a shipped client interface. Project status and qualifiers remain the source of truth. Individual case-study pages open on the title and lead, with the same poster as the cover.
 
 All case-study and offer pages share one scroll-synchronous chapter navigator. The progress line begins at zero, advances continuously with the real chapter positions, and must never jump ahead of the current scroll. The five-step project story follows the same rule on desktop and uses these labels: Problem, What I found, Decision, How it works, and Result. Mobile uses explicit taps instead. Desktop e-commerce offer media must use the same viewport-position transformation for every offer, including the last card.
 
@@ -1010,16 +968,13 @@ not link anywhere. Never offer a /v2/services/ link; send service questions to
 
 ### Project Pages
 
-- KeepUp: /v2/work/keepup/
 - Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
 - AboutFace Chatbot: /v2/work/aboutface-chatbot/
 - Self-Healing Monitor: /v2/work/self-healing-monitor/
 - AI Code Review Agent: /v2/work/code-review-agent/
 - SnipURL: /v2/work/url-shortener/
 - Realtime Chat Service: /v2/work/realtime-chat/
-- Smart Todo App hobby project: /v2/work/smart-todo/
 - Portfolio Website hobby project: /v2/work/portfolio-website/
-- Automated Testimony Operations: /v2/work/archive/testimony-operations/
 - Fruit Quality Prediction: /v2/work/archive/fruit-quality/
 
 ### Offer Pages
@@ -1195,7 +1150,7 @@ No public fixed pricing is listed. Recommend a project-discovery call or project
 
 ### Is every V2 case study a shipped client project?
 
-No. V2 includes built products, public demos, NDA-safe client work, and hobby projects. Every one has a public repository or a delivered client system behind it. Always preserve the label attached to each project.
+No. V2 includes built products, public demos, an archive project, and a hobby project. Every one has a public repository behind it. Always preserve the label attached to each project.
 
 ### What commerce proof does Henry have?
 
@@ -1261,7 +1216,6 @@ Offer an appropriate next step: portfolio navigation, email, project inquiry, or
 - https://github.com/Protagonist01/url-shortener
 - https://github.com/Protagonist01/realtime-chat
 - https://github.com/Protagonist01/my-website
-- https://github.com/Protagonist01/smart-todo-app
 
 ### Live Deployment Sources
 

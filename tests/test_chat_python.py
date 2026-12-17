@@ -138,7 +138,7 @@ class AssistantTests(unittest.TestCase):
         self.assertIn("/v2/storecraft/", storecraft_routes)
         self.assertIn("/v2/work/clear-skin/", storecraft_routes)
         self.assertIn("/", storecraft_routes)
-        self.assertNotIn("/v2/work/smart-todo/", storecraft_routes)
+        self.assertNotIn("/v2/work/portfolio-website/", storecraft_routes)
         self.assertNotIn("/v2/referrals/", storecraft_routes)
         # A narrower prompt registry must never widen what _validate_action accepts.
         self.assertLess(set(storecraft_routes), set(assistant.APPROVED_ROUTES))

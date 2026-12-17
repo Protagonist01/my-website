@@ -45,7 +45,6 @@ See [the automation guide](docs/automation/README.md) for code organization, loc
 
 | Project | Category | Type | Route |
 |:--|:--|:--|:--|
-| **KeepUp** | Full-Stack Product Engineering | Built no-signup accountability app · [live app](https://use-keepup.vercel.app/) | `/v2/work/keepup/` |
 | **Retrieval-Augmented Analytics** | AI Engineering | Built text-to-SQL product · [public repo](https://github.com/Protagonist01/retrieval-augumented-analytics-dashboard) | `/v2/work/retrieval-analytics/` |
 | **AboutFace Chatbot** | AI Engineering | Public RAG cosmetics-support demo · [public repo](https://github.com/Protagonist01/aboutface-chatbot-demo) · [live demo](https://aboutface-chatbot-demo.vercel.app/) | `/v2/work/aboutface-chatbot/` |
 | **Self-Healing Monitor** | Automation | Controlled SRE-agent demonstration · [public repo](https://github.com/Protagonist01/self-healing-monitor) | `/v2/work/self-healing-monitor/` |
@@ -54,20 +53,18 @@ See [the automation guide](docs/automation/README.md) for code organization, loc
 | **SnipURL** | Full-Stack Product Engineering | Built link service · [live app](https://snipurl-f23p.onrender.com/) · [public repo](https://github.com/Protagonist01/url-shortener) | `/v2/work/url-shortener/` |
 | **Realtime Chat Service** | Full-Stack Product Engineering | Built multi-worker chat backend · [live app](https://realtime-chat-9kwe.onrender.com/) · [public repo](https://github.com/Protagonist01/realtime-chat) | `/v2/work/realtime-chat/` |
 
-The existing projects link to public repositories or delivered client systems. The six new automation demos are implemented in this portfolio repository and explicitly labeled as demonstrations.
+The existing projects link to public repositories. The six new automation demos are implemented in this portfolio repository and explicitly labeled as demonstrations.
 
-### Client Work and Archive
+### Archive
 
 | Project | Category | Type | Route |
 |:--|:--|:--|:--|
-| **Automated Testimony Ops** | Automation | NDA-safe client workflow archive | `/v2/work/archive/testimony-operations/` |
 | **Fruit Quality Prediction** | AI Engineering | Built applied-ML system · [public repo](https://github.com/Protagonist01/feijoa-classification-and-weightloss-prediction) | `/v2/work/archive/fruit-quality/` |
 
 ### Hobby Projects
 
 | Project | Focus | Route |
 |:--|:--|:--|
-| **Smart Todo App** | Deterministic Python task parsing | `/v2/work/smart-todo/` |
 | **Portfolio Website** | Interaction design, frontend engineering, assistant grounding, QA | `/v2/work/portfolio-website/` |
 
 > The complete project index is available at **`/v2/work/`**.

@@ -17,7 +17,7 @@ The build retains warnings about a shared GSAP static/dynamic import and a main 
 
 Engine tests cover legal transitions, missing approval, invalid reviewer roles, enterprise dual approval, approval invalidation after edits, failure before writes, retries, duplicate execution, malformed/oversized requests, invalid field types, and deterministic replay of all 18 scenarios. Domain checks cover controlled USD/CAD pricing, unknown services, paid-invoice suppression, disputes, future payment promises, customer/order mismatches, return windows, duplicate returns, invoice matching, required onboarding documents, and manager/access policy.
 
-Portfolio integration tests verify that the browser catalog and API registry contain the same six IDs, all twelve page routes have HTML and Vite entries, the assistant route registries contain the new pages, case-study images exist, and the pre-existing KeepUp homepage change remains intact.
+Portfolio integration tests verify that the browser catalog and API registry contain the same six IDs, all twelve page routes have HTML and Vite entries, the assistant route registries contain the new pages, and case-study images exist.
 
 ## Browser checks
 

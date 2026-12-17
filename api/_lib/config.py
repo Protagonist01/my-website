@@ -52,9 +52,7 @@ APPROVED_ROUTES = {
     "/v2/work/code-review-agent/": "AI Code Review Agent",
     "/v2/work/url-shortener/": "SnipURL",
     "/v2/work/realtime-chat/": "Realtime Chat Service",
-    "/v2/work/smart-todo/": "Smart Todo engineering note",
     "/v2/work/portfolio-website/": "Portfolio Website build story",
-    "/v2/work/archive/testimony-operations/": "Testimony Operations",
     "/v2/work/archive/fruit-quality/": "Fruit Quality",
     "/v2/journal/": "Engineering Systems Design Journal",
     RAA_REPOSITORY_URL: "Retrieval-Augmented Analytics Dashboard repository",
@@ -63,7 +61,6 @@ APPROVED_ROUTES = {
     "https://github.com/Protagonist01/code-review-agent": "AI Code Review Agent repository",
     "https://github.com/Protagonist01/url-shortener": "SnipURL repository",
     "https://github.com/Protagonist01/realtime-chat": "Realtime Chat Service repository",
-    "https://github.com/Protagonist01/smart-todo-app": "Smart Todo App repository",
     "https://github.com/Protagonist01/my-website": "Portfolio Website repository",
     # The only deployments a visitor can open. All run on a free tier, so the
     # assistant should offer them as demonstrations rather than production systems.

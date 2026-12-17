@@ -11,18 +11,24 @@ const olistSupportCoverImage = new URL("../../assets/images/v2-work/covers/olist
 const olistSupportCoverVideo = new URL("../../assets/images/v2-work/covers/olist-support-poster.mp4", import.meta.url).href;
 const revenueIntegrityCoverImage = new URL("../../assets/images/v2-work/covers/revenue-integrity-poster.webp", import.meta.url).href;
 const revenueIntegrityCoverVideo = new URL("../../assets/images/v2-work/covers/revenue-integrity-poster.mp4", import.meta.url).href;
-const clearSkinCoverImage = new URL("../../assets/images/v2-work/covers/clearskin-product-evidence.png", import.meta.url).href;
-const fruitQualityCoverImage = new URL("../../assets/images/v2-work/covers/fruit-quality-product-evidence.png", import.meta.url).href;
+const clearSkinCoverImage = new URL("../../assets/images/v2-work/covers/clear-skin-poster.webp", import.meta.url).href;
+const clearSkinCoverVideo = new URL("../../assets/images/v2-work/covers/clear-skin-poster.mp4", import.meta.url).href;
+const fruitQualityCoverImage = new URL("../../assets/images/v2-work/covers/fruit-quality-poster.webp", import.meta.url).href;
+const fruitQualityCoverVideo = new URL("../../assets/images/v2-work/covers/fruit-quality-poster.mp4", import.meta.url).href;
+const beautifulMdCoverImage = new URL("../../assets/images/v2-work/covers/beautiful-md-poster.webp", import.meta.url).href;
+const beautifulMdCoverVideo = new URL("../../assets/images/v2-work/covers/beautiful-md-poster.mp4", import.meta.url).href;
+const aboutFaceCoverImage = new URL("../../assets/images/v2-work/covers/aboutface-chatbot-poster.webp", import.meta.url).href;
+const aboutFaceCoverVideo = new URL("../../assets/images/v2-work/covers/aboutface-chatbot-poster.mp4", import.meta.url).href;
 const selfHealingMonitorCoverImage = new URL("../../assets/images/v2-work/covers/self-healing-monitor-poster.webp", import.meta.url).href;
 const selfHealingMonitorCoverVideo = new URL("../../assets/images/v2-work/covers/self-healing-monitor-poster.mp4", import.meta.url).href;
-const codeReviewAgentCoverImage = new URL("../../assets/images/v2-work/covers/code-review-agent-mockup.webp", import.meta.url).href;
-const snipurlCoverImage = new URL("../../assets/images/v2-work/covers/snipurl-cover-editorial.png", import.meta.url).href;
-const keepupCoverImage = new URL("../../assets/images/v2-work/covers/keepup-cover-editorial.png", import.meta.url).href;
-const realtimeChatCoverImage = new URL("../../assets/images/v2-work/covers/realtime-chat-mockup.webp", import.meta.url).href;
-const testimonyOperationsCoverImage = new URL("../../assets/images/v2-work/covers/testimony-operations-cover-editorial.webp", import.meta.url).href;
-const smartTodoCoverImage = new URL("../../assets/images/v2-work/covers/smart-todo-product-evidence.png", import.meta.url).href;
-const portfolioWebsiteCoverImage = new URL("../../assets/images/v2-work/covers/portfolio-website-cover-editorial.webp", import.meta.url).href;
-const testimonyImage = new URL("../../works/works images/testimony-v2.webp", import.meta.url).href;
+const codeReviewAgentCoverImage = new URL("../../assets/images/v2-work/covers/code-review-agent-poster.webp", import.meta.url).href;
+const codeReviewAgentCoverVideo = new URL("../../assets/images/v2-work/covers/code-review-agent-poster.mp4", import.meta.url).href;
+const snipurlCoverImage = new URL("../../assets/images/v2-work/covers/url-shortener-poster.webp", import.meta.url).href;
+const snipurlCoverVideo = new URL("../../assets/images/v2-work/covers/url-shortener-poster.mp4", import.meta.url).href;
+const realtimeChatCoverImage = new URL("../../assets/images/v2-work/covers/realtime-chat-poster.webp", import.meta.url).href;
+const realtimeChatCoverVideo = new URL("../../assets/images/v2-work/covers/realtime-chat-poster.mp4", import.meta.url).href;
+const portfolioWebsiteCoverImage = new URL("../../assets/images/v2-work/covers/portfolio-website-poster.webp", import.meta.url).href;
+const portfolioWebsiteCoverVideo = new URL("../../assets/images/v2-work/covers/portfolio-website-poster.mp4", import.meta.url).href;
 const fruitQualityImage = new URL("../../works/works images/fq4-v2.webp", import.meta.url).href;
 const revenueAuditImage = new URL(
   "../../ecommerce demo gallery/e-commerce demo media assets/Revenue_Leak_Audit.webp",
@@ -38,7 +44,6 @@ const portfolioImage = new URL("../../assets/images/v2-hero/henry-blue.webp", im
 const selfHealingDashboardImage = "https://raw.githubusercontent.com/Protagonist01/self-healing-monitor/main/demo_artifacts/01-dashboard-overview.png";
 const selfHealingApprovalImage = "https://raw.githubusercontent.com/Protagonist01/self-healing-monitor/main/demo_artifacts/02-approval-queue-and-audit.png";
 const aboutFaceImage = new URL("../../assets/aboutface.png", import.meta.url).href;
-const smartTodoImage = "https://raw.githubusercontent.com/Protagonist01/smart-todo-app/main/screenshots/3-list-tasks.png";
 
 export const paths = {
   home: "/",
@@ -55,11 +60,8 @@ export const paths = {
   codeReviewAgent: "/v2/work/code-review-agent/",
   urlShortener: "/v2/work/url-shortener/",
   realtimeChat: "/v2/work/realtime-chat/",
-  keepup: "/v2/work/keepup/",
   aboutFaceChatbot: "/v2/work/aboutface-chatbot/",
-  smartTodo: "/v2/work/smart-todo/",
   portfolioWebsite: "/v2/work/portfolio-website/",
-  testimony: "/v2/work/archive/testimony-operations/",
   fruitQuality: "/v2/work/archive/fruit-quality/",
   journal: "/v2/journal/",
 };
@@ -83,77 +85,6 @@ export const navigation = allNavigation.filter((item) => !item.gated || resumeAv
 
 export const projects = [
   ...automationProjects,
-  {
-    id: "keepup",
-    index: "01",
-    type: "Built product",
-    sector: "Social productivity / Realtime web",
-    category: "Full-Stack Product Engineering",
-    title: "KeepUp",
-    shortTitle: "KeepUp",
-    summary: "A no-signup shared accountability app where a small group keeps one goal alive in a room — a tick checks you in, optional proof rides along, the room confirms it, and your place is held by this browser.",
-    outcome: "Keep goals alive by putting them in a room with the few people who would notice if you went quiet — without an account, an app store, or anything to sign up for.",
-    stack: ["Next.js", "Supabase", "Vercel"],
-    visual: "keepup",
-    coverImage: keepupCoverImage,
-    coverBackground: "#fff3e6",
-    coverInHero: true,
-    imageAlt: "KeepUp live app showing the Chase goals together, not alone hero beside a demo room card with a six-character code",
-    href: paths.keepup,
-    tone: "warm",
-    featured: false,
-    evidence: "built",
-    status: "Built product / Live deployment",
-    liveUrl: "https://use-keepup.vercel.app/",
-    lead: "Goals die in private. Put yours in a room with the few people who would notice if you went quiet — no signup, no email, just a name and a six-character code.",
-    challenge: "Private goals slip quietly. The product needed to make starting a goal a ninety-second affair, let a small group share one list without accounts, turn a daily check-in into a single tap, and keep everyone's place correct across devices in real time — all without asking anyone for an email or a password.",
-    role: "I designed and developed this product end to end: the room and goal model, the three sharing shapes, the no-account identity, the check-in and proof flow, the realtime sync, the watcher role, and the deployment.",
-    measuredLabel: "Built surface",
-    measured: [
-      { value: "3", label: "room shapes: side by side, split the list, own lanes" },
-      { value: "6", label: "character room code, with O / 0 / I / 1 removed" },
-      { value: "0", label: "sign-up fields — a display name is the whole identity" },
-    ],
-    measuredNote: "Read from the live product: the room shapes, the code alphabet, and the no-account join. These describe what is built, not performance — the repository publishes no benchmark.",
-    flow: [
-      { step: "Start", detail: "Pick a shape — side by side, split the list, or own lanes — name the goal, and set a pace or skip it. The room exists from here on." },
-      { step: "Invite", detail: "Send the six-character room code, or the link that carries it. A joiner picks a display name and is in — no email, no password, no app store." },
-      { step: "Check in", detail: "Today's pace becomes rows owed now. Ticking a row checks you in; a note or a photo can ride along, and skipping either costs nothing." },
-      { step: "The room answers", detail: "One tap from anybody confirms the check-in, and an emoji reaction says the rest. A watcher can react too — it is the one thing watching writes." },
-      { step: "The record keeps itself", detail: "Four weeks stay on the wall, gaps included, and where you are is measured against your own plan — on plan, one back, or two ahead." },
-    ],
-    decisions: [
-      {
-        decision: "Identity is a display name held by this browser, not an account.",
-        tradeoff: "Anyone can start or join in under a minute with no email and no app store, and your place is lost the moment you switch devices or clear storage.",
-      },
-      {
-        decision: "Room codes leave out the characters people misread — no O or 0, no I or 1.",
-        tradeoff: "A code survives being read aloud across a table, and the alphabet is smaller than it could be.",
-      },
-      {
-        decision: "One code, two ways in: checking in or watching.",
-        tradeoff: "A parent, coach, or friend sees every check-in and can react without ever becoming a row in the standings, and the two groups are counted separately.",
-      },
-      {
-        decision: "Position is shown against each person's own plan, never as a ranking.",
-        tradeoff: "The distance reads in neutral ink — on plan, one back, two ahead — and nobody is ever red or locked out.",
-      },
-      {
-        decision: "A check-in is a tick; the note and the photo are optional.",
-        tradeoff: "The whole check-in costs one tap, and proof rides along only when the work is worth showing.",
-      },
-    ],
-    limits: [
-      "Browser-held identity means a cleared store or a new device is a new you — the live product holds no account to recover, by design.",
-      "KeepUp is built for small groups, not audiences: the handful of people who would actually notice if you went quiet for a week.",
-      "The published surface is the live app and the on-page flow; the repository is private, so no benchmark, test count, or architecture figure is claimed here.",
-      "Standings measure against each person's own plan rather than a shared clock, so a faster pace is not a lead and a slower pace is not a debt.",
-    ],
-    gallery: [],
-    repository: "https://github.com/Protagonist01/common-goal",
-    qualifier: "The figures above are read from the live product — the room shapes, the code alphabet, and the no-account join — not from a published benchmark.",
-  },
   {
     id: "retrieval-analytics",
     index: "02",
@@ -307,11 +238,11 @@ export const projects = [
     stack: ["Node.js", "Pinecone", "OpenRouter", "Express"],
     visual: "aboutface-chatbot",
     image: aboutFaceImage,
-    coverImage: aboutFaceImage,
-    coverPosition: "center top",
-    coverBackground: "#f3e9e5",
+    coverImage: aboutFaceCoverImage,
+    coverVideo: aboutFaceCoverVideo,
+    coverBackground: "#ea6f82",
     coverInHero: true,
-    imageAlt: "AboutFace cosmetics product imagery used by the chatbot experience",
+    imageAlt: "Poster illustration: a cabinet of small drawers, each labelled with a colour, where one open drawer raises a blue lipstick with the message We found your shade!",
     href: paths.aboutFaceChatbot,
     tone: "cool",
     featured: true,
@@ -372,9 +303,10 @@ export const projects = [
     visual: "code-review-agent",
     image: codeReviewAgentCoverImage,
     coverImage: codeReviewAgentCoverImage,
-    coverBackground: "#deddf5",
+    coverVideo: codeReviewAgentCoverVideo,
+    coverBackground: "#610e28",
     coverInHero: true,
-    imageAlt: "Product mockup of AI Code Review Agent with a code diff and a finding tied to a changed line",
+    imageAlt: "Poster illustration: a window blind whose slats are lines of code, one slat lifted to show a beetle hiding behind it, with a blue warning tag clipped to that line",
     href: paths.codeReviewAgent,
     tone: "warm",
     featured: true,
@@ -439,8 +371,9 @@ export const projects = [
     stack: ["Next.js 14", "TypeScript", "AI tools", "RAG"],
     image: clearSkinProductV4Image,
     coverImage: clearSkinCoverImage,
-    coverBackground: "#f3eeea",
-    imageAlt: "Clear Skin clinic website hero featuring a real skincare treatment scene from the product experience",
+    coverVideo: clearSkinCoverVideo,
+    coverBackground: "#fda781",
+    imageAlt: "Poster illustration: a jar of face cream with a brass reception bell for a lid, and the cream swirling up into a speech bubble that holds a calendar with a 2:00 facial booked in",
     href: paths.clearSkin,
     tone: "warm",
     featured: true,
@@ -513,8 +446,9 @@ export const projects = [
     stack: ["FastAPI", "PostgreSQL", "Redis", "Celery"],
     visual: "url-shortener",
     coverImage: snipurlCoverImage,
-    imageAlt: "SnipURL live app with the Paste. Snip. Share. hero and a URL field ready to shorten a link",
-    coverBackground: "#f0eee6",
+    coverVideo: snipurlCoverVideo,
+    imageAlt: "Poster illustration: brass scissors cut a very long limousine with a web address painted along its side, and its two ends join into a short blue car labelled x7Q",
+    coverBackground: "#e35613",
     href: paths.urlShortener,
     tone: "cool",
     featured: true,
@@ -587,9 +521,10 @@ export const projects = [
     stack: ["FastAPI", "WebSockets", "Redis", "SQLite"],
     visual: "realtime-chat",
     coverImage: realtimeChatCoverImage,
-    coverBackground: "#ded4ca",
+    coverVideo: realtimeChatCoverVideo,
+    coverBackground: "#016d6e",
     coverInHero: true,
-    imageAlt: "Product mockup of Realtime.chat with room channels, active general conversation, and online members",
+    imageAlt: "Poster illustration: three cuckoo clocks showing the same time, each sending out the same blue chat bubble at the same moment",
     href: paths.realtimeChat,
     tone: "warm",
     featured: true,
@@ -732,10 +667,10 @@ const syncedCaseOverrides = {
     caseLayout: "system-design",
     // "View demo" opens the walkthrough video in the case study's Demo video section.
     demoVideoUrl: "/v2/work/beautiful-md/#demo",
-    // Card mockup composed from the real reader and chart screens (docs/project-cover-mockups.md).
-    coverImage: "/portfolio-sync/beautiful-md/cover-mockup.webp",
-    imageAlt: "Product mockup of Beautiful MD: the reader showing a styled Markdown document, with a card enlarging its rendered Monthly readers bar chart",
-    coverBackground: "#241f1b",
+    coverImage: beautifulMdCoverImage,
+    coverVideo: beautifulMdCoverVideo,
+    imageAlt: "Poster illustration: a blue iron presses a crumpled page of handwritten Markdown into a clean report with headings and charts",
+    coverBackground: "#9e80d8",
     gallery: [demoVideo("beautiful-md", "Beautiful MD",
       "The web app, the Google Workspace add-on and the Chrome extension.")],
   },
@@ -748,34 +683,8 @@ export const featuredProjects = [...projects, ...syncedAdditions].filter((projec
 
 export const projectNotes = [
   {
-    id: "smart-todo",
-    index: "H1",
-    type: "Hobby project",
-    sector: "Python / CLI productivity",
-    category: "Full-Stack Product Engineering",
-    title: "Smart Todo App",
-    summary: "A keyboard-focused Python task manager that parses compact text into dates, times, tags, priorities, assignments, and durations.",
-    outcome: "Turn one typed line into a fully structured task through deterministic parsing rules.",
-    visual: "smart-todo",
-    image: smartTodoImage,
-    coverImage: smartTodoCoverImage,
-    coverBackground: "#f2efe7",
-    coverInHero: true,
-    imageAlt: "Smart Todo terminal showing real tasks parsed into tags, priorities, dates, and identifiers",
-    href: paths.smartTodo,
-    status: "Built product / Public repository",
-    challenge: "Task capture is only fast if a single typed line can carry the date, time, tag, priority, and duration on its own.",
-    role: "I designed and developed this project end to end: the Python application, regular-expression parser, local persistence, command interface, and automated tests.",
-    lessons: [
-      "Regular expressions extract dates, times, tags, priorities, assignments, and durations from the command.",
-      "Atomic JSON writes reduce the chance of corrupting the locally stored task list.",
-      "The repository reports more than 200 tests and more than 95% coverage. The parser is deterministic; it is not an AI planner.",
-    ],
-    repository: "https://github.com/Protagonist01/smart-todo-app",
-  },
-  {
     id: "portfolio-website",
-    index: "H2",
+    index: "H1",
     type: "Hobby project",
     sector: "Interaction design / Frontend",
     category: "Full-Stack Product Engineering",
@@ -785,9 +694,10 @@ export const projectNotes = [
     visual: "portfolio-website",
     image: portfolioImage,
     coverImage: portfolioWebsiteCoverImage,
-    coverBackground: "#f0ede4",
+    coverVideo: portfolioWebsiteCoverVideo,
+    coverBackground: "#141414",
     coverInHero: true,
-    imageAlt: "Editorial design studio showing responsive layouts, type systems, motion storyboards, and accessibility details",
+    imageAlt: "Poster illustration: a browser window built as a doll's house, with a project in each of its four lit rooms",
     href: paths.portfolioWebsite,
     status: "Independent build / This website",
     challenge: "A grid of project cards could show what I made, but not the problem, decisions, limits, evidence, or relevance of each project. The site also needed to work consistently across screen sizes and motion preferences.",
@@ -803,63 +713,8 @@ export const projectNotes = [
 
 export const archiveProjects = [
   {
-    id: "testimony-operations",
-    index: "A1",
-    type: "Built system / Archive",
-    sector: "Nonprofit operations",
-    category: "Automation",
-    title: "Automated Testimony Operations",
-    summary: "A workflow system that brings testimony intake, editing, approval, and publishing into one queue while protecting confidential client details.",
-    outcome: "Replace a recurring ten-person handoff with one operator view that shows ownership, status, exceptions, and publishing history.",
-    stack: ["React", "TypeScript", "Supabase", "AI summaries"],
-    image: testimonyImage,
-    coverImage: testimonyOperationsCoverImage,
-    coverBackground: "#efe9df",
-    coverInHero: true,
-    imageAlt: "Editorial publishing workflow showing testimony intake, summary, human approval, archive, and audit trail",
-    href: paths.testimony,
-    tone: "warm",
-    evidence: "client",
-    status: "Built client system / NDA-safe archive",
-    sourceNote: "Under NDA — no public repository or demo",
-    lead: "One queue shows every testimony from submission to publication.",
-    challenge: "Submissions moved between multiple people and tools. It was difficult to see who owned an item, whether it had been edited or approved, and what was ready to publish.",
-    role: "I designed and developed this system end to end: the workflow mapping, the product itself, AI-assisted summaries, and delivery to the client.",
-    measured: [
-      { value: "10 → 1", label: "a recurring ten-person handoff became one operator queue" },
-    ],
-    measuredNote: "This is the single documented outcome of the engagement. The client, the organisation, the dates, and the volumes are covered by NDA and are not published here.",
-    flow: [
-      { step: "Intake", detail: "Each submission is stored as one record with the context needed to review it." },
-      { step: "Draft", detail: "An AI-assisted summary shortens the first read." },
-      { step: "Approval", detail: "A person edits and approves every summary before it moves on." },
-      { step: "Queue", detail: "One operator view shows owner, stage, exception, and publishing history." },
-      { step: "Publish", detail: "Approved testimony is published and its status history is kept." },
-    ],
-    decisions: [
-      {
-        decision: "A person approves every AI-assisted summary.",
-        tradeoff: "Slower than automatic publishing, and nothing reaches an audience without a named approver.",
-      },
-      {
-        decision: "Ownership and stage are properties of the record, not of somebody's inbox.",
-        tradeoff: "The queue answers who has an item and what is blocking it without anyone having to ask.",
-      },
-      {
-        decision: "Summaries assist the first review rather than replacing it.",
-        tradeoff: "Review time drops while editorial judgement stays with the team.",
-      },
-    ],
-    limits: [
-      "Client identity, organisation, dates, and volumes are under NDA and are not published here.",
-      "There is no public repository and no live demonstration.",
-      "The one documented outcome is the collapse of the ten-person loop into a single operator queue. No further commercial result is claimed.",
-    ],
-    gallery: [],
-  },
-  {
     id: "fruit-quality",
-    index: "A2",
+    index: "A1",
     type: "Built system / Archive",
     sector: "Agritech / Applied ML",
     category: "AI Engineering",
@@ -869,8 +724,9 @@ export const archiveProjects = [
     stack: ["FastAPI", "React", "TensorFlow", "scikit-learn"],
     image: fruitQualityImage,
     coverImage: fruitQualityCoverImage,
-    coverBackground: "#f3efe4",
-    imageAlt: "Fruit Quality Prediction application showing a real feijoa classification and weight-loss result",
+    coverVideo: fruitQualityCoverVideo,
+    coverBackground: "#da205a",
+    imageAlt: "Poster illustration: a feijoa sits in a photo booth, and its photo strip shows the same fruit from fresh and green to brown and wrinkled",
     href: paths.fruitQuality,
     tone: "cool",
     evidence: "built",
@@ -1041,8 +897,7 @@ export const engagements = [
 export const evidence = [
   { value: "7", label: "Typed concierge actions", detail: "Clear Skin", href: paths.clearSkin },
   { value: "90.10%", label: "Classification accuracy", detail: "Fruit Quality Prediction", href: paths.fruitQuality },
-  { value: "11", label: "Public repositories you can read", detail: "Every project but the NDA one", href: "/#work" },
-  { value: "3", label: "Built systems documented", detail: "Public or NDA-safe", href: "/#work" },
+  { value: "12", label: "Public repositories you can read", detail: "Every project", href: "/#work" },
 ];
 
 export const contactChannels = [

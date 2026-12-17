@@ -8,7 +8,6 @@ const FORMSPREE_ENDPOINTS = {
 };
 
 const WORK_IMAGE_URLS = {
-  "works/works images/testimony.png": new URL("../../works/works images/testimony.png", import.meta.url).href,
   "works/works images/fq4.png": new URL("../../works/works images/fq4.png", import.meta.url).href,
   "assets/images/v2-work/framewise.webp": new URL("../../assets/images/v2-work/framewise.webp", import.meta.url).href,
   "assets/images/v2-work/threadmark.webp": new URL("../../assets/images/v2-work/threadmark.webp", import.meta.url).href,

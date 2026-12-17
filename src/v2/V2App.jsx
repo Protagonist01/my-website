@@ -227,7 +227,7 @@ function useWorkSpecialisationsMotion(sectionRef) {
 function ProjectMedia({ project, compact = false, artifact = false, loading = "lazy" }) {
   const coverStyle = { backgroundColor: project.coverBackground, "--cover-position": project.coverPosition, "--cover-fit": project.coverFit };
   // A cover video plays muted and looped in the card; the cover image is its poster.
-  if (project.coverVideo && compact) {
+  if (project.coverVideo && (compact || project.coverInHero)) {
     return <CoverVideo className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} style={coverStyle} />;
   }
   if (project.coverImage && (compact || project.coverInHero)) {

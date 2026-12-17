@@ -8,9 +8,7 @@ const visualLabels = {
   "url-shortener": "Long URL becoming a short code, then a cached redirect with click tracking recorded after the response",
   "realtime-chat": "One chat room fanning out across two workers through a single Redis channel",
   "aboutface-chatbot": "Product question moving through retrieval into a grounded cosmetic recommendation",
-  "smart-todo": "Command-line task entry parsed into date, tag, priority, and assignment fields",
   "portfolio-website": "Portfolio story system connecting content, motion, responsive layouts, and verification",
-  "keepup": "A goal room where a six-character code opens a shared list, a tick checks you in, and the room confirms it",
 };
 
 function Step({ number, label, state }) {
@@ -98,37 +96,11 @@ function AboutFaceVisual() {
   </>;
 }
 
-function TodoVisual() {
-  return <div className="v2-project-visual__terminal"><div><i /><i /><i /><span>smart-todo</span></div><code><b>›</b> finish case study tomorrow 3pm #portfolio !high @henry</code><p><span>Task</span><strong>finish case study</strong></p><p><span>Due</span><strong>Tomorrow · 15:00</strong></p><p><span>Tags</span><strong>#portfolio · High · @henry</strong></p><small>Saved atomically · ID 8F31</small></div>;
-}
-
 function PortfolioVisual() {
   return <>
     <div className="v2-project-visual__story"><span>01</span><strong>Story</strong><i /><span>02</span><strong>Interaction</strong><i /><span>03</span><strong>Proof</strong></div>
     <div className="v2-project-visual__viewport"><div><small>Desktop</small><i /><i /><i /></div><div><small>Mobile</small><i /><i /><i /></div></div>
     <div className="v2-project-visual__qa"><span>Build</span><strong>Responsive · accessible · reduced motion</strong></div>
-  </>;
-}
-
-function KeepUpVisual() {
-  return <>
-    <div className="v2-project-visual__room">
-      <small>Room code · K4QH7M</small>
-      <strong>Read 3 pages</strong>
-      <div className="v2-project-visual__rows">
-        <div><i aria-hidden="true">✓</i><span><b>Tolu</b> — done today</span></div>
-        <div><i aria-hidden="true">✓</i><span><b>Ada</b> — two chapters</span></div>
-        <div><i aria-hidden="true">·</i><span><b>You</b> — open row</span></div>
-      </div>
-    </div>
-    <div className="v2-project-visual__route">
-      <Step number="01" label="Start" state="ready" /><Step number="02" label="Invite" state="active" /><Step number="03" label="Check in" />
-    </div>
-    <div className="v2-project-visual__meter">
-      <div><small>No signup</small><strong>Display name only</strong></div>
-      <div><small>Room code</small><strong>6 characters</strong></div>
-      <div><small>Your place</small><strong>This browser</strong></div>
-    </div>
   </>;
 }
 
@@ -140,9 +112,7 @@ const VisualById = {
   "url-shortener": UrlShortenerVisual,
   "realtime-chat": RealtimeChatVisual,
   "aboutface-chatbot": AboutFaceVisual,
-  "smart-todo": TodoVisual,
   "portfolio-website": PortfolioVisual,
-  "keepup": KeepUpVisual,
 };
 
 export function ProjectVisual({ id, compact = false, artifact = false, className = "" }) {
