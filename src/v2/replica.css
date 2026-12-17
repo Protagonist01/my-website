@@ -747,10 +747,18 @@
    pixel tall and the browser rounds the scroll distance up, so at the very bottom the end of
    the wrapper caught a footer held exactly flush and nudged it up 0.4px, which snapped all its
    text a pixel just as the page landed.
-   EndingSequence measures the footer into --footer-h and adds is-measured; without it, phones
-   keep the stacked flow and desktop keeps the bottom-pinned rule above. Phones shorter than
-   600px also keep the stacked flow, as their footer would not fit under the screen. */
-@media (min-width: 701px), (min-height: 600px) {
+   EndingSequence measures the footer into --footer-h and adds is-measured; without it, desktop
+   keeps the bottom-pinned rule above.
+
+   Mouse and trackpad only. A touch browser's toolbar changes the height of the screen while the
+   page scrolls, and no pin survives that: held from the bottom the footer split in two, and held
+   from the top it floated a toolbar's height above the floor with a black strip under HENRY.
+   There the footer simply follows Let's talk in the page, so it can never come apart from it.
+   REVEAL_QUERY in SiteChrome.jsx is this same condition. */
+@media (min-width: 701px) and (hover: none), (min-width: 701px) and (pointer: coarse) {
+  .replica-ending__under { position: relative; bottom: auto; }
+}
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
   .replica-ending.is-measured .replica-ending__sticky { background: var(--ink); }
   .replica-ending.is-measured .replica-ending__sticky::after { display: block; flex: none; order: 3; height: var(--footer-h); content: ""; }
   .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h) - 2px); order: 1; }

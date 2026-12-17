@@ -839,6 +839,13 @@ button, a { color: inherit; }
   filter: none;
   transform: none;
 }
+/* CoverVideo: the still picture sizes the box, and the video lies over it once it is playing. */
+.hf-cover { position: relative; display: block; }
+.v2-project-cover.hf-cover > img { display: block; width: 100%; height: 100%; object-fit: var(--cover-fit, cover); object-position: var(--cover-position, center); }
+.hf-cover > .hf-cover__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; object-fit: inherit; opacity: 0; }
+.v2-project-cover.hf-cover > .hf-cover__video { object-fit: var(--cover-fit, cover); object-position: var(--cover-position, center); }
+.v2-cs__cover .hf-cover > .hf-cover__video { height: 100%; max-height: none; object-fit: contain; }
+.hf-cover > .hf-cover__video.is-showing { opacity: 1; }
 
 /* Category tag. Sits inside an eyebrow label and inherits its colour, so it
    reads correctly on both the light and dark card surfaces. Type is set here

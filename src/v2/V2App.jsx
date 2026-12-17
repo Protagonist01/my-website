@@ -228,7 +228,7 @@ function ProjectMedia({ project, compact = false, artifact = false, loading = "l
   const coverStyle = { backgroundColor: project.coverBackground, "--cover-position": project.coverPosition, "--cover-fit": project.coverFit };
   // A cover video plays muted and looped in the card; the cover image is its poster.
   if (project.coverVideo && (compact || project.coverInHero)) {
-    return <CoverVideo className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} style={coverStyle} />;
+    return <CoverVideo className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} loading={loading} style={coverStyle} />;
   }
   if (project.coverImage && (compact || project.coverInHero)) {
     return <img className="v2-project-cover" src={project.coverImage} alt={project.imageAlt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} style={coverStyle} />;
@@ -314,7 +314,7 @@ function WorkSpecialisations({ items = projects }) {
       <section className="v2-works-mobile" aria-label="Featured Projects">
         {items.map((project, index) => (
           <article key={project.id}>
-            <a href={project.href} data-cover-for={project.id}><ProjectMedia project={project} compact loading={index === 0 ? "eager" : "lazy"} /></a>
+            <a href={project.href} data-cover-for={project.id}><ProjectMedia project={project} compact loading="lazy" /></a>
             <span>{project.index}<CategoryTag category={project.category} /><LiveTag project={project} /></span>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>

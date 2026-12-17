@@ -513,8 +513,12 @@ export default function PortfolioGuide({ page }) {
       && window.scrollY < Math.min(320, window.innerHeight * .4)
     );
 
+    // Reads the scroll position only once the scroll pauses: reading it on every event forces
+    // an extra layout pass per frame.
+    let heroTimer = 0;
     const keepHeroContextAccurate = () => {
-      if (isHomeHero()) setActiveSection("");
+      window.clearTimeout(heroTimer);
+      heroTimer = window.setTimeout(() => { if (isHomeHero()) setActiveSection(""); }, 100);
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -552,6 +556,7 @@ export default function PortfolioGuide({ page }) {
       observer.disconnect();
       mutations.disconnect();
       window.clearTimeout(pending);
+      window.clearTimeout(heroTimer);
       window.removeEventListener("scroll", keepHeroContextAccurate);
     };
   }, [brand, page]);
@@ -568,13 +573,19 @@ export default function PortfolioGuide({ page }) {
   // the footer's links are the same links the guide would hand out, so nothing is lost, and a
   // height-independent rule cannot be broken by the next footer change.
   useEffect(() => {
-    const mask = document.querySelector(".replica-footer__wordmark");
-    if (!mask) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       setAtFloor(entry.isIntersecting);
     });
-    observer.observe(mask);
+    // Page bodies are lazy-loaded, so the footer can arrive after the guide. Wait for it.
+    const watch = () => {
+      const mask = document.querySelector(".replica-footer__wordmark");
+      if (mask) observer.observe(mask);
+      return Boolean(mask);
+    };
+    const arrival = new MutationObserver(() => { if (watch()) arrival.disconnect(); });
+    if (!watch()) arrival.observe(document.body, { childList: true, subtree: true });
     return () => {
+      arrival.disconnect();
       observer.disconnect();
       setAtFloor(false);
     };

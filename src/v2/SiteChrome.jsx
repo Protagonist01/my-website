@@ -419,6 +419,10 @@ export function SiteFooter({ brand = replicaContent }) {
   );
 }
 
+// Where the footer waits behind Let's talk and is uncovered by the scroll. Everywhere else
+// (phones, tablets) it follows in the page. Matches the media query in replica.css.
+const REVEAL_QUERY = "(min-width: 701px) and (hover: hover) and (pointer: fine)";
+
 // `cover` is the panel that slides up to reveal the footer. It defaults to Henry's
 // contact section; StoreCraft passes its own inquiry form instead.
 export function EndingSequence({ brand = replicaContent, cover }) {
@@ -435,9 +439,10 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     // itself (see "Ending: motion tied to the scroll" in replica.css) and nothing here animates.
     // Elsewhere the wordmark keeps the timed rise below, played once the page reaches its floor.
     const scrollTimelines = Boolean(window.CSS?.supports?.("animation-timeline: scroll()"));
+    const revealQuery = window.matchMedia(REVEAL_QUERY);
     const isScrollLinked = () => ending.classList.contains("is-scroll-linked");
     const applyMode = () => {
-      const linked = scrollTimelines && motionQuery.matches;
+      const linked = scrollTimelines && motionQuery.matches && revealQuery.matches;
       ending.classList.toggle("is-scroll-linked", linked);
       wordmarkMotion?.kill();
       if (linked || !motionQuery.matches) gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
@@ -479,6 +484,7 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     // keeps a small bounce at the bottom from replaying it.
     const floor = ending.querySelector(".replica-ending__floor");
     const sync = (entry) => {
+      if (!revealQuery.matches) return;
       if (!motionQuery.matches || isScrollLinked()) {
         floorReached = entry.intersectionRatio >= .9;
         return;
@@ -497,8 +503,20 @@ export function EndingSequence({ brand = replicaContent, cover }) {
       : null;
     if (floorObserver) floorObserver.observe(floor);
     else gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
+    // With the footer in the page there is no floor to wait for: HENRY rises as it comes into
+    // view and then stays, so scrolling back up never leaves an empty band where it was.
+    const mask = ending.querySelector(".replica-footer__wordmark");
+    const markObserver = window.IntersectionObserver && mask
+      ? new window.IntersectionObserver(([entry]) => {
+        if (revealQuery.matches || !motionQuery.matches || floorReached || entry.intersectionRatio < .3) return;
+        floorReached = true;
+        raiseWordmark();
+      }, { threshold: [0, .3] })
+      : null;
+    markObserver?.observe(mask);
     const onMotionChange = () => { applyMode(); if (lastEntry) sync(lastEntry); };
     motionQuery.addEventListener?.("change", onMotionChange);
+    revealQuery.addEventListener?.("change", onMotionChange);
     // The reveal pins the footer from the top of the screen, so the stylesheet needs its height.
     // This only runs when the footer itself changes size, never on scroll. Until it has run the
     // section keeps its plain stacked layout (no is-measured class).
@@ -518,7 +536,9 @@ export function EndingSequence({ brand = replicaContent, cover }) {
       footerObserver?.disconnect();
       ending.classList.remove("is-measured", "is-scroll-linked");
       floorObserver?.disconnect();
+      markObserver?.disconnect();
       motionQuery.removeEventListener?.("change", onMotionChange);
+      revealQuery.removeEventListener?.("change", onMotionChange);
       wordmarkMotion?.kill();
       gsap.set(wordmark, { clearProps: "transform,opacity,visibility" });
     };

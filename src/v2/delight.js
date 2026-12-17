@@ -67,7 +67,13 @@ function initSectionLabels() {
     if (pending) return;
     pending = window.setTimeout(() => { pending = 0; scan(); }, 400);
   }).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("scroll", () => { if (window.scrollY < 40) show(""); }, { passive: true });
+  // Reading scrollY makes the browser settle the page's layout on the spot, so it waits until the
+  // scroll has paused rather than doing that on every event.
+  let topTimer = 0;
+  window.addEventListener("scroll", () => {
+    window.clearTimeout(topTimer);
+    topTimer = window.setTimeout(() => { if (window.scrollY < 40) show(""); }, 100);
+  }, { passive: true });
 }
 
 // ---------------------------------------------------------------- cover grows into the case page
@@ -237,8 +243,9 @@ async function initSmoothScroll() {
     // One clock for everything: Lenis advances on GSAP's ticker, so the smoothed scroll and
     // every scroll-linked GSAP animation are computed in the same frame and never drift.
     autoRaf: false,
-    lerp: .1,
-    wheelMultiplier: .9,
+    // Enough to round off wheel steps without the page trailing the hand.
+    lerp: .16,
+    wheelMultiplier: 1,
     smoothWheel: true,
     allowNestedScroll: true,
     // Scrollable panels (the contact modal, the guide chat) keep their own native scrolling.

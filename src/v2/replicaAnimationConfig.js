@@ -1,10 +1,10 @@
 export const replicaAnimation = {
   introEnd: "bottom bottom",
-  // Shared catch-up windows keep scroll-linked scenes moving as one system on both input types.
-  scrub: 0.65,
-  // Phones scroll natively under the finger, so a long catch-up reads as the page lagging
-  // behind it. A short one still smooths main-thread hitches without the rubber-band feel.
-  mobileScrub: 0.28,
+  // Scenes follow the scroll position exactly. Lenis already smooths the wheel on desktop and a
+  // finger is smooth by itself, so a catch-up delay here smoothed everything twice: the page
+  // stopped and the scenes were still arriving, which read as lag.
+  scrub: true,
+  mobileScrub: true,
   cardPerspective: 1200,
   desktopCardScale: 2,
   desktopCardLift: -244,
