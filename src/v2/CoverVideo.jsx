@@ -26,42 +26,78 @@ function trackScroll() {
   }, { passive: true });
 }
 
-// Downloading only once a cover had settled is what made it start late, so files are fetched ahead
-// of time: a cover's own as it comes near, and the next two in a stack. This is network only, one
-// file at a time at low priority; nothing decodes until the cover settles. The most recent request
-// goes first, so a fast scroll does not leave the covers in view waiting behind ones long gone.
+// Clips are downloaded whole before they play, ahead of time where possible: a cover's own as it
+// comes near, and the next two in a stack, one at a time and at low priority. This is network
+// only; nothing decodes until the cover settles. A dropped or stalled connection is retried, so a
+// bad moment on the network delays a clip instead of leaving it as a still.
 const WARM_AHEAD = 2;
-const warmed = new Map();
+const STALL_MS = 8000;
+const TRIES = 6;
+const ready = new Map(); // src -> address of the downloaded copy
+const loading = new Map(); // src -> promise of that address, or null if it could not be fetched
 let queue = [];
-let current = null;
+let warming = false;
 
-function pump() {
-  if (current || !queue.length) return;
-  const src = queue.shift();
+async function download(src, priority) {
   const controller = new AbortController();
-  current = { src, controller };
-  fetch(src, { priority: "low", signal: controller.signal })
-    .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
-    .then((blob) => { warmed.set(src, URL.createObjectURL(blob)); })
-    .catch(() => {}) // The cover still streams the file itself when it settles.
-    .finally(() => { current = null; pump(); });
+  let timer = 0;
+  // Counts from the last data received, so a slow download is left alone and a dead one is not.
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => controller.abort(), STALL_MS); };
+  try {
+    alive();
+    const response = await fetch(src, { priority, signal: controller.signal });
+    if (!response.ok) throw Object.assign(new Error(String(response.status)), { missing: response.status < 500 });
+    const parts = [];
+    const reader = response.body.getReader();
+    for (let part = await reader.read(); !part.done; part = await reader.read()) { alive(); parts.push(part.value); }
+    return URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
+// Waits before another try, but not past the moment the connection returns.
+const pause = (ms) => new Promise((resolve) => {
+  const done = () => { clearTimeout(timer); window.removeEventListener("online", done); resolve(); };
+  const timer = setTimeout(done, ms);
+  window.addEventListener("online", done);
+});
+
+function load(src, priority = "auto") {
+  if (ready.has(src)) return Promise.resolve(ready.get(src));
+  if (loading.has(src)) return loading.get(src);
+  const attempt = async () => {
+    for (let tries = 1; tries <= TRIES; tries++) {
+      try {
+        const url = await download(src, priority);
+        ready.set(src, url);
+        return url;
+      } catch (error) {
+        if (error.missing || tries === TRIES) return null;
+        await pause(Math.min(1000 * 2 ** (tries - 1), 10000));
+      }
+    }
+    return null;
+  };
+  // Forgotten once finished, so a clip that failed is tried afresh the next time it is wanted.
+  const promise = attempt().finally(() => loading.delete(src));
+  loading.set(src, promise);
+  return promise;
+}
+
+// The most recent request goes first, so a fast scroll does not leave the covers in view waiting
+// behind ones long gone.
 function warm(sources) {
   if (navigator.connection?.saveData) return;
-  const fresh = sources.filter((src) => src && !warmed.has(src) && current?.src !== src);
-  if (!fresh.length) return;
+  const fresh = sources.filter((src) => src && !ready.has(src) && !loading.has(src));
   queue = [...fresh, ...queue.filter((src) => !fresh.includes(src))];
   pump();
 }
 
-// The downloaded copy if it is ready. If not, the video streams the file, which can start before
-// the whole of it has arrived, and the background download steps aside.
-function takeSource(src) {
-  if (warmed.has(src)) return warmed.get(src);
-  queue = queue.filter((item) => item !== src);
-  if (current?.src === src) current.controller.abort();
-  return src;
+function pump() {
+  if (warming || !queue.length) return;
+  warming = true;
+  load(queue.shift(), "low").finally(() => { warming = false; pump(); });
 }
 
 // A silent, looping project cover. What sits in the page is the still picture, which is also
@@ -71,7 +107,7 @@ function takeSource(src) {
 // Most loops open by holding the still for half a second or more, which reads as a late start.
 // `start` (seconds, coverStart in data.js) is where movement begins; the first play opens there
 // and later loops run whole.
-export default function CoverVideo({ src, start = 0, poster, label = "", className = "", style, loading = "eager" }) {
+export default function CoverVideo({ src, start = 0, poster, label = "", className = "", style, loading: imageLoading = "eager" }) {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
   const [still, setStill] = useState(() => typeof window !== "undefined" && Boolean(window.matchMedia?.(REDUCED).matches));
@@ -105,6 +141,7 @@ export default function CoverVideo({ src, start = 0, poster, label = "", classNa
     let own = 0;
     let over = 0;
     let timer = 0;
+    let gone = false;
     // play() rejects if the browser blocks autoplay (phones in low-power mode do). The still
     // stays up, and the first touch or click below tries again.
     const play = () => videoRef.current?.play()?.catch(() => {});
@@ -114,7 +151,11 @@ export default function CoverVideo({ src, start = 0, poster, label = "", classNa
       const left = SETTLE_MS - (performance.now() - lastScroll);
       timer = window.setTimeout(() => {
         if (performance.now() - lastScroll < SETTLE_MS) { settle(); return; }
-        if (wanted()) { setSource((value) => value || takeSource(src)); play(); }
+        if (wanted()) {
+          if (ready.has(src)) { setSource(ready.get(src)); play(); }
+          // Comes back through here once it has arrived, to start only if the page is still.
+          else load(src).then((url) => { if (url && !gone && wanted()) settle(); });
+        }
         // Only dropped once nobody can see it, because the still is a different frame.
         else if (own < .02 || over >= .98) { setSource(null); setShowing(false); }
       }, Math.max(40, left));
@@ -130,6 +171,7 @@ export default function CoverVideo({ src, start = 0, poster, label = "", classNa
       settle();
     }, { threshold: [0, .02, .35, .5, .98] });
     const retry = () => { if (wanted() && videoRef.current?.paused) play(); };
+    const reconnect = () => { if (wanted()) settle(); };
     const near = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !isCovered()) warm([src]);
     }, { rootMargin: "150% 0px" });
@@ -137,11 +179,14 @@ export default function CoverVideo({ src, start = 0, poster, label = "", classNa
     observer.observe(box);
     if (nextLayer) observer.observe(nextLayer);
     window.addEventListener("pointerup", retry, { passive: true });
+    window.addEventListener("online", reconnect);
     return () => {
+      gone = true;
       window.clearTimeout(timer);
       observer.disconnect();
       near.disconnect();
       window.removeEventListener("pointerup", retry);
+      window.removeEventListener("online", reconnect);
       setSource(null);
       setShowing(false);
     };
@@ -153,7 +198,7 @@ export default function CoverVideo({ src, start = 0, poster, label = "", classNa
 
   return (
     <span ref={boxRef} className={`hf-cover ${className}`.trim()} data-cover-video={src} style={style}>
-      <img src={poster} alt={label} loading={loading} decoding="async" />
+      <img src={poster} alt={label} loading={imageLoading} decoding="async" />
       {source && !still && (
         <video ref={videoRef} className={`hf-cover__video${showing ? " is-showing" : ""}`} src={source} aria-hidden="true" tabIndex={-1} muted loop playsInline disablePictureInPicture preload="auto" onLoadedMetadata={(event) => { if (start) event.currentTarget.currentTime = start; }} onPlaying={() => setShowing(true)} />
       )}

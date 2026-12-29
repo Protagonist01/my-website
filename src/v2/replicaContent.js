@@ -16,10 +16,10 @@ export const replicaContent = {
   aboutHeading: "Hey!",
   shortIntro: "I’m Henry, an AI and software engineer working with teams worldwide.",
   biography: [
-    "I build LLM systems with evaluated retrieval, agent workflows with human review, and asynchronous backends.",
-    "I turn complex ideas into products teams can use, trust, and grow with.",
+    "I build AI agents that work from your own data, use your tools, and ask a person before anything important happens.",
+    "I also build the software around them, and test the hard cases before your team has to rely on it.",
   ],
-  statement: "From idea to launch. I shape AI and software into clean, scalable products that move fast, stay simple, perform in real use, and support business growth.",
+  statement: "AI demos are easy now. Getting one to hold up at work is the hard part. I build agents and software that teams can check, trust, and use every day.",
   aboutActions: [
     { label: "Get Started", href: "#contact" },
     ...(resumeAvailable ? [{ label: "Download Resume", href: RESUME_PATH, download: true }] : []),
