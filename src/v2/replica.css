@@ -2,6 +2,10 @@
 @font-face { font-family: "Neue Montreal"; src: url("../../assets/fonts/NeueMontreal-Medium.otf") format("opentype"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "Neue Montreal"; src: url("../../assets/fonts/NeueMontreal-Bold.otf") format("opentype"); font-weight: 700 900; font-display: swap; }
 
+/* One column for every home page section, so all the section titles start on the same line at any
+   width. Sections that pad themselves use --page-inset; inner boxes use the width directly. */
+.replica-page { --page-width: 1180px; --page-gutter: clamp(20px, 5vw, 48px); --page-inset: max(var(--page-gutter), calc((100% - var(--page-width)) / 2)); }
+.replica-page .replica-end-container { width: min(var(--page-width), calc(100% - 2 * var(--page-gutter))); }
 .replica-page { --paper: #f0efe8; --ink: #121212; --paper-muted: #d8d7d0; --muted: #66645f; --field-border: #484848; --light-text: #f4f3ed; --footer-watermark: #2a2a2a; --replica-vh: 100svh; position: relative; min-height: var(--replica-vh); overflow-x: clip; overflow-y: visible; background: var(--paper); color: var(--ink); font-family: "Neue Montreal", "Helvetica Neue", sans-serif; }
 .replica-page::before { position: fixed; z-index: 20; inset: 0; content: ""; opacity: .035; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E"); }
 .replica-page *, .replica-page *::before, .replica-page *::after { box-sizing: border-box; }
@@ -93,7 +97,7 @@
 
 .replica-services { position: relative; height: 140svh; }
 .replica-services__sticky { position: sticky; top: 0; display: grid; height: var(--replica-vh); overflow: hidden; align-items: center; }
-.replica-services__inner { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: clamp(90px, 12vh, 130px) 0 12px; }
+.replica-services__inner { width: min(var(--page-width), calc(100% - 2 * var(--page-gutter))); margin: 0 auto; padding: clamp(90px, 12vh, 130px) 0 12px; }
 .replica-services__inner > h2 { margin: 0 0 clamp(48px, 8vh, 76px); font-size: var(--section-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
 .replica-services article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; min-height: 136px; color: inherit; }
 .replica-services h3 { margin: 0; font-size: 31px; font-weight: 500; letter-spacing: -.025em; }
@@ -103,7 +107,7 @@
 /* Working stack: a rack of layers, with the active layer's logos set off to the side. */
 .replica-stack { --replica-stack-active: 0; --replica-stack-layers: 5; position: relative; height: 300svh; background: var(--paper); }
 .replica-stack__sticky { position: sticky; top: 0; display: grid; height: var(--replica-vh); overflow: hidden; align-items: center; }
-.replica-stack__inner { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: clamp(84px, 11vh, 120px) 0 clamp(28px, 5vh, 48px); }
+.replica-stack__inner { width: min(var(--page-width), calc(100% - 2 * var(--page-gutter))); margin: 0 auto; padding: clamp(84px, 11vh, 120px) 0 clamp(28px, 5vh, 48px); }
 /* Match the main section heading scale used by Capabilities and Featured Projects. */
 .replica-stack__eyebrow { display: block; margin: 0 0 clamp(48px, 8vh, 76px); color: var(--ink); font-size: var(--section-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
 /* The logos track has to hold the widest mark column plus the longest label ("Hugging Face")
@@ -273,8 +277,17 @@
    a left shift balances the overhang instead of doubling it. All four are multiplied by
    the shortfall, which is exactly zero at a fit of 1, so none of this tuning can move a
    six-character wordmark by so much as a pixel. The stretch scales from the bottom-left,
-   so the letters grow upward out of the seat rather than lifting off it. */
-.replica-footer__wordmark { --wordmark-shortfall: calc(1 - var(--wordmark-fit, 1)); --wordmark-scale: calc(var(--wordmark-fit, 1) + var(--wordmark-shortfall) * var(--wordmark-reclaim, .14)); position: absolute; z-index: 1; bottom: 0; left: calc(-1em * var(--wordmark-bleed, .2) * var(--wordmark-shortfall)); display: block; width: max-content; padding-top: .05em; padding-right: .1em; overflow: hidden; color: var(--footer-watermark); font-size: calc(clamp(180px, 25.5vw, 390px) * var(--wordmark-scale)); font-weight: 700; line-height: .76; letter-spacing: calc(-.072em + var(--wordmark-track-back, .0264em) * var(--wordmark-shortfall)); white-space: nowrap; pointer-events: none; user-select: none; transform: scaleY(calc(1 + var(--wordmark-stretch, .66) * var(--wordmark-shortfall))); transform-origin: 0 100%; }
+   so the letters grow upward out of the seat rather than lifting off it.
+
+   The mask is a clip-path open at the top, so letters can swell under the cursor
+   (createWordmarkHover) and hop in the typed "henry" wave without being cut off, while the floor still
+   hides the rise. This box takes the pointer, so it stays put while the letters move. */
+.replica-footer__wordmark { --wordmark-shortfall: calc(1 - var(--wordmark-fit, 1)); --wordmark-scale: calc(var(--wordmark-fit, 1) + var(--wordmark-shortfall) * var(--wordmark-reclaim, .14)); position: absolute; z-index: 1; bottom: 0; left: calc(-1em * var(--wordmark-bleed, .2) * var(--wordmark-shortfall)); display: block; width: max-content; padding-top: .05em; padding-right: .1em; clip-path: inset(-.4em -1em 0 -1em); color: var(--footer-watermark); font-size: calc(clamp(180px, 25.5vw, 390px) * var(--wordmark-scale)); font-weight: 700; line-height: .76; letter-spacing: calc(-.072em + var(--wordmark-track-back, .0264em) * var(--wordmark-shortfall)); white-space: nowrap; user-select: none; transform: scaleY(calc(1 + var(--wordmark-stretch, .66) * var(--wordmark-shortfall))); transform-origin: 0 100%; }
+/* The light under the cursor: a copy of each letter, filled with one shared pool of gold, laid
+   over the resting letter only while the hover runs. The padding keeps the tight letter-spacing
+   and line-height from cropping the copy. */
+.replica-footer__wordmark [data-letter] { position: relative; }
+.replica-footer__wordmark.is-lit [data-letter]::after { position: absolute; top: -.1em; left: 0; padding: .1em .12em .1em 0; background: radial-gradient(circle 1.4em at var(--light-x, 0) 50%, var(--wordmark-light, #d2b45f), transparent); -webkit-background-clip: text; background-clip: text; color: transparent; content: attr(data-letter); opacity: var(--light, 0); pointer-events: none; }
 .replica-footer__wordmark-text { display: block; opacity: 0; transform: translate3d(0, 112%, 0); will-change: opacity, transform; }
 @media (max-width: 900px) {
   .replica-hero__title { width: 86vw; }
@@ -333,7 +346,7 @@
   /* A third of a screen of hold, so the sheets stack while the section sits still in view. */
   .replica-services { height: 132svh; }
   .replica-services__sticky { align-items: start; }
-  .replica-services__inner { width: calc(100% - 36px); padding: 132px 0 16px; }
+  .replica-services__inner { padding: 132px 0 16px; }
   /* The heading has to out-space a row, not match one. Each article carries 12px of padding
      top and bottom, so at a 12px heading margin the air above the first capability was 24px
      and the air between two capabilities 25px — identical, which is why the heading read as
@@ -345,7 +358,7 @@
   .replica-services article { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 12px 0; }
   .replica-services h3 { max-width: 16ch; margin-bottom: 8px; font-size: 22px; line-height: 1.02; }
   .replica-services p { grid-column: 1; flex-wrap: wrap; gap: 3px 7px; font-size: 12px; line-height: 1.35; }
-  .replica-stack__inner { width: calc(100% - 36px); padding: 0; }
+  .replica-stack__inner { padding: 0; }
   .replica-stack__eyebrow { margin-bottom: 36px; font-size: var(--section-heading-size); }
   .replica-end-container { width: calc(100% - 48px); }
   /* Keep the contact form and footer in normal flow on phones, where the form is taller
@@ -522,7 +535,6 @@
 
 /* Give the desktop version the same three-up icon grid, with roomier marks and labels. */
 @media (min-width: 701px) {
-  .replica-stack__inner { width: min(1180px, calc(100% - 96px)); }
   .replica-stack__eyebrow { margin-bottom: clamp(44px, 5vw, 72px); }
   .replica-stack__layer { margin-top: 46px; }
   .replica-stack__logo-set { margin-top: 22px; }
@@ -779,7 +791,8 @@
      tied to the scroll, an overshoot made letters dip back down while the page was still
      moving down, which read as a jitter.
 
-   Uses `translate` and `opacity` only, so the cursor lean (transform) still composes on top.
+   Uses `translate` and `opacity` only, so the typed "henry" wave (transform) composes on top.
+   REPLAY in SiteChrome.jsx repeats this rise on a clock; keep the two the same.
    EndingSequence adds is-scroll-linked only where scroll timelines exist and motion is
    allowed; elsewhere the wordmark keeps its timed rise at the floor. */
 @keyframes hf-ending-surface { from { opacity: .25; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }

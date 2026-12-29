@@ -9,6 +9,7 @@ body[data-v2-page="storecraft"], .commerce-page {
   --commerce-blue: #1948ff;
   --commerce-blue-dark: #0b1f72;
   --commerce-lime: #d8ff57;
+  --wordmark-light: var(--commerce-lime);
   --commerce-paper: #f0efe8;
   --commerce-ink: #263027;
 }

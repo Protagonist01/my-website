@@ -395,7 +395,7 @@ function RisingWordmark({ word }) {
   const fit = Math.min(1, WORDMARK_REFERENCE_LENGTH / Math.max(1, word.length));
   return (
     <strong className="replica-footer__wordmark" aria-hidden="true" style={{ "--wordmark-fit": fit }}>
-      <span className="replica-footer__wordmark-text" data-wave style={{ "--letters": [...word].length }}>{[...word].map((letter, index) => <span key={index} data-letter style={{ "--i": index }}>{letter}</span>)}</span>
+      <span className="replica-footer__wordmark-text" data-wave style={{ "--letters": [...word].length }}>{[...word].map((letter, index) => <span key={index} data-letter={letter} style={{ "--i": index }}>{letter}</span>)}</span>
     </strong>
   );
 }
@@ -422,6 +422,108 @@ export function SiteFooter({ brand = replicaContent }) {
 // Where the footer waits behind Let's talk and is uncovered by the scroll. Everywhere else
 // (phones, tablets) it follows in the page. Matches the media query in replica.css.
 const REVEAL_QUERY = "(min-width: 701px) and (hover: hover) and (pointer: fine)";
+
+// Clicking or tapping HENRY plays its exit and then its entrance. This is the scroll-linked rise from
+// replica.css (hf-wordmark-letter and its animation-range) with the scroll distance turned into
+// time: a letter takes .5 of the reveal and the starts are spread over .34 of it.
+const REPLAY = {
+  reveal: 1300,
+  letter: .5,
+  spread: .34,
+  easing: "cubic-bezier(.3, .7, .45, 1)",
+  pause: 90,
+};
+
+function replayLetters(letters) {
+  const step = (REPLAY.reveal * REPLAY.spread) / Math.max(1, letters.length - 1);
+  const duration = REPLAY.reveal * REPLAY.letter;
+  const { easing } = REPLAY;
+  const rise = [
+    { offset: 0, opacity: 0, translate: "0 112%", easing },
+    { offset: .45, opacity: 1, easing },
+    { offset: 1, opacity: 1, translate: "0 0" },
+  ];
+  // Leaving is the same motion backwards, as it is when scrolling up: the last letter goes first.
+  const leaving = letters.map((letter, index) => letter.animate(rise, {
+    duration, delay: (letters.length - 1 - index) * step, direction: "reverse", fill: "both",
+  }));
+  const exit = duration + (letters.length - 1) * step + REPLAY.pause;
+  const entering = letters.map((letter, index) => letter.animate(rise, {
+    duration, delay: exit + index * step, fill: "none",
+  }));
+  // The held exit must not show through once a letter has landed.
+  entering.forEach((animation, index) => { animation.onfinish = () => leaving[index].cancel(); });
+  const all = [...leaving, ...entering];
+  return {
+    finished: Promise.allSettled(entering.map((animation) => animation.finished)),
+    cancel: () => all.forEach((animation) => animation.cancel()),
+  };
+}
+
+// The hover on the footer wordmark. The swell and the light trail the cursor and fade in and out,
+// all by easing towards a target each frame, so nothing starts or stops abruptly. The page is
+// measured once as the hover begins, and no frames run once it has faded.
+const HOVER = {
+  follow: 5, // how fast the effect catches up with the cursor, per second
+  fadeIn: 3.2,
+  fadeOut: 2,
+  lift: .075, // height of the swell, in em
+  spread: 1.1, // width of the swell, in em squared
+  light: .85,
+};
+
+function createWordmarkHover(mask, letters) {
+  let places = [];
+  let size = 1;
+  let target = 0;
+  let x = 0;
+  let strengthTarget = 0;
+  let strength = 0;
+  let frame = 0;
+  let last = 0;
+
+  const clear = () => {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+    strength = 0;
+    mask?.classList.remove("is-lit");
+    letters.forEach((letter) => ["transform", "--light-x", "--light"].forEach((name) => letter.style.removeProperty(name)));
+  };
+  const draw = (now) => {
+    const elapsed = Math.min(.05, Math.max(0, now - last) / 1000);
+    last = now;
+    x += (target - x) * (1 - Math.exp(-elapsed * HOVER.follow));
+    strength += (strengthTarget - strength) * (1 - Math.exp(-elapsed * (strengthTarget ? HOVER.fadeIn : HOVER.fadeOut)));
+    if (!strengthTarget && strength < .003) { clear(); return; }
+    letters.forEach((letter, index) => {
+      const { left, centre } = places[index];
+      const distance = (centre - x) / size;
+      const lift = HOVER.lift * strength * Math.exp((-distance * distance) / HOVER.spread);
+      letter.style.transform = `translate3d(0, ${(-lift * size).toFixed(2)}px, 0)`;
+      letter.style.setProperty("--light-x", `${(x - left).toFixed(1)}px`);
+      letter.style.setProperty("--light", (strength * HOVER.light).toFixed(3));
+    });
+    frame = window.requestAnimationFrame(draw);
+  };
+  return {
+    moveTo(clientX) {
+      target = clientX;
+      strengthTarget = 1;
+      if (frame || !mask) return;
+      size = parseFloat(getComputedStyle(mask).fontSize) || 240;
+      places = letters.map((letter) => {
+        const box = letter.getBoundingClientRect();
+        return { left: box.left, centre: box.left + box.width / 2 };
+      });
+      x = clientX;
+      last = performance.now();
+      mask.classList.add("is-lit");
+      frame = window.requestAnimationFrame(draw);
+    },
+    leave() { strengthTarget = 0; },
+    stop: clear,
+  };
+}
 
 // `cover` is the panel that slides up to reveal the footer. It defaults to Henry's
 // contact section; StoreCraft passes its own inquiry form instead.
@@ -514,6 +616,31 @@ export function EndingSequence({ brand = replicaContent, cover }) {
       }, { threshold: [0, .3] })
       : null;
     markObserver?.observe(mask);
+    // Under a mouse, HENRY swells gently around the cursor and a warm light follows it.
+    const letters = [...ending.querySelectorAll(".replica-footer__wordmark [data-letter]")];
+    const hover = createWordmarkHover(mask, letters);
+    let replay = null;
+    const followCursor = (event) => {
+      // Scrolling can move HENRY under a cursor that is still; only a real movement counts.
+      if (event.pointerType === "touch" || replay || !motionQuery.matches || !(event.movementX || event.movementY)) return;
+      hover.moveTo(event.clientX);
+    };
+    // A click or a tap plays its exit and entrance, once it has fully arrived, one at a time.
+    const replayWordmark = () => {
+      if (!motionQuery.matches || !floorReached || replay || wordmarkMotion?.isActive()) return;
+      hover.leave();
+      if (isScrollLinked()) {
+        const run = replayLetters(letters);
+        replay = run;
+        run.finished.then(() => { if (replay === run) replay = null; });
+        return;
+      }
+      lowerWordmark();
+      wordmarkMotion.eventCallback("onComplete", raiseWordmark);
+    };
+    mask?.addEventListener("pointermove", followCursor, { passive: true });
+    mask?.addEventListener("pointerleave", hover.leave);
+    mask?.addEventListener("click", replayWordmark);
     const onMotionChange = () => { applyMode(); if (lastEntry) sync(lastEntry); };
     motionQuery.addEventListener?.("change", onMotionChange);
     revealQuery.addEventListener?.("change", onMotionChange);
@@ -534,6 +661,11 @@ export function EndingSequence({ brand = replicaContent, cover }) {
     footerObserver?.observe(under);
     return () => {
       footerObserver?.disconnect();
+      mask?.removeEventListener("pointermove", followCursor);
+      mask?.removeEventListener("pointerleave", hover.leave);
+      mask?.removeEventListener("click", replayWordmark);
+      hover.stop();
+      replay?.cancel();
       ending.classList.remove("is-measured", "is-scroll-linked");
       floorObserver?.disconnect();
       markObserver?.disconnect();

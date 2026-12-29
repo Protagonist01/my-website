@@ -4,7 +4,8 @@
 // - The nav pill names the section (or case study chapter) being read.
 // - Clicking a Featured Projects cover lets it grow into the case page (View Transitions).
 // - Case study headings rise into place once.
-// - Typing "henry" makes the wordmarks wave; the footer wordmark leans toward the cursor.
+// - Typing "henry" makes the wordmarks wave. (The footer one also has its own hover: see
+//   createWordmarkHover in SiteChrome.jsx.)
 // - "?" opens keyboard shortcuts.
 // - A note in the console, a tab title for when the visitor looks away.
 // - Weighted wheel scrolling on mouse and trackpad devices.
@@ -127,7 +128,7 @@ function initHeadingRise() {
   }).observe(document.body, { childList: true, subtree: true });
 }
 
-// ---------------------------------------------------------------- "henry" wave, wordmark lean
+// ---------------------------------------------------------------- "henry" wave
 
 function wave() {
   document.querySelectorAll("[data-wave]").forEach((element) => {
@@ -135,29 +136,6 @@ function wave() {
     void element.offsetWidth;
     element.classList.add("is-waving");
     window.setTimeout(() => element.classList.remove("is-waving"), 1400);
-  });
-}
-
-function initWordmarkLean() {
-  if (reducedMotion() || !window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) return;
-  let frame = 0;
-  document.addEventListener("pointermove", (event) => {
-    const mark = event.target.closest?.(".replica-footer__wordmark");
-    if (!mark) return;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      mark.querySelectorAll("[data-letter]").forEach((letter) => {
-        const box = letter.getBoundingClientRect();
-        const reach = Math.max(1, box.width * 1.4);
-        const pull = Math.max(0, 1 - Math.abs(event.clientX - (box.left + box.width / 2)) / reach);
-        letter.style.setProperty("--lean", pull.toFixed(3));
-      });
-    });
-  }, { passive: true });
-  document.addEventListener("pointerout", (event) => {
-    const mark = event.target.closest?.(".replica-footer__wordmark");
-    if (mark && !mark.contains(event.relatedTarget)) mark.querySelectorAll("[data-letter]").forEach((letter) => letter.style.setProperty("--lean", "0"));
   });
 }
 
@@ -276,7 +254,6 @@ export function initialiseDelight() {
   run(initConsoleNote);
   run(initTabTitle);
   run(initShortcuts);
-  run(initWordmarkLean);
   run(initCoverTransition);
   run(initHeadingRise);
   run(initSectionLabels);

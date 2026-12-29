@@ -105,7 +105,7 @@ function Cover({ project }) {
   return (
     <figure className="v2-cs__cover" style={project.coverBackground ? { "--cs-cover-bg": project.coverBackground } : undefined}>
       {project.coverVideo
-        ? <CoverVideo src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} />
+        ? <CoverVideo src={project.coverVideo} start={project.coverStart} poster={project.coverImage} label={project.imageAlt} />
         : <img src={project.coverImage} alt={project.imageAlt || ""} decoding="async" fetchPriority="high" />}
     </figure>
   );

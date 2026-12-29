@@ -190,35 +190,38 @@ button, a { color: inherit; }
 
 /* Work page: reversible specialisations sequence */
 .v2-works-scroll {
-  --works-pad: clamp(3.25rem, 6.667vw, 8rem);
+  --works-pad: var(--page-inset);
   --works-gap: clamp(2rem, 2.604vw, 3.125rem);
-  --works-stage-height: min(36.5rem, calc(100svh - 11.25rem));
-  --works-item-height: 24.5rem;
+  --works-stage-height: min(42rem, calc(100svh - 11.25rem));
+  --works-item-height: 30rem;
   --works-number-height: 5rem;
   --works-reveal-edge: 94%;
   position: relative;
   height: calc(100svh + ((var(--works-count) - 1) * 100svh));
   background: var(--paper-bright);
 }
-.v2-works-stage { position: sticky; top: 10rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(30rem, 1fr); gap: var(--works-gap); height: var(--works-stage-height); padding: 0 var(--works-pad); overflow: hidden; }
-.v2-works-media { position: relative; min-width: 0; height: auto; aspect-ratio: 16 / 9; align-self: center; overflow: hidden; border-radius: .7rem; background: #f6f3eb; isolation: isolate; }
+/* The heading runs across the top, on the same left edge as every other section heading, and the
+   cover and the project copy start level with each other beneath it. */
+.v2-works-stage { position: sticky; top: 10rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(30rem, 1fr); grid-template-rows: var(--works-number-height) minmax(0, 1fr); gap: var(--works-gap); height: var(--works-stage-height); padding: 0 var(--works-pad); overflow: hidden; }
+.v2-works-media { position: relative; min-width: 0; width: 100%; height: auto; max-height: 100%; aspect-ratio: 16 / 9; align-self: start; overflow: hidden; border-radius: .7rem; background: #f6f3eb; isolation: isolate; }
 .v2-works-image-layer { position: absolute; inset: 0; display: block; }
 /* Reveal window for covers after the first: it and its layer counter-translate (V2App.jsx). */
 .v2-works-image-window { position: absolute; inset: 0; overflow: hidden; background: inherit; will-change: transform; }
 .v2-works-image-window > .v2-works-image-layer { will-change: transform; }
 .v2-works-image-layer > img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .v2-works-panel { min-width: 0; height: 100%; overflow: hidden; }
-/* The header row is a fixed height, so a wrapped heading ran through its rule between ~1000px
-   and ~1400px. Scale the heading to its column (it needs ~7.1x its size) and keep it on one line. */
-.v2-works-panel__header { container-type: inline-size; --works-heading-size: min(var(--section-heading-size), calc((100cqi - var(--works-number-height)) / 7.1)); }
-.v2-works-panel__header h2 { white-space: nowrap; }.v2-works-panel__header { display: grid; grid-template-columns: 1fr var(--works-number-height); align-items: start; height: var(--works-number-height); border-bottom: 1px solid rgba(10, 10, 9, .48); }
-.v2-works-panel__header h2 { margin: 0; padding-top: .05rem; font-size: var(--works-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
-.v2-works-panel__number { height: var(--works-number-height); overflow: hidden; }
-.v2-works-panel__number [data-work-number-rail] { position: relative; height: 100%; }
-.v2-works-panel__number span { position: absolute; inset: 0; display: grid; height: var(--works-number-height); opacity: 0; font-size: 3.6rem; font-weight: 620; line-height: 1; transform: translateY(.5rem); place-items: start center; }
-.v2-works-panel__number span:first-child { opacity: 1; transform: none; }
-.v2-works-panel__viewport { height: calc(100% - var(--works-number-height)); overflow: hidden; }
-.v2-works-panel__track { padding-top: 3.6rem; will-change: transform; }
+/* The header row is a fixed height, so the heading stays on one line: on narrow screens it scales
+   to the width left beside the number (it needs ~7.1x its size). */
+.v2-works-header { grid-column: 1 / -1; container-type: inline-size; --works-heading-size: min(var(--section-heading-size), calc((100cqi - var(--works-number-height)) / 7.1)); }
+.v2-works-header h2 { white-space: nowrap; }
+.v2-works-header { display: grid; grid-template-columns: 1fr var(--works-number-height); align-items: start; height: var(--works-number-height); border-bottom: 1px solid rgba(10, 10, 9, .48); }
+.v2-works-header h2 { margin: 0; padding-top: .05rem; font-size: var(--works-heading-size); font-weight: var(--section-heading-weight); line-height: var(--section-heading-line-height); letter-spacing: var(--section-heading-letter-spacing); }
+.v2-works-header__number { height: var(--works-number-height); overflow: hidden; }
+.v2-works-header__number [data-work-number-rail] { position: relative; height: 100%; }
+.v2-works-header__number span { position: absolute; inset: 0; display: grid; height: var(--works-number-height); opacity: 0; font-size: 3.6rem; font-weight: 620; line-height: 1; transform: translateY(.5rem); place-items: start end; }
+.v2-works-header__number span:first-child { opacity: 1; transform: none; }
+.v2-works-panel__viewport { height: 100%; overflow: hidden; }
+.v2-works-panel__track { will-change: transform; }
 .v2-works-entry { height: var(--works-item-height); padding-right: .15rem; opacity: .07; }
 .v2-works-entry:first-child { opacity: 1; }
 .v2-works-entry > span { display: block; margin-bottom: .8rem; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; }
@@ -591,19 +594,17 @@ button, a { color: inherit; }
 
 @media (max-width: 900px) {
   .v2-works-scroll {
-    --works-pad: var(--gutter);
     --works-gap: .9rem;
     --works-stage-height: calc(100svh - 7.5rem);
     --works-item-height: 18.75rem;
     --works-number-height: 3.6rem;
     --works-reveal-edge: 90%;
   }
-  .v2-works-stage { top: 8.5rem; grid-template-columns: 1fr; grid-template-rows: minmax(12.5rem, 34%) minmax(0, 66%); }
+  .v2-works-stage { top: 8.5rem; grid-template-columns: 1fr; grid-template-rows: var(--works-number-height) minmax(12.5rem, 34%) minmax(0, 1fr); }
   .v2-works-media { height: 100%; border-radius: .5rem; }
   .v2-works-panel { height: 100%; }
-  .v2-works-panel__header h2 { padding-top: .1rem; font-size: var(--works-heading-size); }
-  .v2-works-panel__number span { font-size: 2.6rem; }
-  .v2-works-panel__track { padding-top: 1.4rem; }
+  .v2-works-header h2 { padding-top: .1rem; font-size: var(--works-heading-size); }
+  .v2-works-header__number span { font-size: 2.6rem; }
   .v2-works-entry > span { margin-bottom: .45rem; font-size: .55rem; }
   .v2-works-entry h3 { margin-bottom: .6rem; font-size: clamp(2.75rem, 12vw, 3.75rem); }
   .v2-works-entry p { font-size: .94rem; line-height: 1.42; }
@@ -718,27 +719,25 @@ button, a { color: inherit; }
 @media (max-width: 700px) {
   /* Keep the desktop project choreography on mobile in a compact, stacked stage. */
   .v2-works-scroll {
-    --works-pad: var(--gutter);
     --works-gap: 1rem;
     --works-stage-height: calc(100svh - 8rem);
     --works-mobile-media-height: clamp(11rem, 28svh, 14rem);
     --works-number-height: 3.5rem;
-    --works-item-height: calc(var(--works-stage-height) - var(--works-mobile-media-height) - var(--works-gap) - var(--works-number-height) - 1.1rem);
+    --works-item-height: calc(var(--works-stage-height) - var(--works-mobile-media-height) - (2 * var(--works-gap)) - var(--works-number-height));
     display: block;
     height: calc(100svh + ((var(--works-count) - 1) * 68svh));
   }
   .v2-works-stage {
     top: 7.25rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--works-mobile-media-height) minmax(0, 1fr);
+    grid-template-rows: var(--works-number-height) var(--works-mobile-media-height) minmax(0, 1fr);
     height: var(--works-stage-height);
     padding: 0 var(--works-pad);
   }
   .v2-works-media { width: 100%; height: 100%; aspect-ratio: auto; }
   .v2-works-panel { height: 100%; }
-  .v2-works-panel__header h2 { padding-top: .25rem; font-size: var(--works-heading-size); }
-  .v2-works-panel__number span { font-size: 2.65rem; }
-  .v2-works-panel__track { padding-top: 1.1rem; }
+  .v2-works-header h2 { padding-top: .25rem; font-size: var(--works-heading-size); }
+  .v2-works-header__number span { font-size: 2.65rem; }
   .v2-works-entry { padding-right: 0; }
   .v2-works-entry > span { margin-bottom: .45rem; font-size: .56rem; }
   .v2-works-entry h3 { margin-bottom: .55rem; font-size: clamp(2.25rem, 10.5vw, 3rem); }
@@ -842,7 +841,7 @@ button, a { color: inherit; }
 /* CoverVideo: the still picture sizes the box, and the video lies over it once it is playing. */
 .hf-cover { position: relative; display: block; }
 .v2-project-cover.hf-cover > img { display: block; width: 100%; height: 100%; object-fit: var(--cover-fit, cover); object-position: var(--cover-position, center); }
-.hf-cover > .hf-cover__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; object-fit: inherit; opacity: 0; }
+.hf-cover > .hf-cover__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; object-fit: inherit; opacity: 0; transition: opacity .16s linear; }
 .v2-project-cover.hf-cover > .hf-cover__video { object-fit: var(--cover-fit, cover); object-position: var(--cover-position, center); }
 .v2-cs__cover .hf-cover > .hf-cover__video { height: 100%; max-height: none; object-fit: contain; }
 .hf-cover > .hf-cover__video.is-showing { opacity: 1; }
@@ -1080,10 +1079,6 @@ button, a { color: inherit; }
 [data-wave].is-waving > span { animation: hf-wave .9s cubic-bezier(.22, .8, .24, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @keyframes hf-wave { 35% { transform: translateY(-.28em) rotate(-5deg); } 70% { transform: translateY(.04em); } }
 
-/* Footer wordmark leans toward the cursor (delight.js sets --lean from 0 to 1). */
-.replica-footer__wordmark [data-letter] { transform: translateY(calc(var(--lean, 0) * -.06em)); color: color-mix(in srgb, currentColor calc(100% - var(--lean, 0) * 100%), #d2b45f); transition: transform .45s cubic-bezier(.22, .8, .24, 1), color .45s ease; }
-.replica-footer__wordmark .is-waving [data-letter], .replica-footer__wordmark-text.is-waving > [data-letter] { transition: none; }
-
 /* Case study headings rise into place once. */
 .has-rise .v2-cs__title:not(.is-risen), .has-rise .v2-cs__chapter-question:not(.is-risen) { opacity: 0; transform: translateY(.45em); }
 .has-rise .v2-cs__title, .has-rise .v2-cs__chapter-question { transition: opacity .8s ease, transform .9s cubic-bezier(.22, .8, .24, 1); }
@@ -1121,6 +1116,6 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Featured Projects heading: no rule underneath. It carries the same gold full stop as
    "Let's talk.", which ties the two headings together without a line or a box. */
-.v2-works-panel__header { border-bottom: 0; }
+.v2-works-header { border-bottom: 0; }
 .v2-heading-dot { display: inline-block; color: #c9a74c; transition: transform .5s cubic-bezier(.22, .8, .24, 1); }
-.v2-works-panel__header h2:hover .v2-heading-dot { transform: translateY(-.14em) scale(1.12); }
+.v2-works-header h2:hover .v2-heading-dot { transform: translateY(-.14em) scale(1.12); }

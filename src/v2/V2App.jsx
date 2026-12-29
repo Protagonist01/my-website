@@ -228,7 +228,7 @@ function ProjectMedia({ project, compact = false, artifact = false, loading = "l
   const coverStyle = { backgroundColor: project.coverBackground, "--cover-position": project.coverPosition, "--cover-fit": project.coverFit };
   // A cover video plays muted and looped in the card; the cover image is its poster.
   if (project.coverVideo && (compact || project.coverInHero)) {
-    return <CoverVideo className="v2-project-cover" src={project.coverVideo} poster={project.coverImage} label={project.imageAlt} loading={loading} style={coverStyle} />;
+    return <CoverVideo className="v2-project-cover" src={project.coverVideo} start={project.coverStart} poster={project.coverImage} label={project.imageAlt} loading={loading} style={coverStyle} />;
   }
   if (project.coverImage && (compact || project.coverInHero)) {
     return <img className="v2-project-cover" src={project.coverImage} alt={project.imageAlt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} style={coverStyle} />;
@@ -288,14 +288,14 @@ function WorkSpecialisations({ items = projects }) {
     <section className="v2-home-works" aria-label="Featured Projects" id="work" data-section-static>
       <section ref={sectionRef} className="v2-works-scroll" id="featured-work" data-work-specialisations style={{ "--works-count": items.length }}>
         <div className="v2-works-stage">
+          <header className="v2-works-header">
+            <h2>Featured Projects<span className="v2-heading-dot" aria-hidden="true">.</span></h2>
+            <div className="v2-works-header__number" aria-hidden="true"><div data-work-number-rail>{items.map((project) => <span key={project.id}>{project.index.replace(/^0/, "")}</span>)}</div></div>
+          </header>
           <div className="v2-works-media">
             {items.map((project, index) => <WorkImageLayer project={project} index={index} key={project.id} />)}
           </div>
           <div className="v2-works-panel">
-            <header className="v2-works-panel__header">
-              <h2>Featured Projects<span className="v2-heading-dot" aria-hidden="true">.</span></h2>
-              <div className="v2-works-panel__number" aria-hidden="true"><div data-work-number-rail>{items.map((project) => <span key={project.id}>{project.index.replace(/^0/, "")}</span>)}</div></div>
-            </header>
             <div className="v2-works-panel__viewport">
               <div className="v2-works-panel__track" data-work-copy-track>
                 {items.map((project, index) => (

@@ -100,6 +100,7 @@ export const projects = [
     image: raaArchitectureImage,
     coverImage: raaDashboardCoverImage,
     coverVideo: raaDashboardCoverVideo,
+    coverStart: 0.8,
     coverBackground: "#f9402f",
     imageAlt: "Poster illustration: hands type the question What sold most? on a blue typewriter, and a bar chart rises out of the paper",
     href: paths.retrievalAnalytics,
@@ -240,6 +241,7 @@ export const projects = [
     image: aboutFaceImage,
     coverImage: aboutFaceCoverImage,
     coverVideo: aboutFaceCoverVideo,
+    coverStart: 0.65,
     coverBackground: "#ea6f82",
     coverInHero: true,
     imageAlt: "Poster illustration: a cabinet of small drawers, each labelled with a colour, where one open drawer raises a blue lipstick with the message We found your shade!",
@@ -304,6 +306,7 @@ export const projects = [
     image: codeReviewAgentCoverImage,
     coverImage: codeReviewAgentCoverImage,
     coverVideo: codeReviewAgentCoverVideo,
+    coverStart: 0.7,
     coverBackground: "#610e28",
     coverInHero: true,
     imageAlt: "Poster illustration: a window blind whose slats are lines of code, one slat lifted to show a beetle hiding behind it, with a blue warning tag clipped to that line",
@@ -607,6 +610,7 @@ const syncedCaseOverrides = {
     // Animated poster cover (docs/project-cover-mockups.md).
     coverImage: olistSupportCoverImage,
     coverVideo: olistSupportCoverVideo,
+    coverStart: 0.5,
     imageAlt: "Poster illustration: a phone built like a safe shows a question about a parcel, and two people each turn a key before the refund slides out",
     coverBackground: "#fdc81c",
     systemDesign: [
@@ -632,6 +636,7 @@ const syncedCaseOverrides = {
     // Animated poster cover (docs/project-cover-mockups.md).
     coverImage: revenueIntegrityCoverImage,
     coverVideo: revenueIntegrityCoverVideo,
+    coverStart: 0.7,
     imageAlt: "Poster illustration: a robot hand holds an X-ray lens over an invoice and finds hidden coins, while a person points at them",
     coverBackground: "#74d191",
     // Reader-first framing for the case page: a hook, the 20-second summary, and one
@@ -669,6 +674,7 @@ const syncedCaseOverrides = {
     demoVideoUrl: "/v2/work/beautiful-md/#demo",
     coverImage: beautifulMdCoverImage,
     coverVideo: beautifulMdCoverVideo,
+    coverStart: 0.3,
     imageAlt: "Poster illustration: a blue iron presses a crumpled page of handwritten Markdown into a clean report with headings and charts",
     coverBackground: "#9e80d8",
     gallery: [demoVideo("beautiful-md", "Beautiful MD",
@@ -695,6 +701,7 @@ export const projectNotes = [
     image: portfolioImage,
     coverImage: portfolioWebsiteCoverImage,
     coverVideo: portfolioWebsiteCoverVideo,
+    coverStart: 0.5,
     coverBackground: "#141414",
     coverInHero: true,
     imageAlt: "Poster illustration: a browser window built as a doll's house, with a project in each of its four lit rooms",
@@ -725,6 +732,7 @@ export const archiveProjects = [
     image: fruitQualityImage,
     coverImage: fruitQualityCoverImage,
     coverVideo: fruitQualityCoverVideo,
+    coverStart: 0.6,
     coverBackground: "#da205a",
     imageAlt: "Poster illustration: a feijoa sits in a photo booth, and its photo strip shows the same fruit from fresh and green to brown and wrinkled",
     href: paths.fruitQuality,
