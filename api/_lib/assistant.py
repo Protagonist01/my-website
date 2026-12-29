@@ -37,7 +37,9 @@ FOUNDATIONAL_GROUNDED_HEADINGS = {
 # tail. These go in first. StoreCraft adds the two sections whose absence would let the
 # assistant turn an engagement description into a claimed client result.
 PRIORITY_GROUNDED_HEADINGS = {
-    "henry": FOUNDATIONAL_GROUNDED_HEADINGS,
+    # Employment is always present: "who has he worked for?" shares almost no words with the
+    # section that answers it, and without it the model reports that no jobs are listed.
+    "henry": FOUNDATIONAL_GROUNDED_HEADINGS | {"Professional Experience"},
     "storecraft": FOUNDATIONAL_GROUNDED_HEADINGS | {
         "What StoreCraft Is",
         "Commerce Proof and Evidence Labels",
@@ -110,6 +112,41 @@ def _split_knowledge(content: str) -> list[dict[str, str]]:
             "content": section,
         })
     return result
+
+
+# One long section must not spend the whole character budget and push the others out.
+FOCUS_LIMIT = 9_000
+
+
+def _focus_section(section: dict[str, Any], tokens: list[str], limit: int = FOCUS_LIMIT) -> dict[str, Any]:
+    """Keep the parts of an oversized section that match the query, and name the rest.
+
+    Parts are split on ### headings. The strongest matches are kept whole, in their original
+    order, so a project near the end of the file is as reachable as the first one.
+    """
+    content = section["content"]
+    if len(content) <= limit:
+        return section
+    intro, *parts = re.split(r"(?=^###\s)", content, flags=re.MULTILINE)
+    if not parts:
+        return section
+
+    names = [part.splitlines()[0].lstrip("# ").strip() for part in parts]
+
+    def score(index: int) -> int:
+        body = parts[index].lower()
+        return sum((8 if token in names[index].lower() else 0) + min(body.count(token), 6) for token in tokens)
+
+    note = "\n\nAlso in this section, not detailed here: {}."
+    remaining = limit - len(intro) - len(note) - sum(len(name) + 2 for name in names)
+    kept = set()
+    for index in sorted(range(len(parts)), key=lambda item: (-score(item), item)):
+        if len(parts[index]) <= remaining:
+            kept.add(index)
+            remaining -= len(parts[index])
+    text = (intro + "".join(parts[index] for index in sorted(kept))).rstrip()
+    omitted = [name for index, name in enumerate(names) if index not in kept]
+    return {**section, "content": text + (note.format("; ".join(omitted)) if omitted else "")}
 
 
 _KNOWLEDGE_CACHE: dict[str, list[dict[str, str]]] = {}
@@ -196,6 +233,7 @@ def _retrieve_knowledge(query: str, page: str, brand: str = DEFAULT_BRAND) -> di
     parts = []
     remaining = 18_000
     for section in unique.values():
+        section = _focus_section(section, tokens)
         separator_length = 2 if parts else 0
         if remaining <= separator_length:
             break
@@ -469,7 +507,7 @@ def _provider_list() -> list[dict[str, Any]]:
 
     providers = [
         {"name": "openai", "model": OPENAI_MODEL, "url": "https://api.openai.com/v1/responses", "key": os.environ.get("OPENAI_API_KEY"), "headers": {}},
-        {"name": "openrouter", "model": OPENROUTER_MODEL, "url": "https://openrouter.ai/api/v1/responses", "key": os.environ.get("OPENROUTER_API_KEY"), "headers": {"HTTP-Referer": os.environ.get("PUBLIC_SITE_URL", "https://henryfadeni.vercel.app/v2/"), "X-Title": "Henry Fadeni Portfolio Guide"}},
+        {"name": "openrouter", "model": OPENROUTER_MODEL, "url": "https://openrouter.ai/api/v1/responses", "key": os.environ.get("OPENROUTER_API_KEY"), "headers": {"HTTP-Referer": os.environ.get("PUBLIC_SITE_URL", "https://henryfadeni.com/v2/"), "X-Title": "Henry Fadeni Portfolio Guide"}},
     ]
     return [provider for provider in providers if provider["key"]]
 

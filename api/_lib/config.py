@@ -45,6 +45,9 @@ APPROVED_ROUTES = {
     "/v2/storecraft/inventory-intelligence/": "Inventory Intelligence",
     "/v2/storecraft/returns-automation/": "Returns Automation",
     "/v2/storecraft/custom-automation/": "Custom Automation",
+    "/v2/work/olist-support/": "Olist Support Agent",
+    "/v2/work/revenue-integrity/": "Revenue Integrity",
+    "/v2/work/beautiful-md/": "Beautiful MD",
     "/v2/work/clear-skin/": "Clear Skin Concierge",
     "/v2/work/retrieval-analytics/": "Retrieval-Augmented Analytics",
     "/v2/work/self-healing-monitor/": "Self-Healing Monitor",
@@ -55,6 +58,9 @@ APPROVED_ROUTES = {
     "/v2/work/portfolio-website/": "Portfolio Website build story",
     "/v2/work/archive/fruit-quality/": "Fruit Quality",
     "/v2/journal/": "Engineering Systems Design Journal",
+    "https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/olist-support": "Olist Support Agent repository",
+    "https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/revenue-integrity": "Revenue Integrity repository",
+    "https://github.com/Protagonist01/beautiful-md": "Beautiful MD repository",
     RAA_REPOSITORY_URL: "Retrieval-Augmented Analytics Dashboard repository",
     "https://github.com/Protagonist01/self-healing-monitor": "Self-Healing Monitor repository",
     "https://github.com/Protagonist01/aboutface-chatbot-demo": "AboutFace Chatbot repository",
@@ -64,6 +70,7 @@ APPROVED_ROUTES = {
     "https://github.com/Protagonist01/my-website": "Portfolio Website repository",
     # The only deployments a visitor can open. All run on a free tier, so the
     # assistant should offer them as demonstrations rather than production systems.
+    "https://beautiful-md.netlify.app/": "Beautiful MD live app",
     "https://aboutface-chatbot-demo.vercel.app/": "AboutFace Chatbot live demo",
     "https://snipurl-f23p.onrender.com/": "SnipURL live app",
     "https://realtime-chat-9kwe.onrender.com/": "Realtime Chat Service live app",

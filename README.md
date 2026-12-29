@@ -15,7 +15,7 @@
 A multi-page portfolio that explains AI and software projects through the problems they solve,
 the decisions behind them, how the systems work, the evidence available, and the limits of each approach.
 
-[Live Site](https://henryfadeni.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hfadeni@gmail.com)
+[Live Site](https://henryfadeni.com/) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hfadeni@gmail.com)
 
 </div>
 
@@ -45,6 +45,9 @@ See [the automation guide](docs/automation/README.md) for code organization, loc
 
 | Project | Category | Type | Route |
 |:--|:--|:--|:--|
+| **Olist Support Agent** | AI Engineering | Built support desk with fictional orders · [public code](https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/olist-support) | `/v2/work/olist-support/` |
+| **Revenue Integrity** | AI Engineering | Built invoice review workflow with fictional invoices · [public code](https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/revenue-integrity) | `/v2/work/revenue-integrity/` |
+| **Beautiful MD** | Full-Stack Product Engineering | Built Markdown workspace · [live app](https://beautiful-md.netlify.app/) · [public repo](https://github.com/Protagonist01/beautiful-md) | `/v2/work/beautiful-md/` |
 | **Retrieval-Augmented Analytics** | AI Engineering | Built text-to-SQL product · [public repo](https://github.com/Protagonist01/retrieval-augumented-analytics-dashboard) | `/v2/work/retrieval-analytics/` |
 | **AboutFace Chatbot** | AI Engineering | Public RAG cosmetics-support demo · [public repo](https://github.com/Protagonist01/aboutface-chatbot-demo) · [live demo](https://aboutface-chatbot-demo.vercel.app/) | `/v2/work/aboutface-chatbot/` |
 | **Self-Healing Monitor** | Automation | Controlled SRE-agent demonstration · [public repo](https://github.com/Protagonist01/self-healing-monitor) | `/v2/work/self-healing-monitor/` |
@@ -67,7 +70,9 @@ The existing projects link to public repositories. The six new automation demos 
 |:--|:--|:--|
 | **Portfolio Website** | Interaction design, frontend engineering, assistant grounding, QA | `/v2/work/portfolio-website/` |
 
-> The complete project index is available at **`/v2/work/`**.
+> The complete project list is on the home page at **`/#work`**.
+
+After adding a cover, run `python scripts/generate_og_images.py` to create its link-preview image. Canonical URLs, preview tags, `sitemap.xml` and `robots.txt` are written at build time by `scripts/page-meta.js`.
 
 ---
 
@@ -113,7 +118,7 @@ Visitor → React chat panel → POST /api/chat → Python retrieval and safety 
 
 #### Chatbot evaluations
 
-The versioned evaluation set at [`portfolio_chat_v1.json`](evals/portfolio_chat_v1.json) checks representative portfolio questions and actions. It covers grounded facts, retrieval relevance, unsupported pricing, assistant disclosure, prompt injection, evidence labels, booking, inquiry, and approved navigation.
+The versioned evaluation set at [`portfolio_chat_v2.json`](evals/portfolio_chat_v2.json) checks representative portfolio questions and actions. It covers grounded facts, retrieval relevance, unsupported pricing, assistant disclosure, prompt injection, evidence labels, booking, inquiry, and approved navigation.
 
 ```bash
 # Free local/CI gate: retrieval, deterministic actions, schema, and evaluator tests
@@ -254,7 +259,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 # Optional overrides
 OPENAI_MODEL=gpt-5.4-mini
 OPENROUTER_MODEL=openai/gpt-5.4-mini
-PUBLIC_SITE_URL=https://henryfadeni.vercel.app
+PUBLIC_SITE_URL=https://henryfadeni.com
 
 # Optional evaluation cost rates per 1M tokens
 EVAL_INPUT_COST_PER_MILLION=

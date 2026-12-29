@@ -88,6 +88,28 @@ class AssistantTests(unittest.TestCase):
         self.assertLessEqual(len(retrieved["content"]), 18_000)
         self.assertIn("Source and Truth Policy", retrieved["content"])
 
+    def test_work_history_is_always_retrieved(self):
+        for question in (
+            "What paid work experience does Henry have, and which companies has he worked for?",
+            "Where has Henry worked?",
+            "What is his employment history?",
+            "Who has he worked with?",
+        ):
+            with self.subTest(question=question):
+                content = assistant._retrieve_knowledge(question, "/")["content"]
+                self.assertIn("Cedarstone Business Services", content)
+                self.assertIn("Meridian Knowledge", content)
+
+    def test_every_built_project_is_reachable(self):
+        section = next(s for s in assistant.knowledge_sections("henry") if s["heading"] == "Built Projects and Public Demos")
+        names = [line[4:].strip() for line in section["content"].splitlines() if line.startswith("### ")]
+        self.assertGreater(len(names), 8)
+        for name in names:
+            with self.subTest(project=name):
+                retrieved = assistant._retrieve_knowledge(f"Tell me about the {name} project", "/")
+                self.assertIn(f"### {name}", retrieved["content"])
+                self.assertLessEqual(len(retrieved["content"]), 18_000)
+
     def test_commerce_proof_retrieval_preserves_evidence_labels(self):
         retrieved = assistant._retrieve_knowledge(
             "What e-commerce proof does Henry have and is it a measured client result?",

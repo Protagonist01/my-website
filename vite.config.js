@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pageMeta } from "./scripts/page-meta.js";
 import { syncedProjects } from "./src/v2/synced-work/index.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
@@ -56,7 +57,7 @@ export default defineConfig(({ mode }) => {
     define: {
       __RESUME_AVAILABLE__: JSON.stringify(resumeAvailable),
     },
-    plugins: [react(), localApiRoutes()],
+    plugins: [react(), localApiRoutes(), pageMeta(__dirname)],
     build: {
       rollupOptions: {
         input: {

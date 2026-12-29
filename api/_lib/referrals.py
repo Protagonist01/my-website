@@ -374,7 +374,7 @@ def _dashboard(headers: dict[str, str], gateway: SupabaseGateway) -> dict[str, A
             continue
         currency = _clean(item.get("currency"), 12).upper() or "USD"
         commission_due_by_currency[currency] = commission_due_by_currency.get(currency, 0) + float(item.get("amount") or 0)
-    configured_url = os.environ.get("PUBLIC_SITE_URL", "https://henryfadeni.vercel.app").strip()
+    configured_url = os.environ.get("PUBLIC_SITE_URL", "https://henryfadeni.com").strip()
     parsed_url = urlsplit(configured_url)
     site_origin = f"{parsed_url.scheme}://{parsed_url.netloc}" if parsed_url.scheme and parsed_url.netloc else configured_url.rstrip("/")
     referral_link = f"{site_origin}/v2/storecraft/?ref={profile['referral_code']}" if approved else None

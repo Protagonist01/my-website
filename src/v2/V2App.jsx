@@ -382,9 +382,10 @@ export function V2App({ page }) {
   useAnimationVisibility(root, page, contentVersion);
   useInitialHashScroll(page, contentVersion);
   useEffect(() => {
-    // Supabase is only needed when a referral code is actually present, and the client
-    // itself is a lazy chunk, so it never joins this bundle's critical path.
-    void import("./referralClient.js").then((module) => module.captureReferralAttribution());
+    // Only a link carrying ?ref= has anything to capture.
+    if (new URLSearchParams(window.location.search).has("ref")) {
+      void import("./referralAttribution.js").then((module) => module.captureReferralAttribution());
+    }
   }, []);
   useEffect(() => {
     if (page === "contact") setContactOpen(true);

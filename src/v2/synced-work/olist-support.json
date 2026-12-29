@@ -20,6 +20,7 @@
   "status": "Sign-in-protected fictional-order demo",
   "liveUrl": "https://olist-portfolio-stage.livelysky-df793877.canadacentral.azurecontainerapps.io/",
   "liveLabel": "Open demo sign-in",
+  "repository": "https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/olist-support",
   "sourceNote": "Source reviewed from the project worktree.",
   "lead": "An order support desk that uses a model to propose a route and puts refund decisions behind policy, review and customer confirmation.",
   "challenge": "A support request can describe a delivery question, a damaged order, or a refund without using those labels. The desk needs to interpret the request while keeping authority to issue a refund separate.",

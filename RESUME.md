@@ -1,7 +1,7 @@
 # TAIWO HENRY FADENI
 **SOFTWARE & AI ENGINEER | SYSTEMS INTEGRATION | WORKFLOW AUTOMATION | RELIABILITY**
 Lagos, Nigeria (Remote / Relocation) | +234 706 616 1980 | [hfadeni@gmail.com](mailto:hfadeni@gmail.com)  
-[Portfolio](https://henryfadeni.vercel.app/) | [GitHub](https://github.com/Protagonist01) | [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/)
+[Portfolio](https://henryfadeni.com/) | [GitHub](https://github.com/Protagonist01) | [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/)
 
 ---
 
@@ -29,24 +29,24 @@ Software & AI Engineer with an Electrical & Electronics Engineering foundation a
 - Enforced tenant isolation with PostgreSQL RLS, server-side RBAC, OIDC/opaque sessions, CSRF protection, malware quarantine, and append-only audit trails.
 - Verified 92 automated tests (31 security); packaged API, UI, workers, identity, and private object storage with Docker, GitHub Actions, encrypted backup/restore, and a TLS-ready hosted-demo stack.
 
-### Retrieval-Augmented Analytics Workspace (Text-to-SQL) | [GitHub](https://github.com/Protagonist01/retrieval-augumented-analytics-dashboard) · [Case Study](https://henryfadeni.vercel.app/v2/work/retrieval-analytics/)
+### Retrieval-Augmented Analytics Workspace (Text-to-SQL) | [GitHub](https://github.com/Protagonist01/retrieval-augumented-analytics-dashboard) · [Case Study](https://henryfadeni.com/v2/work/retrieval-analytics/)
 *FastAPI · DuckDB · sqlglot · Redis · SSE* | **2026**
 - Natural-language analytics interface executing sandboxed, read-only analytical queries against DuckDB with streamed SSE explanations and dynamic charts.
 - Built a 2-stage AST validation pipeline using `sqlglot` (table/column verification, write-query rejection, and injection safeguards) with self-correction retry logic.
 - Automated an 80-pair Golden Set evaluation, achieving **96% SQL validity, 74% execution accuracy, 61% failure self-correction, and ~4.2s p95 latency**.
 
-### Self-Healing Microservices Monitor (Autonomous SRE Agent) | [GitHub](https://github.com/Protagonist01/self-healing-monitor) · [Case Study](https://henryfadeni.vercel.app/v2/work/self-healing-monitor/)
+### Self-Healing Microservices Monitor (Autonomous SRE Agent) | [GitHub](https://github.com/Protagonist01/self-healing-monitor) · [Case Study](https://henryfadeni.com/v2/work/self-healing-monitor/)
 *LangGraph · ChromaDB · Prometheus · Postgres · React* | **2026**
 - Incident-response agent integrating Prometheus Alertmanager webhooks, LangGraph multi-step diagnosis, and ChromaDB vector runbook retrieval.
 - Designed a 4-condition policy gate (confidence >= 0.75, allowlisted low-risk actions, impact checks, human approval routing) preventing destructive runaway executions with PostgreSQL audit trails.
 - Scored **100% action and policy correctness** across simulated failure scenarios with a live React operator dashboard.
 
-### Distributed Realtime Chat Backend | [GitHub](https://github.com/Protagonist01/realtime-chat) · [Case Study](https://henryfadeni.vercel.app/v2/work/realtime-chat/)
+### Distributed Realtime Chat Backend | [GitHub](https://github.com/Protagonist01/realtime-chat) · [Case Study](https://henryfadeni.com/v2/work/realtime-chat/)
 *FastAPI · WebSockets · Redis Pub/Sub · SQLite · Docker* | **2026**
 - Scaled multi-room WebSocket delivery across workers using reference-counted Redis Pub/Sub channels (one channel per active room).
 - Added JWT handshake authentication, Redis-hash presence with multi-device deduplication, and cursor-paginated history; verified multi-worker delivery and fault isolation with cross-process tests.
 
-### Autonomous Code Review Agent (GitHub App) | [GitHub](https://github.com/Protagonist01/code-review-agent) · [Case Study](https://henryfadeni.vercel.app/v2/work/code-review-agent/)
+### Autonomous Code Review Agent (GitHub App) | [GitHub](https://github.com/Protagonist01/code-review-agent) · [Case Study](https://henryfadeni.com/v2/work/code-review-agent/)
 *Python | FastAPI | LangGraph | Celery | Redis | Docker* | **2025**
 - Built an event-driven GitHub App that parses pull-request diffs, retrieves file context, and publishes line-level reviews and commit statuses.
 - Decoupled webhook intake from model inference with Celery, HMAC-SHA256 verification, and Redis sliding-window rate limiting.

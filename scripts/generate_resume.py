@@ -178,7 +178,7 @@ def generate_docx(output_path: Path):
     run_nl = p_contact.add_run("\n")
     run_nl.font.size = Pt(7.5)
     
-    add_hyperlink(p_contact, "https://henryfadeni.vercel.app/", "Portfolio", color="1769E8", font_size_pt=7.5)
+    add_hyperlink(p_contact, "https://henryfadeni.com/", "Portfolio", color="1769E8", font_size_pt=7.5)
     run_sep1 = p_contact.add_run("  |  ")
     run_sep1.font.size = Pt(7.5)
     run_sep1.font.color.rgb = RGBColor(0x17, 0x20, 0x33)
@@ -436,7 +436,7 @@ def generate_pdf(output_path: Path):
     contact_text = (
         "Lagos, Nigeria (Remote / Relocation) &nbsp;|&nbsp; +234 706 616 1980 &nbsp;|&nbsp; "
         '<a href="mailto:hfadeni@gmail.com" color="#1769E8">hfadeni@gmail.com</a><br/>'
-        '<a href="https://henryfadeni.vercel.app/" color="#1769E8">Portfolio</a> &nbsp;|&nbsp; '
+        '<a href="https://henryfadeni.com/" color="#1769E8">Portfolio</a> &nbsp;|&nbsp; '
         '<a href="https://github.com/Protagonist01" color="#1769E8">GitHub</a> &nbsp;|&nbsp; '
         '<a href="https://www.linkedin.com/in/henry-fadeni-ai-engineer/" color="#1769E8">LinkedIn</a>'
     )

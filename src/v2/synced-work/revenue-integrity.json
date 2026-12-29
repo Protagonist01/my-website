@@ -20,6 +20,7 @@
   "status": "Sign-in-protected fictional-invoice walkthrough",
   "liveUrl": "https://revenue-portfolio-recording.livelysky-df793877.canadacentral.azurecontainerapps.io/walkthrough",
   "liveLabel": "Open demo sign-in",
+  "repository": "https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/revenue-integrity",
   "sourceNote": "Source reviewed from the project worktree.",
   "lead": "Review the difference between an invoice and its agreement, approve the exact correction, and verify the resulting receipt.",
   "challenge": "A billed amount can differ from the agreement governing it. A correction needs the cited terms, the current invoice version, and a clear record of who approved it.",

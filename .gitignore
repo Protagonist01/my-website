@@ -31,6 +31,7 @@ edge-cdp-profile/
 !tests/**/*.py
 !scripts/run_chat_evals.py
 !scripts/generate_resume.py
+!scripts/generate_og_images.py
 __pycache__/
 *.py[cod]
 eval-results/

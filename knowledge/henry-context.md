@@ -484,6 +484,62 @@ Hobby project treatments:
 
 ## Built Projects and Public Demos
 
+### Olist Support Agent
+
+Status: Built product / sign-in-protected demo with fictional orders.  
+Year listed in resume: 2026.  
+Repository: https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/olist-support  
+Dedicated V2 case study, with a narrated demo video: /v2/work/olist-support/
+
+Summary:
+
+> A support desk that routes fictional order requests and gates simulated refunds with policy and review.
+
+- A Nemotron model proposes an intent route. It can suggest a refund but never authorises one.
+- A LangGraph workflow and application policy decide the next step from order and delivery facts scoped to the case.
+- Where required, a separate reviewer assesses the proposal, and the customer confirms the exact action and amount.
+- Idempotent PostgreSQL writes record one receipt per confirmed action.
+- Stack: Python, FastAPI, LangGraph, PostgreSQL, Nemotron, Azure Container Apps.
+
+Limits: orders are fictional and refund receipts are simulated, with no payment settlement. The hosted desk needs a private account, so send visitors to the case study and its video instead.
+
+### Revenue Integrity
+
+Status: Built product / sign-in-protected walkthrough with fictional invoices.  
+Year listed in resume: 2026.  
+Repository: https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/revenue-integrity  
+Dedicated V2 case study, with a narrated demo video: /v2/work/revenue-integrity/
+
+Summary:
+
+> An invoice review workflow that compares bills with cited agreement terms and records approved corrections.
+
+- The service validates the quoted terms and compares amounts with stored invoice facts using exact arithmetic.
+- A deterministic parser is paired with a bounded Nemotron assessment on the hosted demo.
+- A separate reviewer approves each correction, which is tied to its source clause, invoice version, and action.
+- A PostgreSQL ledger returns the original receipt when the same correction is delivered twice.
+- Stack: Python, FastAPI, PostgreSQL, JavaScript, Nemotron, Azure Container Apps.
+
+Limits: invoices are fictional. Performance on unseen customer agreements, missed discrepancies, and false alarms is not established. The hosted walkthrough needs a private account, so send visitors to the case study and its video instead.
+
+### Beautiful MD
+
+Status: Built product / live browser app.  
+Live app: https://beautiful-md.netlify.app/  
+Repository: https://github.com/Protagonist01/beautiful-md  
+Dedicated V2 case study, with a narrated demo video: /v2/work/beautiful-md/
+
+Summary:
+
+> A browser-based Markdown workspace for styling, checking, and exporting documents.
+
+- Parses, sanitizes, and typesets Markdown in the browser, and reports broken links, missing images, and invalid charts.
+- Keeps named documents and recoverable drafts in IndexedDB.
+- Exports styled PDF or PNG, browser-print PDF, editable Word, and a portable ZIP.
+- Stack: JavaScript, HTML/CSS, IndexedDB, Google Apps Script.
+
+Limits: the Google Workspace add-on was tested on a private installation. Public Marketplace availability is not claimed.
+
 ### Retrieval-Augmented Analytics Dashboard
 
 Status: Built product / public repository.  
@@ -813,6 +869,9 @@ Important qualifiers:
 
 The assistant may cite these original repositories because they match projects deliberately showcased in the resume, LinkedIn profile, or V2 portfolio:
 
+- https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/olist-support
+- https://github.com/Protagonist01/my-production-agentic-systems/tree/main/projects/revenue-integrity
+- https://github.com/Protagonist01/beautiful-md
 - https://github.com/Protagonist01/retrieval-augumented-analytics-dashboard
 - https://github.com/Protagonist01/code-review-agent
 - https://github.com/Protagonist01/feijoa-classification-and-weightloss-prediction
@@ -823,8 +882,9 @@ The assistant may cite these original repositories because they match projects d
 - https://github.com/Protagonist01/realtime-chat
 - https://github.com/Protagonist01/my-website
 
-Three of these also have a public deployment the assistant may link:
+Four of these also have a public deployment the assistant may link:
 
+- Beautiful MD: https://beautiful-md.netlify.app/
 - AboutFace Chatbot: https://aboutface-chatbot-demo.vercel.app/
 - SnipURL: https://snipurl-f23p.onrender.com/
 - Realtime Chat Service: https://realtime-chat-9kwe.onrender.com/
@@ -941,14 +1001,16 @@ Example:
 
 Display the homepage featured work in this order:
 
-1. Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
-2. AboutFace Chatbot: /v2/work/aboutface-chatbot/
-3. Self-Healing Monitor: /v2/work/self-healing-monitor/
-4. AI Code Review Agent: /v2/work/code-review-agent/
-5. SnipURL: /v2/work/url-shortener/
-6. Realtime Chat Service: /v2/work/realtime-chat/
+1. Olist Support Agent: /v2/work/olist-support/
+2. Revenue Integrity: /v2/work/revenue-integrity/
+3. Beautiful MD: /v2/work/beautiful-md/
+4. Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
+5. AboutFace Chatbot: /v2/work/aboutface-chatbot/
+6. Self-Healing Monitor: /v2/work/self-healing-monitor/
+7. SnipURL: /v2/work/url-shortener/
+8. Realtime Chat Service: /v2/work/realtime-chat/
 
-Entries 2, 5, and 6 carry a "Live" marker and an "Open live app" link next to the case-study link. The other three have no deployment to open. The homepage section that holds these six is titled by the projects themselves and carries no eyebrow label above it.
+Entries 3, 5, 7, and 8 have a live app anyone can open. Entries 1 and 2 have a hosted demo behind a private sign-in. Entries 4 and 6 have no deployment to open. The homepage section that holds these eight is titled by the projects themselves and carries no eyebrow label above it.
 
 ### Work Collection Structure
 
@@ -968,6 +1030,9 @@ not link anywhere. Never offer a /v2/services/ link; send service questions to
 
 ### Project Pages
 
+- Olist Support Agent: /v2/work/olist-support/
+- Revenue Integrity: /v2/work/revenue-integrity/
+- Beautiful MD: /v2/work/beautiful-md/
 - Retrieval-Augmented Analytics: /v2/work/retrieval-analytics/
 - AboutFace Chatbot: /v2/work/aboutface-chatbot/
 - Self-Healing Monitor: /v2/work/self-healing-monitor/
@@ -987,10 +1052,6 @@ not link anywhere. Never offer a /v2/services/ link; send service questions to
 - Returns Automation: /v2/storecraft/returns-automation/
 - Custom Automation: /v2/storecraft/custom-automation/
 
-### Demonstration Galleries
-
-- AI and automation gallery: /demo%20gallery/
-- E-commerce operations gallery: /ecommerce%20demo%20gallery/
 
 Only navigate to an approved route. For external links, use the exact approved GitHub, LinkedIn, Cal.com, email, or demo URL contained in this document.
 
