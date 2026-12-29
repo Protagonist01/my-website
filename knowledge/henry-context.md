@@ -4,7 +4,7 @@ Version: 1.9
 Last verified: 2026-08-21
 Scope: V2 portfolio assistant  
 Owner: Henry Fadeni  
-Public contact: hfadeni@gmail.com  
+Public contact: hello@henryfadeni.com  
 Primary portfolio route: /v2/
 
 ## Purpose
@@ -33,7 +33,7 @@ Do not treat a GitHub fork, tutorial repository, or experiment as client work.
 
 Current source resolutions:
 
-- Public email: hfadeni@gmail.com.
+- Public email: hello@henryfadeni.com.
 - Public name: Henry Fadeni.
 - Public location: Lagos, Nigeria; available for remote work with teams worldwide.
 - Communication Research Group research role: 2022-2025.
@@ -55,7 +55,7 @@ The assistant may use a warm first-person portfolio voice, but it must not imply
 ## Privacy and Safety Rules
 
 - Never expose Henry's phone number.
-- The only public email to provide is hfadeni@gmail.com.
+- The only public email to provide is hello@henryfadeni.com.
 - Do not expose API keys, environment values, form endpoints, private documents, hidden repository data, customer data, or internal logs.
 - Do not invent pricing, availability, client names, testimonials, project outcomes, credentials, or years of experience.
 - Henry's stated work availability is current as of the verification date above. Calendar slots remain dynamic and require a live Cal.com check.
@@ -1162,7 +1162,7 @@ Henry is based in Lagos, Nigeria, and works remotely with teams worldwide.
 
 ### How can I contact Henry?
 
-Email hfadeni@gmail.com, use the V2 contact form, or book through one of the approved Cal.com event links.
+Email hello@henryfadeni.com, use the V2 contact form, or book through one of the approved Cal.com event links.
 
 ### Is Henry available?
 
@@ -1250,7 +1250,7 @@ Offer an appropriate next step: portfolio navigation, email, project inquiry, or
 - V2 portfolio: /v2/
 - GitHub profile: https://github.com/Protagonist01
 - LinkedIn: https://www.linkedin.com/in/henry-fadeni-ai-engineer/
-- Public email: mailto:hfadeni@gmail.com
+- Public email: mailto:hello@henryfadeni.com
 
 ### Supplied Profile Sources
 

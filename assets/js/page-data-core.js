@@ -147,12 +147,12 @@ export const corePages = {
       title: "Start the thread.",
       copy: "Choose the channel that fits the shape of the conversation.",
       channels: [
-        { eyebrow: "Email", title: "hfadeni@gmail.com", href: "mailto:hfadeni@gmail.com", copy: "Best for project briefs, links, or a direct problem statement." },
+        { eyebrow: "Email", title: "hello@henryfadeni.com", href: "mailto:hello@henryfadeni.com", copy: "Best for project briefs, links, or a direct problem statement." },
         { eyebrow: "GitHub", title: "Protagonist01", href: "https://github.com/Protagonist01", copy: "Best for code, implementation context, and public project references." },
         { eyebrow: "LinkedIn", title: "Henry Fadeni", href: "https://www.linkedin.com/in/henry-fadeni-ai-engineer/", copy: "Best for professional context and collaboration intros." },
         { eyebrow: "Instagram", title: "@henry_fadeni", href: "https://www.instagram.com/henry_fadeni/", copy: "Best for a quick visual introduction or informal note." },
       ],
-      button: { label: "Draft inquiry", href: "mailto:hfadeni@gmail.com" },
+      button: { label: "Draft inquiry", href: "mailto:hello@henryfadeni.com" },
     },
     cta: {
       title: "Prefer to inspect the work first?",

@@ -901,7 +901,7 @@ export const evidence = [
 ];
 
 export const contactChannels = [
-  { label: "Email", value: "hfadeni@gmail.com", href: "mailto:hfadeni@gmail.com" },
+  { label: "Email", value: "hello@henryfadeni.com", href: "mailto:hello@henryfadeni.com" },
   { label: "LinkedIn", value: "Henry Fadeni", href: "https://www.linkedin.com/in/henry-fadeni-ai-engineer/" },
   { label: "GitHub", value: "Protagonist01", href: "https://github.com/Protagonist01" },
   { label: "Location", value: "Lagos / Remote", href: "https://www.timeanddate.com/time/zone/nigeria/lagos" },

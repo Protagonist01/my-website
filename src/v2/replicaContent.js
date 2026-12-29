@@ -37,7 +37,7 @@ export const replicaContent = {
   contact: {
     heading: "Let’s talk.",
     introduction: "Currently open to full time roles, contract opportunities, and selected freelance projects in AI and software engineering.",
-    email: "hfadeni@gmail.com",
+    email: "hello@henryfadeni.com",
     endpoint: "https://formspree.io/f/mqevwkpl",
   },
   socials: [
@@ -45,7 +45,7 @@ export const replicaContent = {
     { label: "GitHub", href: "https://github.com/Protagonist01", icon: "github", handle: "Protagonist01" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/henry-fadeni-ai-engineer/", icon: "linkedin", handle: "Henry Fadeni" },
     { label: "Instagram", href: "https://www.instagram.com/henry_fadeni/", icon: "instagram", handle: "@henry_fadeni" },
-    { label: "Gmail", href: "mailto:hfadeni@gmail.com", icon: "gmail" },
+    { label: "Email", href: "mailto:hello@henryfadeni.com", icon: "gmail" },
   ],
   footerStatement: ["AI &", "Software", "Engineering."],
 };

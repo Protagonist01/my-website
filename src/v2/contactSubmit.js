@@ -1,6 +1,6 @@
 // Referral attribution is only needed once a visitor submits a form, so it loads then.
 export const CONTACT_ENDPOINT = "https://formspree.io/f/mqevwkpl";
-export const CONTACT_EMAIL = "hfadeni@gmail.com";
+export const CONTACT_EMAIL = "hello@henryfadeni.com";
 
 export const CONTACT_ERROR_MESSAGE = `Your message could not be sent. Your details are still here — please try again, or email ${CONTACT_EMAIL}.`;
 

@@ -173,7 +173,7 @@ def generate_docx(output_path: Path):
     run_c.font.size = Pt(7.5)
     run_c.font.color.rgb = RGBColor(0x17, 0x20, 0x33)
     
-    add_hyperlink(p_contact, "mailto:hfadeni@gmail.com", "hfadeni@gmail.com", color="1769E8", font_size_pt=7.5)
+    add_hyperlink(p_contact, "mailto:hello@henryfadeni.com", "hello@henryfadeni.com", color="1769E8", font_size_pt=7.5)
     
     run_nl = p_contact.add_run("\n")
     run_nl.font.size = Pt(7.5)
@@ -435,7 +435,7 @@ def generate_pdf(output_path: Path):
     story.append(Paragraph("APPLIED AI &amp; SOFTWARE ENGINEER | LLM SYSTEMS | RAG &amp; AGENT WORKFLOWS | DISTRIBUTED BACKENDS", title_style))
     contact_text = (
         "Lagos, Nigeria (Remote / Relocation) &nbsp;|&nbsp; +234 706 616 1980 &nbsp;|&nbsp; "
-        '<a href="mailto:hfadeni@gmail.com" color="#1769E8">hfadeni@gmail.com</a><br/>'
+        '<a href="mailto:hello@henryfadeni.com" color="#1769E8">hello@henryfadeni.com</a><br/>'
         '<a href="https://henryfadeni.com/" color="#1769E8">Portfolio</a> &nbsp;|&nbsp; '
         '<a href="https://github.com/Protagonist01" color="#1769E8">GitHub</a> &nbsp;|&nbsp; '
         '<a href="https://www.linkedin.com/in/henry-fadeni-ai-engineer/" color="#1769E8">LinkedIn</a>'

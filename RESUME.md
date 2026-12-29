@@ -1,6 +1,6 @@
 # TAIWO HENRY FADENI
 **SOFTWARE & AI ENGINEER | SYSTEMS INTEGRATION | WORKFLOW AUTOMATION | RELIABILITY**
-Lagos, Nigeria (Remote / Relocation) | +234 706 616 1980 | [hfadeni@gmail.com](mailto:hfadeni@gmail.com)  
+Lagos, Nigeria (Remote / Relocation) | +234 706 616 1980 | [hello@henryfadeni.com](mailto:hello@henryfadeni.com)  
 [Portfolio](https://henryfadeni.com/) | [GitHub](https://github.com/Protagonist01) | [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/)
 
 ---

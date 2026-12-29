@@ -20,7 +20,7 @@ export const storecraftContent = {
     { label: "Henry's portfolio", href: "/", arrow: "↗" },
   ],
   footerStatement: ["Commerce", "systems", "by Henry."],
-  contact: { email: "hfadeni@gmail.com" },
+  contact: { email: "hello@henryfadeni.com" },
   // The ending section carries the anchor, not the inquiry form inside its sticky
   // cover: a measured offset to a child of a pinned element means nothing.
   endingId: "commerce-inquiry",

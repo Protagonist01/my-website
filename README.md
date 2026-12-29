@@ -15,7 +15,7 @@
 A multi-page portfolio that explains AI and software projects through the problems they solve,
 the decisions behind them, how the systems work, the evidence available, and the limits of each approach.
 
-[Live Site](https://henryfadeni.com/) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hfadeni@gmail.com)
+[Live Site](https://henryfadeni.com/) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hello@henryfadeni.com)
 
 </div>
 
@@ -355,6 +355,6 @@ No open-source license is currently declared. Unless a license is added, the rep
 
 **Henry Fadeni** · Software & AI Engineer · Lagos, Nigeria
 
-[GitHub](https://github.com/Protagonist01) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hfadeni@gmail.com)
+[GitHub](https://github.com/Protagonist01) · [LinkedIn](https://www.linkedin.com/in/henry-fadeni-ai-engineer/) · [Email](mailto:hello@henryfadeni.com)
 
 </div>
