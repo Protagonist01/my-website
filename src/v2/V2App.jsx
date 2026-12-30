@@ -13,9 +13,10 @@ import CoverVideo from "./CoverVideo.jsx";
 import AutomationShowcase from "../features/automation/AutomationShowcase.jsx";
 const AutomationWorkspace = lazy(() => import("../features/automation/AutomationWorkspace.jsx"));
 const ReplicaHome = lazy(() => import("./ReplicaHome.jsx"));
-const EcommerceLanding = lazy(() => import("./EcommerceLanding.jsx"));
-const CommerceInquiry = lazy(() => import("./EcommerceLanding.jsx").then((module) => ({ default: module.CommerceInquiry })));
-const OffersShowcase = lazy(() => import("./OffersShowcase.jsx"));
+// Left out of public builds while StoreCraft is offline; see vite.config.js.
+const EcommerceLanding = __STORECRAFT_PUBLIC__ ? lazy(() => import("./EcommerceLanding.jsx")) : null;
+const CommerceInquiry = __STORECRAFT_PUBLIC__ ? lazy(() => import("./EcommerceLanding.jsx").then((module) => ({ default: module.CommerceInquiry }))) : null;
+const OffersShowcase = __STORECRAFT_PUBLIC__ ? lazy(() => import("./OffersShowcase.jsx")) : null;
 const OfferCasePage = lazy(() => import("./CasePage.jsx").then((module) => ({ default: module.OfferCasePage })));
 const ProjectCasePage = lazy(() => import("./CasePage.jsx").then((module) => ({ default: module.ProjectCasePage })));
 const ReferralCampaign = lazy(() => import("./ReferralCampaign.jsx").then((module) => ({ default: module.ReferralCampaign })));
@@ -359,7 +360,7 @@ function ProjectNote({ project }) {
 
 function Renderer({ page }) {
   if (page.startsWith("demo-")) return <AutomationWorkspace key={page} workflowId={page.slice(5)} />;
-  if (page === "storecraft") return <EcommerceLanding offerRail={<OffersShowcase />} />;
+  if (__STORECRAFT_PUBLIC__ && page === "storecraft") return <EcommerceLanding offerRail={<OffersShowcase />} />;
   if (page === "referrals") return <ReferralCampaign />;
   if (page === "referral-dashboard") return <ReferralDashboard />;
   if (page === "contact") return <PageTitle kicker="Contact" title="Tell me what should change." />;
@@ -411,7 +412,7 @@ export function V2App({ page }) {
   const isCasePage = page.startsWith("case-") || page.startsWith("offer-") || page.startsWith("demo-");
   // StoreCraft is its own brand: its own nav wordmark, its own footer, and its own
   // inquiry form as the ending cover instead of Henry's "Let's talk." section.
-  const isStorecraft = page === "storecraft" || page.startsWith("offer-");
+  const isStorecraft = __STORECRAFT_PUBLIC__ && (page === "storecraft" || page.startsWith("offer-"));
   const brand = isStorecraft ? storecraftContent : replicaContent;
   return <div className={`v2-site${isCasePage ? " is-case-page" : ""}`} id="top" ref={root} onClick={handleRootClick}><FloatingNavigation brand={brand} /><main><Suspense fallback={<div className="v2-page-pending" aria-hidden="true" />}><ContentReady onReady={noteContentReady}><Renderer page={page} /></ContentReady></Suspense></main>{!isCasePage && <div className="replica-end"><EndingSequence brand={brand} cover={isStorecraft ? <Suspense fallback={null}><CommerceInquiry sectionId="" /></Suspense> : undefined} /></div>}<ContactOverlay open={contactOpen} onClose={() => setContactOpen(false)} initialProject={contactContext} /></div>;
 }

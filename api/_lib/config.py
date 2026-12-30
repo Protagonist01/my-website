@@ -96,9 +96,17 @@ STORECRAFT_ROUTE_KEYS = (
 )
 STORECRAFT_ROUTES = {route: APPROVED_ROUTES[route] for route in STORECRAFT_ROUTE_KEYS}
 
+# StoreCraft is not public. While this is off, its assistant does not answer and Henry's
+# neither links to its pages nor describes its offers. `npm run dev` turns it on.
+STORECRAFT_PUBLIC = os.environ.get("STORECRAFT_PUBLIC") == "1"
+HENRY_ROUTES = {
+    route: label for route, label in APPROVED_ROUTES.items()
+    if STORECRAFT_PUBLIC or not route.startswith("/v2/storecraft/")
+}
+
 DEFAULT_BRAND = "henry"
 BRANDS = {
-    "henry": {"knowledge": "henry-context.md", "routes": APPROVED_ROUTES},
+    "henry": {"knowledge": "henry-context.md", "routes": HENRY_ROUTES},
     "storecraft": {"knowledge": "storecraft-context.md", "routes": STORECRAFT_ROUTES},
 }
 

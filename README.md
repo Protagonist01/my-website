@@ -304,6 +304,11 @@ Run the navigation suite directly with `node --test tests/section-navigation.tes
 
 ## 🌐 Deployment
 
+StoreCraft (`v2/storecraft/`) is not public. It works in `npm run dev`, but builds leave its pages and
+assistant out and `vercel.json` sends its addresses to the home page. To launch it, set
+`STORECRAFT_PUBLIC=1` in Vercel, remove the `/v2/storecraft` redirects, and point `/v2/ecommerce` and
+`/v2/offers/*` back at it.
+
 Configured for **Vercel** out of the box.
 
 | Setting | Value |

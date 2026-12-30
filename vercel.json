@@ -31,14 +31,14 @@
     { "source": "/v2/work/archive/testimony-operations/", "destination": "/#work", "permanent": true },
     { "source": "/v2/proof", "destination": "/#work", "permanent": true },
     { "source": "/v2/proof/", "destination": "/#work", "permanent": true },
-    { "source": "/v2/ecommerce","destination": "/v2/storecraft", "permanent": true },
-    { "source": "/v2/offers/revenue-leak-audit", "destination": "/v2/storecraft/revenue-leak-audit", "permanent": true },
-    { "source": "/v2/offers/ai-support-concierge", "destination": "/v2/storecraft/ai-support-concierge", "permanent": true },
-    { "source": "/v2/offers/ai-ops-dashboard", "destination": "/v2/storecraft/ai-ops-dashboard", "permanent": true },
-    { "source": "/v2/offers/retention-automation", "destination": "/v2/storecraft/retention-automation", "permanent": true },
-    { "source": "/v2/offers/inventory-intelligence", "destination": "/v2/storecraft/inventory-intelligence", "permanent": true },
-    { "source": "/v2/offers/returns-automation", "destination": "/v2/storecraft/returns-automation", "permanent": true },
-    { "source": "/v2/offers/custom-automation", "destination": "/v2/storecraft/custom-automation", "permanent": true }
+    { "source": "/v2/storecraft", "destination": "/", "permanent": false },
+    { "source": "/v2/storecraft/", "destination": "/", "permanent": false },
+    { "source": "/v2/storecraft/:path*", "destination": "/", "permanent": false },
+    { "source": "/v2/storecraft/:path*/", "destination": "/", "permanent": false },
+    { "source": "/v2/ecommerce", "destination": "/", "permanent": false },
+    { "source": "/v2/ecommerce/", "destination": "/", "permanent": false },
+    { "source": "/v2/offers/:path*", "destination": "/", "permanent": false },
+    { "source": "/v2/offers/:path*/", "destination": "/", "permanent": false }
   ],
   "functions": {
     "api/chat.py": {

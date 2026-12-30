@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 
 from api._lib.config import (
     APPROVED_ROUTES,
+    STORECRAFT_PUBLIC,
     BRANDS,
     CAL_EVENT_SLUGS,
     DEFAULT_BRAND,
@@ -99,6 +100,20 @@ HEADING_BOOSTS = _compile_boosts({
 })
 
 
+def _without_storecraft(content: str) -> str:
+    """Drop StoreCraft's offers and page links from Henry's knowledge while it is not public."""
+    kept = []
+    for part in re.split(r"(?=^#{2,3}\s)", content, flags=re.MULTILINE):
+        if re.search(r"^Route: /v2/storecraft/", part, flags=re.MULTILINE):
+            continue
+        lines = [line for line in part.splitlines(keepends=True) if not re.search(r"/v2/storecraft/|Revenue Leak Audit", line)]
+        # A subsection whose only text was about an offer would leave a question with no answer.
+        if part.startswith("### ") and len(lines) < len(part.splitlines()) and not "".join(lines[1:]).strip():
+            continue
+        kept.append("".join(lines))
+    return "".join(kept)
+
+
 def _split_knowledge(content: str) -> list[dict[str, str]]:
     sections = re.split(r"(?=^##\s)", content, flags=re.MULTILINE)
     result = []
@@ -161,7 +176,10 @@ def knowledge_sections(brand: str = DEFAULT_BRAND) -> list[dict[str, str]]:
     brand = resolve_brand(brand)
     if brand not in _KNOWLEDGE_CACHE:
         path = KNOWLEDGE_DIR / BRANDS[brand]["knowledge"]
-        _KNOWLEDGE_CACHE[brand] = _split_knowledge(path.read_text(encoding="utf-8"))
+        content = path.read_text(encoding="utf-8")
+        if brand == DEFAULT_BRAND and not STORECRAFT_PUBLIC:
+            content = _without_storecraft(content)
+        _KNOWLEDGE_CACHE[brand] = _split_knowledge(content)
     return _KNOWLEDGE_CACHE[brand]
 
 RESPONSE_SCHEMA: dict[str, Any] = {

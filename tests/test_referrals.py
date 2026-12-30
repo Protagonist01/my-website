@@ -189,7 +189,7 @@ class ReferralApiTests(unittest.TestCase):
             headers={"authorization": "Bearer valid-token"},
         )
         self.assertEqual(status, 200)
-        self.assertEqual(payload["profile"]["referral_link"], "https://example.com/v2/storecraft/?ref=partner-person-a1b2c3")
+        self.assertEqual(payload["profile"]["referral_link"], "https://example.com/?ref=partner-person-a1b2c3")
         self.assertEqual(self.gateway.tables["referral_profiles"][0]["auth_user_id"], "auth-1")
         self.assertNotIn("details", payload["payout_method"])
 

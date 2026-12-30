@@ -191,7 +191,7 @@ const SOURCE_LABELS = {
   "Availability and Cal.com Booking": "Availability",
   "Project Inquiry Form": "Let’s talk",
   "Business Automation Demonstrations": "Automation demos",
-  "E-commerce Offers": "StoreCraft",
+  "E-commerce Offers": "E-commerce work",
   Services: "Capabilities",
   "Engagement Options": "Ways to work together",
   "What StoreCraft Is": "About StoreCraft",

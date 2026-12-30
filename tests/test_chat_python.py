@@ -224,9 +224,28 @@ class EndpointTests(unittest.TestCase):
 
         body = json.dumps({"message": "Which system should I start with?", "page": "/v2/storecraft/#systems"}).encode()
         with patch.object(chat, "answer_portfolio_question", side_effect=fake_answer):
-            status, _, _ = chat.handle_request("POST", body, {"x-forwarded-for": "test-brand-1"})
-        self.assertEqual(status, 200)
-        self.assertEqual(captured["brand"], "storecraft")
+            with patch.object(chat, "STORECRAFT_PUBLIC", True):
+                status, _, _ = chat.handle_request("POST", body, {"x-forwarded-for": "test-brand-1"})
+            self.assertEqual(status, 200)
+            self.assertEqual(captured["brand"], "storecraft")
+            # Offline, neither the route nor an explicit request reaches the StoreCraft assistant.
+            for extra in ({}, {"brand": "storecraft"}):
+                body = json.dumps({"message": "Hi", "page": "/v2/storecraft/", **extra}).encode()
+                with patch.object(chat, "STORECRAFT_PUBLIC", False):
+                    chat.handle_request("POST", body, {"x-forwarded-for": "test-brand-off"})
+                self.assertEqual(captured["brand"], assistant.DEFAULT_BRAND)
+
+    def test_henry_knowledge_and_routes_leave_storecraft_out_while_it_is_offline(self):
+        source = (Path(__file__).parents[1] / "knowledge" / "henry-context.md").read_text(encoding="utf-8")
+        filtered = assistant._without_storecraft(source)
+        for phrase in ("/v2/storecraft/", "Revenue Leak Audit", "leak scorecard", "### Inventory Intelligence"):
+            self.assertIn(phrase, source)
+            self.assertNotIn(phrase, filtered)
+        # The rest survives: the real commerce project, and the rule that shares a section with the links.
+        for phrase in ("Clear Skin is the direct commerce proof", "Only navigate to an approved route.", "## Technical Skills"):
+            self.assertIn(phrase, filtered)
+        if not assistant.STORECRAFT_PUBLIC:
+            self.assertFalse([route for route in assistant.BRANDS["henry"]["routes"] if "storecraft" in route])
 
     def test_endpoint_falls_back_when_the_requested_brand_is_unknown(self):
         captured = {}

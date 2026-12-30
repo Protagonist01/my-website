@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from api._lib.assistant import answer_portfolio_question  # noqa: E402
-from api._lib.config import BRANDS, brand_for_page  # noqa: E402
+from api._lib.config import BRANDS, DEFAULT_BRAND, STORECRAFT_PUBLIC, brand_for_page  # noqa: E402
 
 MAX_BODY_BYTES = 24 * 1024
 RATE_LIMIT: dict[str, list[float]] = {}
@@ -62,6 +62,8 @@ def handle_request(method: str, raw_body: bytes, headers: dict[str, str] | None 
     # stale cached bundle asking for a brand this deployment does not know still answers.
     requested_brand = body.get("brand")
     brand = requested_brand if isinstance(requested_brand, str) and requested_brand in BRANDS else brand_for_page(page)
+    if brand == "storecraft" and not STORECRAFT_PUBLIC:
+        brand = DEFAULT_BRAND
     raw_history = body.get("history", [])
     history = [
         item for item in raw_history
