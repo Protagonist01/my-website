@@ -340,13 +340,15 @@
   .replica-about__right { padding: 0; }
   .replica-about__right p { width: 100%; margin-bottom: 10px; font-size: 14px; line-height: 1.35; }
   .replica-about__right .site-quick-link { margin-top: 2px; }
-  .replica-statement-scene { height: 100svh; }
+  /* Only as tall as the words need, or a phone shows a blank screen before and after them. */
+  .replica-statement-scene { height: 64svh; }
+  .replica-statement { height: 100%; }
   .replica-statement { padding: 0 24px; }
-  .replica-statement p { width: 100%; font-size: 24px; line-height: 1.19; letter-spacing: -.025em; }
-  /* A third of a screen of hold, so the sheets stack while the section sits still in view. */
-  .replica-services { height: 132svh; }
-  .replica-services__sticky { align-items: start; }
-  .replica-services__inner { padding: 132px 0 16px; }
+  .replica-statement p { width: 100%; text-wrap: balance; font-size: 24px; line-height: 1.19; letter-spacing: -.025em; }
+  /* As tall as its content. Holding it for a full screen left half of that screen empty. */
+  .replica-services { height: auto; }
+  .replica-services__sticky { position: static; height: auto; overflow: visible; }
+  .replica-services__inner { padding: 72px 0 56px; }
   /* The heading has to out-space a row, not match one. Each article carries 12px of padding
      top and bottom, so at a 12px heading margin the air above the first capability was 24px
      and the air between two capabilities 25px — identical, which is why the heading read as
@@ -417,10 +419,9 @@
 
 @media (max-width: 700px) and (max-height: 700px) {
   .replica-intro__sticky { --mobile-portrait-top: 51.5%; --mobile-portrait-width: 132px; --mobile-portrait-height: 176px; --mobile-about-gap: 220px; }
-  .replica-hero__title { top: 15%; }
-  .replica-about { padding-top: 90px; }
+  .replica-hero__title { top: 24%; }
+  .replica-about { padding-top: 108px; }
   .replica-about h2 { font-size: 40px; }
-  .replica-services__inner { padding-top: 118px; }
   /* Same reasoning as the 36px above, scaled to this tier's 8px article padding, where the
      two gaps were 16px and 16px: 26px puts 34px above the list against 16px between rows. */
   .replica-services__inner > h2 { margin-bottom: 26px; font-size: var(--section-heading-size); }
@@ -443,7 +444,7 @@
 }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .replica-intro { margin-bottom: -28svh; }
+  .replica-intro { margin-bottom: -44svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,6 +566,8 @@
 
 @media (max-width: 700px) {
   .replica-stack__label { font-size: 20px; line-height: 1.02; }
+  /* Four marks fill one row instead of leaving the last one alone on a second. */
+  .replica-stack__logo-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ---------- Let's talk: the contact form as a short note with blanks to fill ---------- */
@@ -765,7 +768,7 @@
    Mouse and trackpad only. A touch browser's toolbar changes the height of the screen while the
    page scrolls, and no pin survives that: held from the bottom the footer split in two, and held
    from the top it floated a toolbar's height above the floor with a black strip under HENRY.
-   There the footer simply follows Let's talk in the page, so it can never come apart from it.
+   There the footer stays in the page and is shifted instead: see "the reveal on touch screens".
    REVEAL_QUERY in SiteChrome.jsx is this same condition. */
 @media (min-width: 701px) and (hover: none), (min-width: 701px) and (pointer: coarse) {
   .replica-ending__under { position: relative; bottom: auto; }
@@ -775,6 +778,20 @@
   .replica-ending.is-measured .replica-ending__sticky::after { display: block; flex: none; order: 3; height: var(--footer-h); content: ""; }
   .replica-ending.is-measured .replica-ending__under { position: sticky; inset: auto; top: calc(100svh - var(--footer-h) - 2px); order: 1; }
   .replica-ending.is-measured .replica-ending__cover { order: 2; margin-top: calc(-1 * var(--footer-h)); }
+}
+/* ---------- Ending: the reveal on touch screens ----------
+   Nothing is pinned. The footer keeps its natural place under Let's talk and is shifted up behind
+   it by its own height, and the shift runs out over the last --footer-h of the scroll. Moving down
+   exactly as fast as the page moves up, it looks still while Let's talk slides off it. The shift is
+   zero at the end of the page whatever the toolbar did on the way, so HENRY always lands on the
+   floor, and anything showing below a shifted footer is the wrapper's ink.
+   EndingSequence adds is-footer-lifted; without scroll timelines the footer just follows in the page. */
+@keyframes hf-ending-hold { from { translate: 0 calc(-1 * var(--footer-h, 0px)); } to { translate: 0 0; } }
+.replica-ending.is-measured.is-footer-lifted .replica-ending__sticky { background: var(--ink); }
+.replica-ending.is-measured.is-footer-lifted .replica-ending__under {
+  animation: hf-ending-hold linear both;
+  animation-timeline: scroll(root block);
+  animation-range: calc(100% - var(--footer-h, 0px)) 100%;
 }
 /* ---------- Ending: motion tied to the scroll ----------
    The reveal is the last --footer-h of the page's scroll: it starts as the bottom of Let's

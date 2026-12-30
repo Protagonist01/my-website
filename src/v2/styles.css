@@ -328,6 +328,13 @@ button, a { color: inherit; }
   .v2-work-link { display: inline-flex; align-items: center; }
   .v2-work-link::after { display: none; }
 }
+/* Four actions have to fit a phone without the last one being cut off. */
+@media (max-width: 430px) {
+  .v2-work-btn, .v2-work-link, .v2-work-btn--primary, .v2-work-btn--ghost { padding-inline: .7rem; }
+}
+@media (max-width: 370px) {
+  .v2-work-btn, .v2-work-link, .v2-work-btn--primary, .v2-work-btn--ghost { padding-inline: .55rem; font-size: 13px; }
+}
 
 .v2-product-orbit { position: relative; display: grid; width: 10rem; margin: 3rem auto; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; place-items: center; }
 .v2-product-orbit i { position: absolute; inset: 1rem; border: 1px dashed #d3ab64; border-radius: inherit; animation: v2-orbit 12s linear infinite; }

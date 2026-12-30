@@ -1,6 +1,8 @@
 const HOME_PROGRESS = Object.freeze({
-  about: { mobile: 1, desktop: .5 },
-  services: { mobile: 1, desktop: .32 },
+  // Where in the intro's scroll the copy is fully in and has not begun to leave.
+  about: { mobile: .64, desktop: .6 },
+  // null: go to the section's measured position, not to a scroll trigger inside it.
+  services: null,
   work: .06,
   offers: .08,
   stack: 0,
@@ -15,7 +17,7 @@ function normalizePath(pathname) {
 
 function homeProgress(id) {
   const configured = HOME_PROGRESS[id];
-  if (typeof configured === "number") return configured;
+  if (typeof configured === "number" || configured === null) return configured;
   if (!configured) return undefined;
   return window.innerWidth <= 700 ? configured.mobile : configured.desktop;
 }
@@ -84,7 +86,10 @@ function measuredDestination(target) {
     }
   }
 
-  return target.getBoundingClientRect().top + window.scrollY - navigationOffset();
+  const top = target.getBoundingClientRect().top + window.scrollY;
+  // Capabilities holds still at the top of the screen on wide windows and clears the nav itself.
+  if (target.id === "services" && window.innerWidth > 700) return top;
+  return top - navigationOffset();
 }
 
 export async function revealSectionById(id, { behavior = "smooth", updateHistory = true } = {}) {
@@ -101,7 +106,7 @@ export async function revealSectionById(id, { behavior = "smooth", updateHistory
   try {
     const { ScrollTrigger } = await import("gsap/ScrollTrigger");
     ScrollTrigger.refresh();
-    const trigger = triggerForTarget(ScrollTrigger, target);
+    const trigger = homeProgress(id) === null ? null : triggerForTarget(ScrollTrigger, target);
     if (trigger && Number.isFinite(trigger.start) && Number.isFinite(trigger.end)) {
       const progress = triggerProgress(target, trigger);
       destination = trigger.start + ((trigger.end - trigger.start) * progress);

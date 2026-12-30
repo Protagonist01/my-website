@@ -363,7 +363,8 @@ function useReplicaMotion(rootRef) {
         });
       ScrollTrigger.create({
         trigger: services,
-        start: mobileScroll ? "top 10%" : "top 6%",
+        // Phones do not hold the section still, so the sheets start as the heading settles in view.
+        start: mobileScroll ? "top 55%" : "top 6%",
         // Active to the end of the page, so a reload or a jump to a later section still finds
         // the sheets laid down rather than waiting for an enter that already happened.
         end: "max",

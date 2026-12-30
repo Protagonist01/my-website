@@ -2095,6 +2095,11 @@ body.hf-guide-max-open {
   .hf-guide .hf-guide-prompt__question { min-height: 38px; padding: 5px 18px 5px 13px; font-size: 10.5px; }
   .hf-guide-suggestions.is-starter button { min-height: 66px; font-size: 12.5px; }
 }
+/* Short phones: the cloud sits beside the avatar, because above it is the line under the portrait. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .hf-guide-prompt { right: 76px; bottom: 18px; }
+  .hf-guide-prompt__trail { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
 }
 
