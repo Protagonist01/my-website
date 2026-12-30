@@ -12,7 +12,7 @@ export const replicaContent = {
   ],
   heroAvailability: "Available for full-time roles and contract work",
   year: "©2026",
-  since: "/DEVING SINCE 2023",
+  since: "/DEVING SINCE 2022",
   aboutHeading: "Hey!",
   shortIntro: "I’m Henry, an AI and software engineer working with teams worldwide.",
   biography: [
